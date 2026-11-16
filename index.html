@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23201e19'/%3E%3Cpath d='M32 15C25 9 15 11 8 14v36c11-4 19-2 24 4 6-6 14-8 24-4V14C48 11 39 9 32 15Z' fill='none' stroke='%23e4b75a' stroke-width='3'/%3E%3Cpath d='M32 15v39m12-31v16m-8-8h16' stroke='%23e4b75a' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#aa873e"><meta name="description" content="Intermediate Bible — pembaca multi-versi, anotasi lokal, dan pencarian bahasa asli.">
-<title>Intermediate Bible — Reader v8.5 · Local</title>
+<title>Intermediate Bible — Reader v9.2 · Local</title>
 <style>
 :root{--bg:#fbfaf6;--panel:#fff;--raised:#f2eee6;--line:#ded8cc;--ink:#252018;--mute:#786f64;--accent:#9b762b;--soft:#f7edcf;--shadow:0 18px 55px rgba(30,25,17,.13);--fs:18px}
 html[data-theme=dark]{--bg:#13120f;--panel:#201e19;--raised:#29261f;--line:#3d382e;--ink:#ece5d7;--mute:#afa596;--accent:#e4b75a;--soft:#40341f;--shadow:0 18px 55px rgba(0,0,0,.38)}
@@ -423,6 +423,63 @@ html[data-theme="dark"]{--highlight-neutral:#1a1a1a}
 .offline-license{border-color:var(--line);background:transparent;color:var(--mute);font-size:11px}
 @media(max-width:650px){.offline-dashboard{padding:12px}.offline-tab{font-size:11px;padding:10px 4px}.offline-tab em{font-size:10px}.offline-download-btn{min-height:32px}}
 
+
+
+/* v9.1: separate, individually clickable pens for every note tied to a verse. */
+.reader-shell .annotation-indicators{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px;font:inherit}
+.reader-shell .note-pen{--note-accent:#acd7f5;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:30px;height:30px;padding:4px 8px;border:1.5px solid var(--note-accent);border-radius:8px;background:color-mix(in srgb,var(--note-accent) 16%,var(--panel));color:var(--note-accent);font:800 16px/1 system-ui,sans-serif;cursor:pointer;transition:transform .13s ease,background .13s ease;touch-action:manipulation}
+.reader-shell .note-pen:hover,.reader-shell .note-pen:focus-visible{transform:translateY(-1px);background:color-mix(in srgb,var(--note-accent) 26%,var(--panel));outline-offset:2px}
+.reader-shell .note-pen-index{font:700 10px/1 system-ui,sans-serif;opacity:.92}
+.note-single-reading{border-inline-start:4px solid var(--note-accent,#acd7f5);background:color-mix(in srgb,var(--note-accent,#acd7f5) 7%,var(--raised));border-radius:10px;padding:15px;margin:12px 0}
+.note-single-reading p{font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0}
+
+/* v9 — grouped note editor / reading plan / daily manna */
+.note-group-card{border-inline-start:4px solid var(--note-accent,#acd7f5);background:color-mix(in srgb,var(--note-accent,#acd7f5) 6%,var(--raised));padding:13px}
+.note-group-focused{outline:1px solid var(--note-accent)}.note-group-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.note-color-sample{width:21px;height:21px;border-radius:50%;border:1px solid var(--line)}
+.note-group-text{white-space:pre-wrap!important;line-height:1.55;margin:10px 0 12px!important;overflow-wrap:anywhere}
+.note-ref-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.note-ref-link{font-size:11px;padding:6px 9px}
+.note-color-swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0}
+.note-swatch{width:31px;height:31px;padding:0;border-radius:50%;border:2px solid transparent;flex:0 0 auto}
+.note-swatch.active{outline:2px solid var(--accent);outline-offset:3px}.note-color-swatches input[type=color]{width:37px;height:35px;border:0;background:transparent}
+.note-ref-input{min-height:90px!important}.note-dot{font:700 11px system-ui;border:1px solid color-mix(in srgb,var(--note-accent) 75%,var(--line));border-radius:6px;background:color-mix(in srgb,var(--note-accent) 17%,var(--panel));padding:4px 7px;margin:0 4px;cursor:pointer;color:var(--ink)}
+.plan-summary,.daily-verse-card{border:1px solid var(--line);border-radius:14px;background:var(--raised);padding:14px;margin:13px 0}
+.plan-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.plan-stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px;display:grid;gap:4px}
+.plan-stat strong{font-size:18px;font-variant-numeric:tabular-nums}.plan-stat small{font-size:10px;color:var(--mute)}
+.plan-progress{height:8px;border-radius:20px;background:var(--line);overflow:hidden}.plan-progress i{display:block;background:var(--accent);height:100%;width:0;transition:width .25s}
+.plan-days{display:grid;gap:7px;max-height:42vh;overflow-y:auto;margin-top:13px;padding-right:4px}
+.plan-day{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 8px;background:var(--raised);border:1px solid var(--line);border-radius:10px}
+.plan-day.today{border-color:var(--accent)}.plan-day input{width:18px;height:18px;accent-color:var(--accent)}.plan-day-main{display:grid;gap:2px;min-width:0}.plan-day-main small{font-size:11px;color:var(--mute);line-height:1.5}
+.plan-day-main strong{font-size:12px}.plan-day .btn{font-size:11px;padding:6px 9px}
+.daily-verse-text{font-family:Georgia,serif;font-size:clamp(18px,4vw,24px);line-height:1.65;white-space:pre-wrap}
+.daily-verse-meta{font-size:11px;color:var(--mute)}.daily-glow{font-size:33px;text-align:center;animation:dailyFloat 2.4s ease-in-out infinite alternate}
+@keyframes dailyFloat{from{transform:translateY(1px)}to{transform:translateY(-6px)}}
+.easter-spark{font-size:42px;text-align:center;letter-spacing:9px;animation:dailyFloat 1s ease-in-out infinite alternate}
+@media(max-width:430px){.plan-day{gap:5px;padding:8px 6px}.plan-day .btn{font-size:10px;padding:6px}.plan-stat strong{font-size:15px}.reader-tools .btn{font-size:11px}}
+
+
+/* v9.2 — select note links across books and chapters without losing prior selections. */
+.note-ref-selector{display:grid;gap:9px;margin:7px 0 12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--raised)}
+.note-ref-selector-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.note-ref-count{border-radius:999px;background:var(--soft);padding:5px 10px;color:var(--accent);font-weight:800;font-size:12px}
+.note-ref-selector>p{margin:0;line-height:1.45;font-size:12px}
+.note-selected-list{display:flex;flex-wrap:wrap;gap:6px;max-height:160px;overflow:auto;overscroll-behavior:contain}
+.note-ref-chip{background:color-mix(in srgb,var(--accent) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.3;color:var(--ink)}
+.note-ref-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(95px,1fr);gap:9px}
+.note-ref-filter{display:grid;gap:5px;min-width:0;font-size:12px;color:var(--mute)}
+.note-ref-filter .input{width:100%;min-width:0;font-size:14px;min-height:44px;background:var(--panel);color:var(--ink)}
+.note-ref-chapter-info{color:var(--mute);font-size:12px;font-weight:600}
+.note-verse-choices{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-height:230px;overflow:auto;overscroll-behavior:contain;padding:3px}
+.note-verse-choice{min-width:0;min-height:38px;padding:4px 0;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 13px system-ui;touch-action:manipulation}
+.note-verse-choice.chosen{border-color:var(--accent);background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.note-ref-actions{display:flex;gap:6px;flex-wrap:wrap}
+.note-ref-actions button{flex:1 1 145px;font-size:11px;padding:9px 8px;white-space:normal}
+.note-ref-manual{border:1px solid var(--line);padding:10px 12px;border-radius:10px;margin:10px 0}
+.note-ref-manual summary{cursor:pointer;color:var(--mute);font-size:13px}
+.note-ref-manual textarea{margin:10px 0 7px}
+@media(max-width:650px){.note-ref-selector{padding:10px}.note-ref-filters{grid-template-columns:minmax(0,1fr) 105px;gap:6px}.note-verse-choices{grid-template-columns:repeat(6,minmax(0,1fr));max-height:205px}.note-ref-chip{font-size:11px}.note-verse-choice{min-height:42px}}
+
 </style>
 </head>
 <body>
@@ -451,6 +508,8 @@ html[data-theme="dark"]{--highlight-neutral:#1a1a1a}
    <div class="flex">
     <button class="btn" id="readerWidthBtn" type="button" title="Ubah lebar area baca">↔ Lebar penuh</button>
     <button class="btn" id="readerSettingsBtn" type="button" title="Atur ukuran teks, kolom dan jarak">☷ Tampilan</button>
+    <button class="btn" id="readingPlanBtn" type="button">📅 Rencana</button>
+    <button class="btn" id="dailyVerseBtn" type="button">☀ Ayat harian</button>
     <button class="btn" id="readerFocusBtn" type="button" title="Baca tanpa distraksi / fullscreen">⛶ Layar penuh</button>
    </div>
   </div>
@@ -585,7 +644,7 @@ const TEXT_ENGINE=6;
 const MAX_FILE=4*1024*1024;
 const randomId=()=>globalThis.crypto?.randomUUID?.()||String(Date.now())+'_'+Math.random().toString(36).slice(2);
 let DEVICE_ID=localStorage.getItem('ib:deviceId')||randomId();localStorage.setItem('ib:deviceId',DEVICE_ID);
-const blank=()=>({book:'kej',ch:1,cols:['ind_ayt','BSB'],dark:true,fs:18,widthMode:'wide',layout:'parallel',lineHeight:1.8,columnGap:20,verseSpacing:7,fontFamily:'serif',uiLang:'auto',versionTint:'subtle',showVerseNumbers:true,readerFocus:false,highlightMode:false,highlightColor:COLORS[0],records:{},dirty:{},showOriginal:false,version:2});
+const blank=()=>({book:'kej',ch:1,cols:['ind_ayt','BSB'],dark:true,fs:18,widthMode:'wide',layout:'parallel',lineHeight:1.8,columnGap:20,verseSpacing:7,fontFamily:'serif',uiLang:'auto',versionTint:'subtle',showVerseNumbers:true,readerFocus:false,highlightMode:false,highlightColor:COLORS[0],records:{},dirty:{},noteGroups:[],noteGroupsMigrated:false,readingPlan:null,showOriginal:false,version:2});
 // ADMIN BUILD CONFIG (non-secret Firebase Web configuration): supplied only when the
 // project owner connects and authorizes a Google/Firebase project. The application
 // intentionally has no public Firebase administration form. Never paste a service
@@ -625,6 +684,7 @@ function restore(){
  else {const legacy=safeJson(localStorage.getItem(LEGACY_KEY),null);if(legacy)oldToNew(legacy)}
  SETTINGS={...SETTINGS,...safeJson(localStorage.getItem('ib:settings'),{})};
  if(FIREBASE_WEB_CONFIG?.apiKey&&FIREBASE_WEB_CONFIG?.projectId){SETTINGS.firebase={...FIREBASE_WEB_CONFIG}};
+ migrateLegacyNotes();
  if(!BMAP[S.book])S.book='kej';S.ch=Math.min(getBook().ch,Math.max(1,Number(S.ch)||1));
  S.widthMode=['wide','comfort'].includes(S.widthMode)?S.widthMode:'wide';
  S.layout=['parallel','stacked'].includes(S.layout)?S.layout:'parallel';
@@ -1162,10 +1222,10 @@ function patchHighlightDom(n){
 }
 function patchBookmarkDom(n){
  const row=document.getElementById('v'+n);if(!row)return;
- const k=keyOf(S.book,S.ch,n);const marked=!!valueOf(k,'bookmark'),note=valueOf(k,'note');
+ const k=keyOf(S.book,S.ch,n);const marked=!!valueOf(k,'bookmark'),note=noteGroupsFor(k).length>0;
  row.classList.toggle('pinned',marked);
   const pin=row.querySelector('.verse-pin');if(pin){pin.textContent='📌';pin.classList.toggle('is-pinned',marked);pin.hidden=!marked;pin.setAttribute('aria-label',marked?'Lepas bookmark ayat '+n:'Bookmark ayat '+n);pin.setAttribute('aria-pressed',String(marked))}
-  const marker=row.querySelector('.annotation-indicators');if(marker)marker.textContent=note?'  ✎':'';
+  patchNoteIndicatorsDom(k);
 }
 function bindVerseTap(node,k){let timer=null,longFired=false;const n=Number(k.split('.').at(-1));
   node.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input')||(e.button!==0&&e.pointerType==='mouse'))return;longFired=false;timer=setTimeout(()=>{longFired=true;const val=!!valueOf(k,'bookmark');recordChanged(k,'bookmark',!val);toast(val?'Bookmark dilepas':'Bookmark dipasang');patchBookmarkDom(n)},570)});
@@ -1249,7 +1309,7 @@ async function render(){const seq=++renderSeq;updateChrome();const target=$('ver
   if(visibleIds.length)target.append(head);
  let prevMarkColor=null,prevMarkRow=null,activeGroup=null;
  for(let n=1;n<=max;n++){
-  const k=keyOf(b.id,ch,n),h=valueOf(k,'highlight'),pinned=!!valueOf(k,'bookmark');const note=valueOf(k,'note');
+  const k=keyOf(b.id,ch,n),h=valueOf(k,'highlight'),pinned=!!valueOf(k,'bookmark');const note=noteGroupsFor(k).length>0;
   const validMark=typeof h==='string'&&/^#[0-9a-f]{6}$/i.test(h)?h.toLowerCase():null;
   const row=elt('section','vrow'+(validMark?' marked':'')+(pinned?' pinned':''));row.id='v'+n;row.style.setProperty('--cols',visibleIds.length||1);
   if(validMark){
@@ -1268,7 +1328,7 @@ async function render(){const seq=++renderSeq;updateChrome();const target=$('ver
     const r=results[i];const text=r.m.get(n);
     if(text)cell.append(document.createTextNode(text));
     else cell.append(elt('span','small muted','—'));
-    if(i===0&&note){const marker=elt('span','small annotation-indicators','  ✎');cell.append(marker)}
+    if(i===0&&note){const marker=makeNoteIndicators(k);if(marker)cell.append(marker)}
 
    bindVerseTap(cell,k);row.append(cell);
   }
@@ -1284,30 +1344,211 @@ async function render(){const seq=++renderSeq;updateChrome();const target=$('ver
  if(ids.includes('ESV')&&rById.ESV?.ok){const attr=elt('div','more');attr.append('Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), copyright © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. ');const a=elt('a',null,'ESV.org');a.href=esvOfficialUrl(b,ch);a.target='_blank';a.rel='noopener noreferrer';attr.append(a);target.append(attr)}
 }
 function swapVersion(id){modal('Ganti versi '+VMAP[id].abbr,body=>{const pos=S.cols.indexOf(id);for(const v of VERSIONS){const b=rowButton(`${v.abbr} — ${v.name}`,()=>{if(S.cols.includes(v.id)&&v.id!==id){const other=S.cols.indexOf(v.id);S.cols[other]=id}S.cols[pos]=v.id;save();closeModal();render()},'btn');b.style.display='block';b.style.width='100%';b.style.textAlign='left';b.style.marginTop='5px';body.append(b)}})}
-function notePicker(){modal('Catatan dan anotasi',body=>{
- const buttons=elt('div','flex');buttons.append(rowButton('＋ Catatan baru',()=>editNote(S.book,S.ch,1),'btn primary'),rowButton('Ekspor data',exportBackup));body.append(buttons);
- const list=Object.entries(S.records).filter(([,r])=>r.note?.value||r.media?.value?.length).sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true}));
- if(!list.length){body.append(elt('p','muted','Belum ada catatan.'));return}
- body.append(elt('p','caps',`${list.length} lokasi catatan`));
- for(const [k,r] of list){const [bid,ch,v]=k.split('.');const card=elt('div','notecard');card.append(elt('strong',null,`${BMAP[bid]?.name||bid} ${ch}:${v}`));card.append(elt('p',null,r.note?.value||'(lampiran saja)'));const actions=elt('div','flex');actions.append(rowButton('Buka ayat',()=>{navigate(bid,+ch);setTimeout(()=>document.getElementById('v'+v)?.scrollIntoView({behavior:'smooth',block:'center'}),420)}),rowButton('Edit',()=>editNote(bid,+ch,+v)),rowButton('Hapus',()=>{if(confirm('Hapus catatan pada lokasi ini?')){recordChanged(k,'note',null);closeModal();render()}}));card.append(actions);body.append(card)}
+/* v9 — grouped notes: one text and color can reference many unrelated verses. */
+const v9Text=(id,en,zh)=>appLang()==='en'?en:appLang()==='zh'?zh:id;
+const noteGroupsFor=k=>(S.noteGroups||[]).filter(g=>g.refs?.includes(k));
+
+function makeNoteIndicators(ref){
+ const groups=noteGroupsFor(ref);
+ if(!groups.length)return null;
+ const toolbar=elt('div','annotation-indicators');toolbar.setAttribute('role','group');
+ toolbar.setAttribute('aria-label',v9Text('Catatan pada ayat ini','Notes for this verse','本节笔记'));
+ groups.forEach((g,i)=>{
+  const pen=rowButton('✎',e=>{e.stopPropagation();showNoteGroup(g.id,ref)},'note-pen');
+  pen.dataset.noteId=g.id;
+  pen.style.setProperty('--note-accent',/^#[0-9a-f]{6}$/i.test(g.color||'')?g.color:COLORS[2]);
+  pen.title=`${v9Text('Baca catatan','Read note','阅读笔记')} ${i+1}: ${g.text.slice(0,85)}`;
+  pen.setAttribute('aria-label',pen.title);
+  const order=elt('span','note-pen-index',String(i+1));order.setAttribute('aria-hidden','true');pen.append(order);
+  toolbar.append(pen);
+ });
+ return toolbar;
+}
+function patchNoteIndicatorsDom(ref){
+ const [book,ch,n]=String(ref).split('.');
+ if(book!==S.book||Number(ch)!==S.ch)return;
+ const row=document.getElementById('v'+Number(n));if(!row)return;
+ const cell=row.querySelector('.vcell.edition-cell');if(!cell)return;
+ cell.querySelector('.annotation-indicators')?.remove();
+ const fresh=makeNoteIndicators(ref);if(fresh)cell.append(fresh);
+}
+function patchNoteReferences(refs){for(const ref of new Set(refs))patchNoteIndicatorsDom(ref)}
+function showNoteGroup(groupId,focusRef=null){
+ const g=(S.noteGroups||[]).find(x=>x.id===groupId);
+ if(!g){toast(v9Text('Catatan tidak ditemukan','Note not found','未找到笔记'));return}
+ modal(v9Text('Baca catatan','Read note','阅读笔记'),body=>{
+  const card=elt('article','note-single-reading');card.style.setProperty('--note-accent',g.color||COLORS[2]);
+  const header=elt('div','note-group-top');header.append(elt('strong',null,v9Text('Catatan studi','Study note','研经笔记')));
+  const color=elt('span','note-color-sample');color.style.background=g.color||COLORS[2];header.append(color);card.append(header);
+  card.append(elt('p',null,g.text));
+  const references=elt('div','note-ref-pills');
+  for(const ref of g.refs||[]){const [book,ch,n]=ref.split('.');references.append(rowButton(noteRefLabel(ref),()=>goVerse(book,+ch,+n),'pill note-ref-link'))}
+  card.append(references);body.append(card);
+  const buttons=elt('div','flex');
+  buttons.append(rowButton(v9Text('✎ Edit catatan','✎ Edit note','✎ 编辑笔记'),()=>{const [b,c,n]=(g.refs[0]||focusRef||keyOf(S.book,S.ch,1)).split('.');editNote(b,+c,+n,g.id)},'btn primary'));
+  buttons.append(rowButton(v9Text('Semua catatan','All notes','所有笔记'),()=>notePicker(focusRef),'btn'));
+  buttons.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus catatan ini dari semua ayat terkait?','Delete this note from every linked verse?','从所有相关经节中删除此笔记？')))return;deleteNoteGroup(g.id);closeModal();toast(v9Text('Catatan dihapus','Note deleted','笔记已删除'))},'btn warn'));
+  body.append(buttons);
+ });
+}
+
+function noteRefLabel(k){const [bid,ch,n]=String(k).split('.');const b=BMAP[bid];return `${b?bookName(b):bid} ${ch}:${n}`}
+function migrateLegacyNotes(){
+ if(!Array.isArray(S.noteGroups))S.noteGroups=[];
+ if(S.noteGroupsMigrated)return;
+ const entries=Object.entries(S.records||{}).filter(([k,r])=>/^\w+\.\d+\.\d+$/.test(k)&&typeof r.note?.value==='string'&&r.note.value.trim());
+ // Only combine old duplicate verse entries created close together, in the same chapter.
+ const groups=[];
+ for(const [k,r] of entries){const [bid,ch]=k.split('.');const text=r.note.value.trim(),color=/^#[0-9a-f]{6}$/i.test(r.noteColor?.value||'')?r.noteColor.value:COLORS[0],stamp=Number(r.note.at)||0;
+  let g=groups.find(g=>g._bid===bid&&g._ch===ch&&g.text===text&&g.color===color&&Math.abs(g._stamp-stamp)<10000);
+  if(!g){g={id:randomId(),text,color,refs:[],createdAt:stamp||Date.now(),updatedAt:stamp||Date.now(),_bid:bid,_ch:ch,_stamp:stamp};groups.push(g)}
+  g.refs.push(k);
+  // Keep metadata and media intact, but never display two copies of the same note.
+  r.note={...r.note,value:null};if(r.noteColor)r.noteColor={...r.noteColor,value:null};
+ }
+ for(const g of groups){delete g._bid;delete g._ch;delete g._stamp;S.noteGroups.push(g)}
+ S.noteGroupsMigrated=true;save();
+}
+function parseNoteReferences(input,bid,ch){
+ const out=new Set();const parts=String(input||'').split(/[;\n,]+/);
+ for(const raw of parts){const v=raw.trim();if(!v)continue;
+  if(/^\d+(?:\s*-\s*\d+)?$/.test(v)){for(const n of parseVerseList(v))out.add(keyOf(bid,ch,n));continue}
+  const m=v.match(/^(.*?)\s+(\d+)\s*[:.]\s*(\d+)(?:\s*-\s*(\d+))?$/);
+  if(!m)return {error:'Referensi tidak dikenal: '+v};
+  const book=BOOKS.find(b=>[b.name,b.en,b.zh,b.id,b.usfm].some(s=>String(s).toLocaleLowerCase().replace(/[.\s-]/g,'')===m[1].toLocaleLowerCase().replace(/[.\s-]/g,'')));
+  const c=+m[2],from=+m[3],to=+(m[4]||m[3]);
+  if(!book||c<1||c>book.ch||from<1||to<from||to>200||to-from>100)return {error:'Referensi tidak valid: '+v};
+  for(let n=from;n<=to;n++)out.add(keyOf(book.id,c,n));
+ }
+ return {refs:[...out].sort((a,b)=>{const x=a.split('.'),y=b.split('.');return BOOKS.findIndex(p=>p.id===x[0])-BOOKS.findIndex(p=>p.id===y[0])||Number(x[1])-Number(y[1])||Number(x[2])-Number(y[2])})};
+}
+function saveNoteGroup(groupId,text,color,refs){
+ if(!text.trim()||!refs.length)throw new Error('Isi catatan dan minimal satu ayat diperlukan');
+ const old=(S.noteGroups||[]).find(g=>g.id===groupId),priorRefs=[...(old?.refs||[])],next={id:old?.id||randomId(),text:text.trim(),color,refs:[...new Set(refs)],createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
+ if(old)Object.assign(old,next);else S.noteGroups.push(next);
+ save();patchNoteReferences([...priorRefs,...next.refs]);return next;
+}
+function deleteNoteGroup(id){const old=(S.noteGroups||[]).find(g=>g.id===id);S.noteGroups=(S.noteGroups||[]).filter(g=>g.id!==id);save();patchNoteReferences(old?.refs||[])}
+function notePicker(focusRef=null){
+ // A DOM click event must never be interpreted as a verse reference.
+ if(typeof focusRef!=='string'||!/^\w+\.\d+\.\d+$/.test(focusRef))focusRef=null;
+ modal(appLang()==='en'?'Study notes':appLang()==='zh'?'研经笔记':'Catatan dan anotasi',body=>{
+ body.classList.add('note-groups-modal');
+ const tools=elt('div','flex');tools.append(rowButton(v9Text('＋ Catatan baru','＋ New note','＋ 新笔记'),()=>{const [book,ch,n]=(focusRef||keyOf(S.book,S.ch,1)).split('.');editNote(book,+ch,+n)},'btn primary'),rowButton(v9Text('Ekspor data','Export data','导出数据'),exportBackup));body.append(tools);
+ const groups=[...(S.noteGroups||[])].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+ const mediaOnly=Object.entries(S.records||{}).filter(([key,r])=>r.media?.value?.length&&!groups.some(g=>g.refs?.includes(key)));
+ if(!groups.length&&!mediaOnly.length){body.append(elt('p','small muted',v9Text('Belum ada catatan. Tulis sekali untuk beberapa ayat dari pasal atau kitab berbeda.','No notes yet. One note can link verses from different chapters or books.','暂无笔记。一条笔记可以关联不同章节或书卷的多节经文。')));return}
+ body.append(elt('p','caps',`${groups.length} catatan · ${groups.reduce((n,g)=>n+g.refs.length,0)} tautan ayat`));
+ for(const g of groups){const card=elt('article','notecard note-group-card');card.style.setProperty('--note-accent',g.color||COLORS[0]);
+  if(focusRef&&g.refs.includes(focusRef))card.classList.add('note-group-focused');
+  const header=elt('div','note-group-top');header.append(elt('strong',null,`${g.refs.length} ${v9Text('ayat terhubung','linked verses','节已关联')}`));const color=elt('span','note-color-sample');color.style.background=g.color||COLORS[0];header.append(color);card.append(header);
+  const description=elt('p','note-group-text',g.text);card.append(description);
+  const refs=elt('div','note-ref-pills');for(const key of g.refs){const [bid,ch,n]=key.split('.');refs.append(rowButton(noteRefLabel(key),async()=>{await goVerse(bid,+ch,+n)},'pill note-ref-link'))}card.append(refs);
+  const actions=elt('div','flex');actions.append(rowButton(v9Text('Baca','Read','阅读'),()=>showNoteGroup(g.id,focusRef),'btn'));actions.append(rowButton(v9Text('✎ Edit','✎ Edit','✎ 编辑'),()=>{const first=g.refs[0]?.split('.')||[S.book,S.ch,1];editNote(first[0],+first[1],+first[2],g.id)}));actions.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus satu catatan ini dari semua ayat terkait?','Delete this note from all its verses?','从所有关联经节中删除此笔记？')))return;deleteNoteGroup(g.id);notePicker(focusRef)},'btn warn'));card.append(actions);body.append(card);
+ }
+ for(const [key,r] of mediaOnly){const [bid,ch,n]=key.split('.');const card=elt('article','notecard note-group-card');card.append(elt('strong',null,`📎 Lampiran tanpa catatan · ${noteRefLabel(key)}`));card.append(elt('p','small muted',`${r.media.value.length} file tersimpan pada ayat ini`));card.append(rowButton('Buka / edit lampiran',()=>editNote(bid,+ch,+n),'btn'));body.append(card)}
  })}
+function editNote(bid,ch,n,groupId=null){
+ const group=(S.noteGroups||[]).find(g=>g.id===groupId);
+ modal(group?v9Text('Edit satu catatan','Edit one note','编辑一条笔记'):v9Text('Buat catatan','New note','新建笔记'),body=>{
+  body.classList.add('note-editor');
+  body.append(elt('p','small muted',v9Text('Satu catatan dapat digunakan bersama oleh banyak ayat, termasuk pasal dan kitab berbeda.','One note can link verses from different chapters and books.','同一条笔记可以关联不同章节和书卷的多节经文。')));
+  const note=elt('textarea','input');note.value=group?.text||'';note.placeholder=v9Text('Tulis satu catatan untuk seluruh ayat yang dipilih…','Write one note for all selected verses…','为所有选中的经节写一条笔记…');body.append(elt('label','field',v9Text('Isi catatan','Note text','笔记内容')),note);
+  const colorSelect=elt('div','note-color-swatches');let color=group?.color||COLORS[2];
+  const colors=[...COLORS,'#f9b875','#a3dccf','#d5c4f5','#c6cbd2'];
+  const refreshSwatches=()=>colorSelect.querySelectorAll('button').forEach(btn=>btn.classList.toggle('active',btn.dataset.color.toLowerCase()===color.toLowerCase()));
+  for(const c of colors){const btn=rowButton(' ',()=>{color=c;refreshSwatches()},'note-swatch');btn.dataset.color=c;btn.style.background=c;btn.title=c;colorSelect.append(btn)}
+  const custom=elt('input');custom.type='color';custom.value=color;custom.title='Warna sendiri';custom.onchange=()=>{color=custom.value;refreshSwatches()};colorSelect.append(custom);body.append(elt('label','field',v9Text('Warna catatan','Note color','笔记颜色')),colorSelect);refreshSwatches();
+  // v9.2: visual multi-book, multi-chapter verse selector. One note keeps one shared set.
+  const selected=new Set((group?.refs?.length?group.refs:[keyOf(bid,ch,n)]).filter(k=>/^\w+\.\d+\.\d+$/.test(k)));
+  let pickBook=BMAP[bid]?bid:S.book,pickChapter=Number(ch)||1;
+  const box=elt('section','note-ref-selector');
+  const top=elt('div','note-ref-selector-top');
+  const title=elt('strong',null,v9Text('Pilih ayat dari kitab / pasal mana pun','Select verses from any book / chapter','从任意书卷章节选择经文'));
+  const count=elt('span','note-ref-count');top.append(title,count);box.append(top);
+  const hint=elt('p','small muted',v9Text('Pindah kitab atau pasal tanpa menghilangkan ayat yang sudah ditambahkan. Ketuk nomor untuk memilih/melepas.','Switch books or chapters without losing selected verses. Tap a verse number to add or remove it.','切换书卷或章节不会清除已选经文。点击节号可选择或取消。'));
+  box.append(hint);
+  const picked=elt('div','note-selected-list');picked.setAttribute('aria-live','polite');box.append(picked);
+  const filters=elt('div','note-ref-filters');
+  const bookWrap=elt('label','note-ref-filter');bookWrap.append(elt('span',null,v9Text('Kitab','Book','书卷')));
+  const bookSel=elt('select','input');
+  for(const [nt,txt] of [[false,v9Text('Perjanjian Lama','Old Testament','旧约')],[true,v9Text('Perjanjian Baru','New Testament','新约')]]){
+   const grp=elt('optgroup');grp.label=txt;
+   for(const b of BOOKS.filter(b=>b.nt===nt)){const opt=elt('option',null,bookName(b));opt.value=b.id;grp.append(opt)}
+   bookSel.append(grp);
+  }
+  bookWrap.append(bookSel);filters.append(bookWrap);
+  const chapterWrap=elt('label','note-ref-filter');chapterWrap.append(elt('span',null,v9Text('Pasal','Chapter','章')));
+  const chapterSel=elt('select','input');chapterWrap.append(chapterSel);filters.append(chapterWrap);box.append(filters);
+  const chapterInfo=elt('div','note-ref-chapter-info');box.append(chapterInfo);
+  const choices=elt('div','note-verse-choices');choices.setAttribute('role','group');choices.setAttribute('aria-label',v9Text('Nomor ayat','Verse numbers','节号'));box.append(choices);
+  const chapterActions=elt('div','note-ref-actions');box.append(chapterActions);
+  body.append(elt('label','field',v9Text('Ayat yang terhubung','Linked verses','已关联经文')),box);
+  const refSort=(a,b)=>{const x=a.split('.'),y=b.split('.');return BOOKS.findIndex(p=>p.id===x[0])-BOOKS.findIndex(p=>p.id===y[0])||+x[1]-(+y[1])||+x[2]-(+y[2])};
+  const currentMax=()=>{const idx=BOOKS.findIndex(b=>b.id===pickBook);return KJV_VERSES_BY_BOOK[idx]?.[pickChapter-1]||176};
+  const refreshPicked=()=>{
+   picked.replaceChildren();const arr=[...selected].sort(refSort);
+   count.textContent=`${arr.length} ${v9Text('ayat','verses','节')}`;
+   if(!arr.length){picked.append(elt('span','small muted',v9Text('Belum ada ayat. Pilih dari daftar di bawah.','No verses selected. Select from the grid below.','尚未选择经文，请从下方选择。')));return}
+   for(const ref of arr){const chip=rowButton(noteRefLabel(ref)+' ×',()=>{selected.delete(ref);refreshPicked();refreshChoices()},'note-ref-chip');chip.title=v9Text('Hapus dari catatan','Remove from note','从笔记移除')+' · '+noteRefLabel(ref);chip.setAttribute('aria-label',chip.title);picked.append(chip)};
+  };
+  const refreshChoices=()=>{
+   choices.replaceChildren();const cap=currentMax();let current=0;
+   for(let verse=1;verse<=cap;verse++){
+    const ref=keyOf(pickBook,pickChapter,verse),active=selected.has(ref);
+    if(active)current++;
+    const button=rowButton(String(verse),()=>{
+     if(selected.has(ref))selected.delete(ref);else selected.add(ref);
+     button.classList.toggle('chosen',selected.has(ref));button.setAttribute('aria-pressed',String(selected.has(ref)));
+     refreshPicked();chapterInfo.textContent=`${bookName(BMAP[pickBook])} ${pickChapter} · ${currentMax()} ${v9Text('ayat','verses','节')}`;
+    },'note-verse-choice'+(active?' chosen':''));
+    button.setAttribute('aria-pressed',String(active));button.title=noteRefLabel(ref);choices.append(button);
+   }
+   chapterInfo.textContent=`${bookName(BMAP[pickBook])} ${pickChapter} · ${cap} ${v9Text('ayat','verses','节')}`;
+   chapterActions.replaceChildren();
+   chapterActions.append(rowButton(v9Text('＋ Pilih seluruh pasal','＋ Select chapter','＋ 选择整章'),()=>{for(let n=1;n<=cap;n++)selected.add(keyOf(pickBook,pickChapter,n));refreshPicked();refreshChoices()},'btn'));
+   chapterActions.append(rowButton(v9Text('− Lepas pilihan pasal','− Clear chapter','− 取消整章选择'),()=>{for(let n=1;n<=cap;n++)selected.delete(keyOf(pickBook,pickChapter,n));refreshPicked();refreshChoices()},'btn'));
+  };
+  const refreshChapters=()=>{
+   chapterSel.replaceChildren();const b=BMAP[pickBook];if(!b)return;
+   pickChapter=Math.max(1,Math.min(b.ch,pickChapter));
+   for(let c=1;c<=b.ch;c++){const o=elt('option',null,String(c));o.value=String(c);chapterSel.append(o)}
+   chapterSel.value=String(pickChapter);refreshChoices();
+  };
+  bookSel.value=pickBook;
+  bookSel.onchange=()=>{pickBook=bookSel.value;pickChapter=1;refreshChapters()};
+  chapterSel.onchange=()=>{pickChapter=Number(chapterSel.value)||1;refreshChoices()};
+  refreshPicked();refreshChapters();
+  const extra=elt('details','note-ref-manual');extra.append(elt('summary',null,v9Text('Tambahkan referensi dengan mengetik (opsional)','Type reference(s) instead (optional)','手动输入经文引用（可选）')));
+  const manual=elt('textarea','input note-ref-input');manual.rows=2;
+  manual.placeholder='Kejadian 1:1; Yohanes 3:16; Roma 8:28; 3,5-7';extra.append(manual);
+  extra.append(rowButton(v9Text('＋ Tambah referensi','＋ Add references','＋ 添加经文'),()=>{
+   const parsed=parseNoteReferences(manual.value,pickBook,pickChapter);
+   if(parsed.error){toast(parsed.error);return}
+   for(const ref of parsed.refs)selected.add(ref);
+   manual.value='';refreshPicked();refreshChoices();
+  },'btn'));body.append(extra);
+  body.append(elt('p','tiny muted',v9Text('Jumlah ayat per pasal mengikuti penomoran KJV; beberapa versi mempunyai perbedaan.','Chapter verse counts follow KJV numbering; some translations differ.','各章节节数依照英王钦定本，其他译本可能不同。')));
+  const actions=elt('div','flex');actions.append(rowButton(v9Text('Simpan satu catatan','Save one note','保存为一条笔记'),()=>{
+   try{saveNoteGroup(groupId,note.value,color,[...selected].sort(refSort));closeModal();toast(v9Text('Catatan tersimpan untuk ','Note saved for ','笔记已关联 ')+selected.size+v9Text(' ayat',' verses',' 节经文'))}catch(e){toast(e.message)}
+  },'btn primary'));
+  actions.append(rowButton(v9Text('Batal','Cancel','取消'),()=>notePicker()));if(group)actions.append(rowButton(v9Text('Hapus catatan','Delete note','删除笔记'),()=>{if(!confirm('Hapus catatan ini dari semua ayat?'))return;deleteNoteGroup(group.id);notePicker()},'btn warn'));body.append(actions);
+  // Existing media remains attached to its original verse; new notes do not duplicate files across references.
+  const anchor=group?.refs?.[0]||keyOf(bid,ch,n);if(group||(valueOf(anchor,'media')||[]).length){body.append(elt('div','divider'),elt('div','caps','Lampiran foto & audio · disimpan pada ayat jangkar'));
+  const mediaActions=elt('div','flex');mediaActions.append(rowButton('＋ Foto/audio',()=>{const input=$('mediaFile');input.value='';input.onchange=async()=>{const file=input.files?.[0];if(!file)return;await attachFile(anchor,file);editNote(bid,ch,n,group?.id||null)};input.click()},'btn'));
+  mediaActions.append(rowButton('🎤 Rekam',async()=>{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('Rekaman memerlukan HTTPS dan izin mikrofon');return}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const rec=new MediaRecorder(stream),chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});await attachFile(anchor,new File([blob],`rekaman-${Date.now()}.webm`,{type:blob.type}));editNote(bid,ch,n,group?.id||null)};rec.start();toast('Merekam suara…');const stop=rowButton('■ Hentikan rekaman',()=>{if(rec.state==='recording')rec.stop()},'btn warn');mediaActions.append(stop);modalCleanup=()=>{if(rec.state==='recording'){rec.onstop=null;rec.stop()}stream.getTracks().forEach(t=>t.stop())}}catch(e){toast('Mikrofon tidak bisa diakses: '+e.message)}},'btn'));
+  body.append(mediaActions);displayMedia(body,anchor);
+  }else body.append(elt('p','tiny muted','Simpan catatan dahulu untuk menambahkan foto atau audio.'))
+ });
+}
+
 async function displayMedia(body,k){const medias=valueOf(k,'media')||[];const root=elt('div','media-grid');body.append(root);for(const meta of medias){const card=elt('div','media-item');let blob=await idbGet('media',meta.id);
  if(!blob?.blob&&meta.path&&fb?.storage){try{const url=await fb.storageMod.getDownloadURL(fb.storageMod.ref(fb.storage,meta.path));if(meta.type==='image'){const a=elt('a');a.target='_blank';a.rel='noopener';a.href=url;a.append(elt('span',null,'Buka gambar cloud'));card.append(a)}else {const a=elt('a',null,'Buka audio cloud');a.href=url;a.target='_blank';a.rel='noopener';card.append(a)}}catch{card.append(elt('small',null,'Media cloud tidak dapat dibuka'))}}
  else if(blob?.blob){const url=URL.createObjectURL(blob.blob);const node=meta.type==='image'?elt('img'):elt('audio');node.src=url;if(meta.type==='audio')node.controls=true;card.append(node);node.addEventListener('load',()=>{}, {once:true});modalCleanup=((prev)=>()=>{prev?.();URL.revokeObjectURL(url)})(modalCleanup)}
  card.append(rowButton('Hapus',()=>{if(!confirm('Hapus lampiran ini dari daftar?'))return;recordChanged(k,'media',(valueOf(k,'media')||[]).filter(x=>x.id!==meta.id));idbDelete('media',meta.id);card.remove();toast('Lampiran dihapus dari daftar. Objek Storage lama perlu dihapus lewat Firebase Console.')},'btn warn'));root.append(card)}
 }
 function parseVerseList(input){const out=new Set();for(const part of String(input).split(',')){const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)continue;const a=+m[1],b=+(m[2]||a);if(a<1||b<a||b>200||b-a>100)continue;for(let i=a;i<=b;i++)out.add(i)}return [...out].sort((a,b)=>a-b)}
-function editNote(bid,ch,n){modal('Edit catatan — '+(BMAP[bid]?.name||bid)+' '+ch+':'+n,body=>{
- const k=keyOf(bid,ch,n);const id=elt('input','input');id.value=String(n);body.append(elt('label','field','Ayat (contoh: 3,5-7)'),id);
- const note=elt('textarea','input');note.value=valueOf(k,'note')||'';note.placeholder='Tuliskan refleksi atau hasil studi…';body.append(elt('label','field','Isi catatan'),note);
- const color=elt('input','input');color.type='color';color.value=valueOf(k,'noteColor')||COLORS[0];color.style.width='80px';body.append(elt('label','field','Warna catatan'),color);
- const row=elt('div','flex');row.append(rowButton('Simpan catatan',()=>{const vs=parseVerseList(id.value);if(!vs.length){toast('Nomor ayat tidak valid');return}for(const verse of vs){const key=keyOf(bid,ch,verse);recordChanged(key,'note',note.value.trim()||null);recordChanged(key,'noteColor',note.value.trim()?color.value:null)}closeModal();render();toast('Catatan disimpan')},'btn primary'));
- row.append(rowButton('Hapus catatan',()=>{if(!confirm('Hapus teks catatan pada ayat ini?'))return;recordChanged(k,'note',null);closeModal();render()},'btn warn'));
- body.append(row,elt('div','divider'));body.append(elt('div','caps','Lampiran (foto / audio)'));
- const mediaButtons=elt('div','flex');mediaButtons.append(rowButton('＋ Foto/audio',()=>{const input=$('mediaFile');input.value='';input.onchange=async()=>{const file=input.files?.[0];if(!file)return;await attachFile(k,file);closeModal();editNote(bid,ch,n)};input.click()}));
- const recBtn=rowButton('🎤 Rekam',async()=>{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('Rekam audio membutuhkan HTTPS/localhost dan peramban yang mendukung');return}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const rec=new MediaRecorder(stream);const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});await attachFile(k,new File([blob],`rekaman-${Date.now()}.webm`,{type:blob.type}));closeModal();editNote(bid,ch,n)};rec.start();recBtn.textContent='■ Hentikan rekam';recBtn.onclick=()=>{if(rec.state==='recording')rec.stop()};modalCleanup=()=>{if(rec.state==='recording')rec.stop();stream.getTracks().forEach(t=>t.stop())};}catch(e){toast('Tidak dapat mengakses mikrofon: '+e.message)}},'btn');mediaButtons.append(recBtn);body.append(mediaButtons);
- displayMedia(body,k);
- })}
+
 async function attachFile(k,file){if(file.size>MAX_FILE){toast('File maksimal 4MB. Kompres dahulu.');return}if(!/^(image|audio)\//.test(file.type)){toast('Hanya foto/audio');return}
  const id=randomId();await idbPut('media',id,{blob:file,name:file.name,type:file.type});const entry={id,type:file.type.startsWith('image')?'image':'audio',mime:file.type,name:file.name,at:Date.now()};recordChanged(k,'media',[...(valueOf(k,'media')||[]),entry]);toast('Lampiran disimpan lokal');
  if(fb?.user)uploadMedia(k,entry).catch(e=>toast('Media lokal tersimpan, unggah Google gagal: '+e.message));
@@ -1692,12 +1933,12 @@ async function blobToBase64(blob){return await new Promise((res,rej)=>{const rea
 function base64ToBlob(data){const [header,s]=data.split(',');const mime=(header.match(/data:(.*?);/)||[])[1]||'application/octet-stream';const raw=atob(s),u=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);return new Blob([u],{type:mime})}
 async function exportBackup(){
  try{const files={};let cloudOnly=0;for(const r of Object.values(S.records))for(const meta of r.media?.value||[]){const v=await idbGet('media',meta.id);if(v?.blob)files[meta.id]={name:meta.name||v.name,mime:meta.mime||v.type,data:await blobToBase64(v.blob)};else cloudOnly++}
- const payload={format:'IntermediateBible-Firebase-v1',created:new Date().toISOString(),book:S.book,ch:S.ch,cols:S.cols,fs:S.fs,dark:S.dark,records:S.records,attachments:files,cloudOnlyAttachments:cloudOnly};
+ const payload={format:'IntermediateBible-Firebase-v1',created:new Date().toISOString(),book:S.book,ch:S.ch,cols:S.cols,fs:S.fs,dark:S.dark,records:S.records,noteGroups:S.noteGroups,readingPlan:S.readingPlan,attachments:files,cloudOnlyAttachments:cloudOnly};
  const uri=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=elt('a');a.href=uri;a.download=`IntermediateBible-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(uri),30000);toast('Backup dibuat'+(cloudOnly?`. ${cloudOnly} lampiran hanya di cloud, tidak ikut.`:''));
  }catch(e){toast('Ekspor gagal: '+e.message)}
 }
 async function importBackup(file){if(!file)return;try{if(file.size>30*1024*1024)throw new Error('Maksimum berkas backup 30 MB');const payload=JSON.parse(await file.text());let added=0;
- if(payload.format==='IntermediateBible-Firebase-v1'&&payload.records){for(const [k,r] of Object.entries(payload.records)){
+ if(payload.format==='IntermediateBible-Firebase-v1'&&payload.records){if(Array.isArray(payload.noteGroups)){const safeGroups=payload.noteGroups.filter(g=>g&&typeof g.text==='string'&&Array.isArray(g.refs)&&g.refs.every(k=>/^\w+\.\d+\.\d+$/.test(k))).map(g=>({...g,id:typeof g.id==='string'?g.id:randomId()}));const seen=new Set(S.noteGroups.map(g=>g.id));for(const g of safeGroups)if(!seen.has(g.id)){S.noteGroups.push(g);added++}S.noteGroupsMigrated=true;}if(!Array.isArray(payload.noteGroups))S.noteGroupsMigrated=false;if(payload.readingPlan?.days>0&&payload.readingPlan?.startDate)S.readingPlan=payload.readingPlan;for(const [k,r] of Object.entries(payload.records)){
   if(!/^\w+\.\d+\.\d+$/.test(k)||!r||typeof r!=='object')continue;
   for(const field of ['highlight','bookmark','note','noteColor','media'])if(Object.hasOwn(r,field)){recordChanged(k,field,r[field]?.value??null);added++}
  }
@@ -1705,7 +1946,7 @@ async function importBackup(file){if(!file)return;try{if(file.size>30*1024*1024)
  }else if(payload.notes||payload.stab||payload.mark||payload.pin){oldToNew(payload);added=Object.keys(S.records).length}
  else if(payload.state&&(payload.state.notes||payload.state.mark)){oldToNew(payload.state);added=Object.keys(S.records).length}
  else throw new Error('Format backup tidak dikenali');
- save();closeModal();render();toast(`Impor selesai (${added} pembaruan). Login Google untuk sinkronisasi.`);
+ migrateLegacyNotes();save();closeModal();render();toast(`Impor selesai (${added} pembaruan). Login Google untuk sinkronisasi.`);
  }catch(e){toast('Impor gagal: '+e.message)}
 }
 function textBlock(parent,text){const pre=elt('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;background:var(--raised);padding:12px;border-radius:8px;font-size:11px;border:1px solid var(--line)';pre.textContent=text;parent.append(pre);return pre}
@@ -1789,7 +2030,7 @@ function settingsPicker(){modal(T('settings'),body=>{
  const readActions=elt('div','settings-reading-actions');
  readActions.append(rowButton(T('view'),()=>readingSettingsPicker(true),'btn primary'));
  readActions.append(rowButton(T(S.readerFocus?'focusExit':'focus'),()=>{toggleReaderFocus();settingsPicker()},'btn'));
- readerEntry.append(readActions);body.append(readerEntry);
+ readerEntry.append(readActions);body.append(readerEntry);const habitRow=elt('div','flex');habitRow.append(rowButton('📅 '+(appLang()==='en'?'Reading plan':appLang()==='zh'?'阅读计划':'Rencana bacaan'),readingPlanPicker,'btn'),rowButton('☀ '+(appLang()==='en'?'Daily verse':appLang()==='zh'?'每日经文':'Ayat harian'),dailyVersePicker,'btn'));body.append(habitRow);
  section('NLT / ESV (penerbit resmi)','NLT memakai API resmi. ESV membutuhkan endpoint server dengan kunci API yang disimpan rahasia; Firebase tidak diperlukan. Jangan tempel kunci ESV di HTML atau kolom NLT.');
  body.append(rowButton('⚙ Konfigurasi ESV resmi (opsional)',esvSettingsPicker,'btn primary'));
  const nlt=control('Kunci NLT (kosong = TEST anonim)',SETTINGS.nltKey||'',v=>{SETTINGS.nltKey=v;saveSettings();memory.clear();render()});nlt.querySelector('input').autocomplete='off';body.append(nlt);
@@ -1808,13 +2049,72 @@ function languagePicker(){modal(T('bibleLang'),body=>{
   const b=rowButton((S.uiLang===code?'✓  ':'')+label,()=>{S.uiLang=code;save();closeModal();updateChrome();render()},'btn');b.style.width='100%';b.style.textAlign='left';b.style.margin='5px 0';body.append(b)}
 })}
 
+
+/* v9 Bible-wide reading plan. 66-book KJV versification (31,102 verses).
+   Editions may differ in numbering: counts estimate workload; chapters and dates are stable. */
+const KJV_VERSES_BY_BOOK=`31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26;22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38;17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34;54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13;46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12;18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33;36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25;22,23,18,22;28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13;27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25;53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53;18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30;54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30;17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23;11,70,13,24,17,22,28,36,15,44;11,20,32,23,19,19,73,18,38,39,36,47,31;22,23,15,17,14,14,10,17,32,3;22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17;6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6;33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31;18,26,22,16,20,12,29,17,18,20,10,14;17,17,11,16,16,13,13,14;31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24;19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34;22,22,66,22,22;28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35;21,49,30,37,31,28,28,27,27,21,45,13;11,23,5,19,15,11,16,14,17,15,12,14,16,9;20,32,21;15,16,15,13,27,14,17,14,15;21;17,10,10,11;16,13,12,13,15,16,20;15,13,19;17,20,19;18,15,20;15,23;21,13,10,14,11,15,14,23,17,12,17,14,9,21;14,17,18,6;25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20;45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20;80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53;51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25;26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31;32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27;31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24;24,17,18,18,21,18,16,24,15,18,33,21,14;24,21,29,31,26,18;23,22,21,32,33,24;30,30,21,23;29,23,25,18;10,20,13,18,28;12,17,18;20,15,16,16,25,21;18,26,17,22;16,15,15;25;14,18,19,16,14,20,28,13,28,39,40,29,25;27,26,18,17,20;25,25,22,19,14;21,22,18;10,29,24,21,21;13;14;25;20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21`.split(';').map(s=>s.split(',').map(Number));
+const READING_CHAPTERS=BOOKS.flatMap((b,i)=>KJV_VERSES_BY_BOOK[i].map((verses,j)=>({book:b.id,ch:j+1,verses})));
+const READING_TOTAL=READING_CHAPTERS.reduce((s,c)=>s+c.verses,0);
+const READING_ENDS=[];{let n=0;for(const c of READING_CHAPTERS){n+=c.verses;READING_ENDS.push(n)}}
+function planVerseAt(zero){const idx=Math.max(0,Math.min(READING_TOTAL-1,Math.floor(zero)));let lo=0,hi=READING_ENDS.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(READING_ENDS[mid]>idx)hi=mid;else lo=mid+1}const prev=lo?READING_ENDS[lo-1]:0;return {book:READING_CHAPTERS[lo].book,ch:READING_CHAPTERS[lo].ch,n:idx-prev+1}}
+function planDayRange(day,days){const start=Math.floor(day*READING_TOTAL/days),end=Math.floor((day+1)*READING_TOTAL/days);return {start:planVerseAt(start),end:planVerseAt(Math.max(start,end-1)),count:end-start}}
+function planReference(r){return `${bookName(BMAP[r.book])} ${r.ch}:${r.n}`}
+function localIsoDate(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function addIsoDays(s,n){const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function dayDelta(a,b){return Math.round((Date.parse(b+'T12:00:00Z')-Date.parse(a+'T12:00:00Z'))/86400000)}
+function dayCountLabel(n){return appLang()==='en'?`${n} days`:appLang()==='zh'?`${n} 天`:`${n} hari`}
+function readingPlanPicker(){modal(appLang()==='en'?'Whole-Bible reading plan':appLang()==='zh'?'全本圣经阅读计划':'Rencana Baca Seluruh Alkitab',body=>{
+ const intro=elt('p','small muted','Buat target dari Kejadian 1:1 sampai Wahyu 22:21. Perhitungan berdasarkan 31.102 ayat KJV; terjemahan lain dapat berbeda jumlah ayatnya.');body.append(intro);
+ const saved=S.readingPlan;const preset=elt('div','flex');body.append(preset);
+ let chosen=saved?.days||365;const row=elt('div','split');
+ const daysWrap=elt('div');daysWrap.append(elt('label','field',v9Text('Target (hari)','Target (days)','目标（天）')));const days=elt('input','input');days.type='number';days.min='1';days.max='31102';days.value=chosen;daysWrap.append(days);row.append(daysWrap);
+ const dateWrap=elt('div');dateWrap.append(elt('label','field',v9Text('Mulai tanggal','Start date','开始日期')));const start=elt('input','input');start.type='date';start.value=saved?.startDate||localIsoDate();dateWrap.append(start);row.append(dateWrap);body.append(row);
+ const quotaWrap=elt('div');quotaWrap.append(elt('label','field',v9Text('Atau tentukan target ayat per hari','Or enter verses per day','或输入每天阅读的节数')));const quota=elt('input','input');quota.type='number';quota.min='1';quota.max='31102';quota.placeholder='Contoh: 100 ayat/hari';quotaWrap.append(quota);body.append(quotaWrap);
+ const preview=elt('div','plan-summary');body.append(preview);
+ function drawPreview(){const d=Number(days.value);preview.replaceChildren();if(!Number.isInteger(d)||d<1||d>31102||!/^\d{4}-\d{2}-\d{2}$/.test(start.value)){preview.textContent='Isi target hari dan tanggal valid.';return}
+  const stats=elt('div','plan-stat-grid');for(const [value,label] of [[READING_TOTAL.toLocaleString('id-ID'),v9Text('Total ayat','Total verses','总节数')],[Math.ceil(READING_TOTAL/d).toLocaleString('id-ID'),v9Text('Ayat/hari maksimal','Max. verses/day','每天最多节数')],[addIsoDays(start.value,d-1),v9Text('Target tamat','Finish date','完成日期')]]){const box=elt('div','plan-stat');box.append(elt('strong',null,value),elt('small',null,label));stats.append(box)}preview.append(stats);
+  const dr=planDayRange(0,d);preview.append(elt('p','small muted',`${v9Text('Hari pertama','Day one','第一天')}: ${planReference(dr.start)} – ${planReference(dr.end)} (${dr.count} ${v9Text('ayat','verses','节')})`));}
+ days.oninput=()=>{quota.value='';drawPreview()};quota.oninput=()=>{const q=+quota.value;if(Number.isInteger(q)&&q>0&&q<=31102){days.value=Math.ceil(READING_TOTAL/q);drawPreview()}};start.onchange=drawPreview;
+ for(const [value,label] of [[30,'30 hari'],[90,'90 hari'],[180,'6 bulan'],[365,'1 tahun'],[730,'2 tahun']]){const b=rowButton(label,()=>{days.value=value;drawPreview()},'pill');preset.append(b)}drawPreview();
+ body.append(rowButton(saved?v9Text('↻ Ubah target','↻ Change target','↻ 修改目标'):v9Text('＋ Mulai rencana','＋ Start plan','＋ 开始计划'),()=>{const d=+days.value;if(!Number.isInteger(d)||d<1||d>31102||!/^\d{4}-\d{2}-\d{2}$/.test(start.value)){toast('Periksa tanggal dan jumlah hari');return}if(saved&&!confirm('Memulai ulang rencana akan mereset centang hari yang sudah selesai. Lanjutkan?'))return;S.readingPlan={days:d,startDate:start.value,done:{},createdAt:Date.now()};save();readingPlanPicker();toast(v9Text('Rencana baca disimpan lokal','Reading plan saved locally','阅读计划已保存在本地'))},'btn primary'));
+ if(!saved)return;
+ const done=saved.done||{},completed=Object.values(done).filter(Boolean).length;
+ const dashboard=elt('div','plan-summary');dashboard.append(elt('strong',null,`${completed} / ${saved.days} hari selesai · ${Math.round(completed/saved.days*100)}%`));const bar=elt('div','plan-progress');const fill=elt('i');fill.style.width=`${completed/saved.days*100}%`;bar.append(fill);dashboard.append(bar);const today=dayDelta(saved.startDate,localIsoDate());
+ const doneVerses=()=>Object.keys(done).filter(k=>done[k]).reduce((sum,k)=>sum+planDayRange(+k,saved.days).count,0);const verseDoneLabel=elt('p','small muted',`${doneVerses().toLocaleString('id-ID')} dari ${READING_TOTAL.toLocaleString('id-ID')} ayat dijadwalkan selesai.`);dashboard.append(verseDoneLabel);dashboard.append(elt('p','small muted',today>=0&&today<saved.days?`Hari ini: hari ke-${today+1} dari ${saved.days}`:today<0?`Rencana dimulai ${saved.startDate}`:'Jangka waktu rencana sudah lewat. Centang hari yang sudah dibaca untuk mencatat progres.'));body.append(dashboard);
+ const daysList=elt('div','plan-days');body.append(daysList);
+ const showMax=saved.days>150?100:saved.days;let count=0;
+ function appendDays(){const finish=Math.min(saved.days,count+showMax);for(let day=count;day<finish;day++){
+  const r=planDayRange(day,saved.days),date=addIsoDays(saved.startDate,day),item=elt('div','plan-day'+(day===today?' today':''));const check=elt('input');check.type='checkbox';check.checked=!!done[day];check.title='Tandai selesai';check.onchange=()=>{if(check.checked)done[day]=true;else delete done[day];S.readingPlan.done=done;save();dashboard.querySelector('strong').textContent=`${Object.keys(done).filter(k=>done[k]).length} / ${saved.days} hari selesai`;fill.style.width=`${Object.keys(done).filter(k=>done[k]).length/saved.days*100}%`;verseDoneLabel.textContent=`${doneVerses().toLocaleString('id-ID')} dari ${READING_TOTAL.toLocaleString('id-ID')} ayat dijadwalkan selesai.`};
+  const info=elt('div','plan-day-main');info.append(elt('strong',null,`Hari ${day+1} · ${date} · ${r.count} ayat`));info.append(elt('small',null,`${planReference(r.start)} — ${planReference(r.end)}`));
+  const go=rowButton(v9Text('Baca','Read','阅读'),async()=>{await goVerse(r.start.book,r.start.ch,r.start.n)},'btn');item.append(check,info,go);daysList.append(item)
+ }count=finish;if(count<saved.days){const more=rowButton(`Tampilkan hari ${count+1}–${Math.min(count+showMax,saved.days)}`,()=>{more.remove();appendDays()},'btn');daysList.append(more)}}appendDays();
+ })}
+// Fixed, deterministic daily references. Full wording always loaded from user's existing translation API.
+const DAILY_REFS=['mzm.23.1','ams.3.5','mat.5.9','yoh.3.16','flp.4.6','rom.8.28','mzm.46.1','yes.41.10','yak.1.5','mat.6.33','kol.3.23','mzm.119.105','rom.12.2','1ko.13.4','mzm.34.8','yer.29.11','gal.5.22','1pt.5.7','luk.6.31','wah.21.4','mat.11.28','ibr.11.1','mzm.121.1','flp.4.13','2ti.1.7','yoh.14.6','ams.16.3','mzm.91.1','mat.22.37','efe.2.8'];
+function todayReference(){const date=localIsoDate();let seed=2166136261;for(const c of date){seed^=c.charCodeAt(0);seed=Math.imul(seed,16777619)>>>0}const [book,ch,n]=DAILY_REFS[seed%DAILY_REFS.length].split('.');return {book,ch:+ch,n:+n}}
+async function dailyVersePicker(){const r=todayReference(),b=BMAP[r.book];modal(appLang()==='en'?'Verse of the day':appLang()==='zh'?'每日经文':'Ayat harian',body=>{
+ const card=elt('div','daily-verse-card');card.append(elt('div','daily-glow','☀'),elt('h3',null,planReference(r)));
+ const quote=elt('p','daily-verse-text',v9Text('Mengambil ayat untuk hari ini…','Loading today’s verse…','正在加载今日经文…'));const meta=elt('div','daily-verse-meta');card.append(quote,meta);body.append(card);
+ body.append(rowButton(v9Text('Buka ayat','Open verse','打开经文'),async()=>{await goVerse(r.book,r.ch,r.n)},'btn primary'),rowButton(v9Text('📅 Rencana baca','📅 Reading plan','📅 阅读计划'),readingPlanPicker,'btn'));
+ const vid=S.cols.find(id=>!VMAP[id]?.licensed)||(appLang()==='en'?'BSB':appLang()==='zh'?'cmn_cu1':'ind_ayt');fetchOpenChapter(vid,b,r.ch).then(d=>{
+  if(!card.isConnected)return;const verse=d.ok?d.m.get(r.n):null;quote.textContent=verse||v9Text('Teks ayat belum tersedia secara offline. Buka ayat melalui pembaca saat online.','Verse text is unavailable offline. Open it in the reader when online.','离线状态下暂无经文，请联网后打开阅读器。');
+  meta.textContent=`${VMAP[vid]?.name||vid} · ${localIsoDate()}`;
+ }).catch(()=>{if(card.isConnected)quote.textContent=v9Text('Teks belum tersedia. Periksa jaringan atau buka lewat pembaca.','Verse unavailable. Check the connection or open the reader.','经文暂不可用，请检查网络或在阅读器中打开。')});
+ })}
+let easterClicks=[];function easterTap(){const now=Date.now();easterClicks=easterClicks.filter(t=>now-t<4800);easterClicks.push(now);if(easterClicks.length<7)return;easterClicks=[];easterEggPicker()}
+function easterEggPicker(){modal('✦ Shalom!',body=>{
+ const sparkle=elt('div','easter-spark','✧ ✨ ✧');body.append(sparkle,elt('h3',null,'Kamu menemukan sudut tersembunyi!'));
+ body.append(elt('p','small muted','Tujuh ketukan membuka Manna Rahasia. Tidak ada poin atau skor—hanya undangan membaca satu ayat hari ini.'));
+ body.append(rowButton('☀ Buka ayat harian',dailyVersePicker,'btn primary'));
+ })}
+
 function initHandlers(){
- $('brandHome').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};$('languageBtn').onclick=languagePicker;
- $('bookBtn').onclick=bookPicker;$('originalBtn').onclick=()=>{S.showOriginal=!S.showOriginal;save();render()};$('markBtn').onclick=()=>{S.highlightMode=!S.highlightMode;updateChrome()};$('notesBtn').onclick=notePicker;$('bookmarkBtn').onclick=bookmarksPicker;
+ $('brandHome').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});easterTap()};$('languageBtn').onclick=languagePicker;
+ $('bookBtn').onclick=bookPicker;$('originalBtn').onclick=()=>{S.showOriginal=!S.showOriginal;save();render()};$('markBtn').onclick=()=>{S.highlightMode=!S.highlightMode;updateChrome()};$('notesBtn').onclick=()=>notePicker();$('bookmarkBtn').onclick=bookmarksPicker;
  $('searchBtn').onclick=searchPicker;$('offlineBtn').onclick=offlinePicker;$('accountBtn').onclick=()=>toast('Mode lokal aktif');$('settingsBtn').onclick=settingsPicker;
  $('prevBtn').onclick=()=>shiftChapter(-1);$('nextBtn').onclick=()=>shiftChapter(1);$('closeModal').onclick=closeModal;
  $('readerWidthBtn').onclick=()=>{S.widthMode=S.widthMode==='wide'?'comfort':'wide';save();updateChrome()};
- $('readerSettingsBtn').onclick=readingSettingsPicker;$('readerFocusBtn').onclick=toggleReaderFocus;
+ $('readerSettingsBtn').onclick=readingSettingsPicker;$('readerFocusBtn').onclick=toggleReaderFocus;$('readingPlanBtn').onclick=readingPlanPicker;$('dailyVerseBtn').onclick=dailyVersePicker;
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&S.readerFocus){S.readerFocus=false;save();updateChrome()}});
  $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
  $('importFile').addEventListener('change',e=>importBackup(e.target.files?.[0]));
@@ -1834,7 +2134,7 @@ function runSelfTests(){const cases=[
  if(demo.get(16)!=='For God loved.')errors.push({case:'NLT parser',actual:demo.get(16)});
  return {passed:cases.length+3-errors.length,failed:errors.length,errors};
 }
-window.IntermediateBibleTest={runSelfTests,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S};
+window.IntermediateBibleTest={editNote,runSelfTests,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S,parseNoteReferences,saveNoteGroup,noteGroupsFor,showNoteGroup,patchNoteIndicatorsDom,planVerseAt,planDayRange,readingPlanPicker,dailyVersePicker,readingTotal:READING_TOTAL};
 restore();initHandlers();render();$('syncState').textContent='● Tersimpan lokal';
 </script>
 </body>
