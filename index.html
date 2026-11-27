@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23201e19'/%3E%3Cpath d='M32 15C25 9 15 11 8 14v36c11-4 19-2 24 4 6-6 14-8 24-4V14C48 11 39 9 32 15Z' fill='none' stroke='%23e4b75a' stroke-width='3'/%3E%3Cpath d='M32 15v39m12-31v16m-8-8h16' stroke='%23e4b75a' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#aa873e"><meta name="description" content="Intermediate Bible — pembaca multi-versi, anotasi lokal, dan pencarian bahasa asli.">
-<title>Intermediate Bible — Reader v9.2 · Local</title>
+<title>Intermediate Bible — Reader v10.7 · Local + Cloud Optional</title>
 <style>
 :root{--bg:#fbfaf6;--panel:#fff;--raised:#f2eee6;--line:#ded8cc;--ink:#252018;--mute:#786f64;--accent:#9b762b;--soft:#f7edcf;--shadow:0 18px 55px rgba(30,25,17,.13);--fs:18px}
 html[data-theme=dark]{--bg:#13120f;--panel:#201e19;--raised:#29261f;--line:#3d382e;--ink:#ece5d7;--mute:#afa596;--accent:#e4b75a;--soft:#40341f;--shadow:0 18px 55px rgba(0,0,0,.38)}
@@ -480,25 +480,231 @@ html[data-theme="dark"]{--highlight-neutral:#1a1a1a}
 .note-ref-manual textarea{margin:10px 0 7px}
 @media(max-width:650px){.note-ref-selector{padding:10px}.note-ref-filters{grid-template-columns:minmax(0,1fr) 105px;gap:6px}.note-verse-choices{grid-template-columns:repeat(6,minmax(0,1fr));max-height:205px}.note-ref-chip{font-size:11px}.note-verse-choice{min-height:42px}}
 
+/* v10: select precise text per edition; keep chapter-level outline independent. */
+.verse-text{white-space:pre-wrap;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;cursor:text;touch-action:pan-y}
+.text-range-mark{color:inherit!important;background:color-mix(in srgb,var(--text-mark) 72%,var(--panel))!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:2px solid var(--text-mark);border-radius:3px;cursor:pointer;padding:1px 0}
+/* v10.1: compact help and touch-friendly custom colour picker. */
+.help-disclosure{position:relative;display:inline-flex;align-items:center;flex-shrink:0}
+.help-disclosure>summary{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;list-style:none;border-radius:50%;border:1px solid var(--line);background:var(--raised);color:var(--ink);font-size:17px;cursor:pointer;user-select:none}
+.help-disclosure>summary::-webkit-details-marker{display:none}
+.help-disclosure[open] .help-pop{position:absolute;top:calc(100% + 9px);right:0;z-index:1300;width:min(320px,85vw);padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);font:13px/1.55 system-ui,sans-serif;color:var(--ink)}
+.note-editor>.help-disclosure{margin:2px 0 10px}
+.color-wheel-visible{appearance:none;-webkit-appearance:none;width:34px!important;height:34px!important;min-height:34px;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--raised)!important;padding:3px!important;cursor:pointer;flex:0 0 34px}
+.color-wheel-visible::-webkit-color-swatch-wrapper{padding:0}
+.color-wheel-visible::-webkit-color-swatch{border-radius:6px;border:0}
+.sw,.text-color-choice,.note-swatch{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.note-more{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--raised);margin:14px 0}
+.note-more>summary{font:700 13px system-ui,sans-serif;color:var(--ink);cursor:pointer;padding:4px 2px}
+.note-more:not([open]){padding:10px 12px}
+.note-more[open]>summary{margin-bottom:8px}
+.note-more>p{margin:7px 0}
+@media(max-width:650px){.help-disclosure[open] .help-pop{right:-34px}.text-selection-toolbar{max-height:42vh;overflow-y:auto}}
+.text-selection-toolbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(72px,env(safe-area-inset-bottom));z-index:1100;width:min(95vw,540px);display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px;background:var(--panel);border:1px solid var(--accent);border-radius:15px;box-shadow:0 8px 40px rgba(0,0,0,.4)}
+.selection-quote{flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12px system-ui,sans-serif;color:var(--mute)}
+.text-color-choice{height:32px;width:32px;border:2px solid var(--line);border-radius:10px;flex:0 0 32px}
+.text-add-note{font-size:12px!important;min-height:32px}.text-menu-close{border:1px solid var(--line);background:var(--raised);color:var(--ink);border-radius:8px;min-width:32px;min-height:32px}
+.note-quote-item{display:flex;align-items:flex-start;gap:9px;background:var(--raised);padding:9px;border-radius:10px;margin:7px 0;font-size:13px;overflow-wrap:anywhere}
+.note-quote-item>span{flex:1}.note-quote-item blockquote{margin:0}.note-quote-item p{margin:7px 0;white-space:pre-wrap}
+.note-quote-editor{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px;margin:16px 0;display:grid;gap:8px}
+.note-quote-editor .input{width:100%;max-width:100%;min-width:0}.cloud-sql{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--raised);padding:10px;border-radius:8px;font:11px ui-monospace,monospace}
+.vrow{scroll-margin-top:clamp(100px,18vh,220px)}
+
+/* v10.2: compact highlight controls and explicit per-mark transparency. */
+.highlight-tools{border-bottom:1px solid var(--line);background:var(--panel);padding:0 clamp(12px,3vw,24px)}
+.highlight-tools>summary{display:inline-flex;gap:8px;align-items:center;margin:5px 0 8px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;background:var(--raised);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}
+.highlight-tools-body{display:grid;gap:9px;max-width:800px;margin:0 0 12px;padding:8px;border:1px solid var(--line);border-radius:12px}
+.highlight-subgroup{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--raised);padding:7px 11px}
+.highlight-subgroup>summary{font-size:13px;font-weight:700;cursor:pointer;padding:4px 0}
+.highlight-subgroup[open]>summary{margin-bottom:8px}
+.highlight-swatches{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.highlight-swatches .btn{font-size:12px}
+.highlight-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opacity-control{display:grid;grid-template-columns:minmax(110px,auto) minmax(120px,1fr) 45px;gap:9px;align-items:center;margin:10px 0 6px}
+.opacity-control input{width:100%;min-width:0;accent-color:var(--accent)}.opacity-control output{font:700 12px system-ui;text-align:right;color:var(--ink)}
+.text-selection-toolbar .opacity-control{flex:1 0 100%}
+.reader-shell .mark-group{background:var(--mark-bg)!important}
+.text-range-mark{background:color-mix(in srgb,var(--text-mark) var(--text-opacity,72%),transparent)!important}
+.note-group-card,.note-single-reading{background:var(--note-wash,var(--raised))}
+.note-edition-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:210px;overflow:auto;margin:9px 0 12px}.note-edition-check{display:flex;gap:7px;align-items:center;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:11px;cursor:pointer}.note-edition-check input{accent-color:var(--accent);flex-shrink:0}@media(max-width:480px){.note-edition-checks{grid-template-columns:1fr}}
+.daily-version-details{margin-top:13px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.daily-version-details>summary{color:var(--ink);font-weight:700;cursor:pointer;font-size:13px}
+.daily-version-details .input{margin:10px 0;max-width:100%}
+.reader-shell .vcell{touch-action:manipulation}
+@media(max-width:540px){.opacity-control{grid-template-columns:1fr 38px}.opacity-control .small{grid-column:1/-1}.highlight-tools-body{padding:6px}.daily-version-details{padding:9px}}
+/* v10.3: Highlights controls live in a compact two-tab modal. */
+.top > #highlightTools{display:none!important}
+#highlightTools.modal-highlight-tools{display:block!important;padding:0;border:0;background:transparent;width:100%}
+#highlightTools.modal-highlight-tools>summary{display:none!important}
+#highlightTools.modal-highlight-tools .highlight-tools-body{border:0;max-width:100%;padding:4px 0;margin:0}
+#highlightTools.modal-highlight-tools .highlight-subgroup[hidden]{display:none!important}
+.highlight-modal-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:5px 0 14px}
+.highlight-modal-tabs .btn{min-height:45px;font-weight:650;white-space:normal}
+.note-edition-summary{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.note-edition-summary>span{background:var(--raised);border:1px solid var(--line);padding:4px 8px;border-radius:7px;font-size:11px;font-weight:700;color:var(--ink)}
+.cloud-provider-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+.cloud-provider-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--raised);display:grid;gap:8px}
+.cloud-provider-card strong{font-size:14px}.cloud-provider-card p{font-size:12px;color:var(--mute);margin:0;line-height:1.5}
+.cloud-provider-card .btn{min-height:39px}
+.cloud-guide{border:1px solid var(--line);border-radius:11px;padding:10px;margin:12px 0;background:var(--raised)}
+.cloud-guide>summary{cursor:pointer;font-weight:700}.cloud-guide li{margin:8px 0;line-height:1.55;font-size:13px}
+.cloud-guide a{color:var(--accent)}
+@media(max-width:480px){.cloud-provider-grid{grid-template-columns:1fr}}
+/* v10.4: unified note editor, rich note highlighting, concise version picker. */
+.note-rich-input{min-height:142px;max-height:42vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);outline:none;user-select:text;-webkit-user-select:text}
+.note-rich-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
+.note-rich-input:empty::before{content:attr(data-placeholder);color:var(--mute);pointer-events:none}
+.note-highlight-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:9px 0 14px}
+.note-highlight-toolbar .note-swatch{min-width:28px;width:28px;min-height:28px;height:28px;border-radius:8px}
+.note-rich-mark{background:color-mix(in srgb,var(--note-ink) 60%,transparent);border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note-content-reader{font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;min-height:24px;margin:8px 0 16px;padding:13px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--note-accent);border-radius:10px}
+.note-content-reader .note-rich-mark{white-space:pre-wrap}
+.note-ref-selector{margin:8px 0 14px}
+.note-version-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0 7px}
+.note-version-row>strong{font-size:13px;flex:1}
+.note-version-toggle{max-width:100%;text-align:left}
+.note-version-chooser{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);margin:4px 0 12px}
+.note-version-chooser[hidden]{display:none!important}
+.note-version-chooser .input{width:100%;margin-bottom:8px}
+.note-active-versions{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.note-active-versions span{font-size:11px;padding:4px 8px;background:var(--raised);border:1px solid var(--line);border-radius:99px}
+.note-quote-preview{margin:12px 0;padding:12px;background:var(--raised);border:1px solid var(--line);border-radius:10px}
+.note-quote-preview .note-quote-collapsible>div{max-height:235px;overflow:auto}
+.note-quote-collapsible{margin:10px 0;border:1px solid var(--line);border-radius:9px;padding:10px}
+.note-quote-collapsible>summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--ink)}
+.note-quote-preview strong{font-size:12px}.note-quote-preview p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-quote-preview .note-quote-item{display:flex;gap:8px;justify-content:space-between}
+.note-reading-title{font-size:12px;text-transform:uppercase;letter-spacing:.055em;color:var(--mute);font-weight:750;margin:12px 0 4px}
+.note-reader-verse{padding:10px 12px;background:var(--raised);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.note-reader-verse strong{display:block;font-size:12px;color:var(--accent);margin-bottom:5px}
+.note-reader-verse p{margin:0;line-height:1.65;white-space:pre-wrap}
+.cloud-guide .cloud-guide-step{margin:6px 0}
+.note-appearance{margin:6px 0 13px;border:1px solid var(--line);background:var(--raised);border-radius:10px;padding:8px 11px}
+.note-appearance>summary{display:flex;align-items:center;gap:9px;cursor:pointer;font:700 12px system-ui,sans-serif;list-style:none}
+.note-appearance>summary::-webkit-details-marker{display:none}
+.note-appearance>summary::after{content:"▾";margin-left:auto;color:var(--mute)}
+.note-appearance .note-color-swatches{margin-top:10px}
+.note-appearance .opacity-control{margin-bottom:3px}
+@media(max-width:480px){.note-ref-selector{padding:10px}.note-rich-input{min-height:115px}.note-version-row>strong{flex-basis:100%}}
+
+/* v10.5: restore the classic two-tab Highlights UI, compact edition filters in note Read. */
+.highlight-modal-tabs .btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.note-edition-summary.note-read-filters{gap:7px;align-items:center;margin:10px 0 13px}
+.note-read-filters .btn{font-size:12px;font-weight:700;padding:7px 11px;border-radius:99px;min-height:33px;background:var(--raised);border:1px solid var(--line)}
+.note-read-filters .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}
+.note-read-filters .note-filter-num{font-size:10px;opacity:.8;margin-left:3px}
+.note-read-quote-list{max-height:50vh;overflow-y:auto;overscroll-behavior:contain;margin:6px 0}
+.note-read-quote-list .note-reader-verse{margin:6px 0 8px}
+.note-reader-verse .note-verse-link{border:0;background:none;padding:0;font:700 12px system-ui;color:var(--accent);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.note-ref-quote-row{padding:9px 10px;margin:7px 0;border-radius:9px;border:1px solid var(--line);background:var(--panel)}
+.note-ref-quote-row>strong{font-size:12px;display:block;margin-bottom:7px;color:var(--ink)}
+.note-quote-pair{display:grid;grid-template-columns:60px minmax(0,1fr) 31px;align-items:start;gap:7px;padding:5px 0;border-top:1px solid var(--line)}
+.note-quote-pair:first-of-type{border-top:0}
+.note-quote-pair .note-quote-version{font-size:11px;font-weight:750;color:var(--accent);padding:3px 0}
+.note-quote-pair .note-quote-text{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:70px;overflow:auto;line-height:1.5}
+.note-quote-pair .note-quote-missing{color:var(--mute);font-style:italic}
+.note-quote-pair .btn{padding:3px;min-width:28px;min-height:26px;font-size:14px}
+.note-quote-preview .note-quote-collapsible>div{max-height:345px}
+.note-quote-preview .note-quote-guide{color:var(--mute)}
+@media(max-width:490px){.note-read-quote-list{max-height:45vh}.note-quote-pair{grid-template-columns:42px minmax(0,1fr) 27px}}
+/* v10.6 — classic quick colour palette, both highlight types visible without tabs. */
+.top > #highlightTools{display:none!important}
+.top > #highlightTools[open]{display:block!important}
+#highlightTools{padding:4px clamp(10px,3vw,18px) 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+#highlightTools>summary{display:none}
+#highlightTools .highlight-tools-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;border:0;margin:0;padding:7px 0;gap:10px}
+#highlightTools .palette-section{padding:10px;min-width:0}
+#highlightTools .palette-heading{display:block;margin:1px 0 9px;font-size:12px;color:var(--ink)}
+#highlightTools .highlight-swatches{gap:7px}
+#highlightTools .highlight-swatches .sw,#highlightTools .highlight-swatches .text-color-choice{width:30px;height:30px;min-height:30px;min-width:30px;border-radius:10px;padding:0;border:2px solid rgba(0,0,0,.12)}
+#highlightTools .highlight-swatches .sw.active,#highlightTools .highlight-swatches .text-color-choice.active{outline:2px solid var(--accent);outline-offset:2px}
+#highlightTools .highlight-actions{grid-column:1/-1;padding:0 3px}
+#highlightTools .palette-transparency{margin-top:7px}
+#highlightTools .palette-transparency>summary{font-size:11px;color:var(--mute);cursor:pointer;padding:3px 0}
+#highlightTools .palette-section>p.tiny{display:none}
+#highlightTools .highlight-swatches .btn{white-space:normal;text-align:center}
+@media(max-width:600px){#highlightTools .highlight-tools-body{grid-template-columns:minmax(0,1fr)}#highlightTools .highlight-swatches{gap:8px}}
+/* v10.7: earlier palette layout, with the original Text Highlights controls preserved. */
+#highlightTools .highlight-tools-body{grid-template-columns:minmax(0,1fr);gap:8px;max-width:790px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--panel)}
+#highlightTools .classic-whole-palette{display:block;border:1px solid var(--line);border-radius:10px;background:var(--raised);padding:10px 12px}
+#highlightTools .classic-whole-palette .palette-heading{font-size:13px;font-weight:700;margin:0 0 9px}
+#highlightTools .classic-whole-palette .highlight-swatches{gap:8px}
+#highlightTools .classic-whole-palette .highlight-swatches .tiny{display:none}
+#highlightTools .classic-whole-palette>.btn{font-size:12px;min-height:32px;margin-top:9px}
+#highlightTools .classic-whole-palette .palette-transparency{margin-top:9px}
+#highlightTools .highlight-actions{grid-column:1;min-height:30px}
+@media(max-width:600px){#highlightTools .classic-whole-palette .highlight-swatches{gap:7px}}
+/* v10.6 — select multiple references for each hand-written quotation. */
+.manual-quote-compose{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--raised);display:grid;gap:10px}
+.manual-quote-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.manual-quote-ref-list{max-height:190px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;padding:5px 0}
+.manual-quote-ref-option{display:flex;align-items:center;gap:7px;padding:7px 8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12px;min-width:0}
+.manual-quote-ref-option input{accent-color:var(--accent)}
+.manual-quote-preview{border:1px solid var(--line);border-radius:10px;padding:9px;margin:4px 0;background:var(--panel)}
+.manual-quote-preview small{color:var(--mute);font-size:11px}
+.manual-quote-preview p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:6px 0}
+.manual-quote-preview .flex{margin-top:6px}
+/* v10.7: per-quotation notes in both editor and Read. */
+.manual-quote-note-preview{margin-top:7px;padding:8px 10px;border-left:3px solid var(--accent);border-radius:7px;background:var(--raised)}
+.manual-quote-note-preview p{margin:4px 0 0}
+.note-reader-verse .quote-scripture-text{white-space:pre-wrap;line-height:1.65;margin:9px 0}
+.note-reader-verse .quote-specific-note{margin:10px 0 4px;border-left:3px solid var(--note-accent,var(--accent));background:var(--raised);padding:9px 11px;border-radius:8px}
+.quote-specific-note .note-quote-comment-title{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:5px}
+.quote-specific-note p{margin:0;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+
+/* v10.8 — exact v10.1 compact Mark palette requested by screenshot. */
+.top>#highlightTools{display:none!important}
+.top>#highlightTools[open]{display:block!important}
+#highlightTools{padding:0;background:var(--panel);border:0}
+#highlightTools>summary{display:none!important}
+#highlightTools #colorStrip.highlight-tools-body{display:flex!important;flex-wrap:nowrap;align-items:center;gap:7px;max-width:none;width:100%;margin:0;padding:5px clamp(12px,3vw,24px) 10px;border:0;border-radius:0;background:transparent;overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
+#highlightTools #colorStrip .classic-mark-label{flex:0 0 auto;font-size:12px}
+#highlightTools #colorStrip .classic-mark-swatch{width:34px;min-width:34px;height:37px;min-height:37px;flex:0 0 34px;border-radius:11px;padding:0;border:2px solid var(--line);box-sizing:border-box;cursor:pointer}
+#highlightTools #colorStrip .classic-mark-swatch.active{outline:2px solid var(--accent);outline-offset:2px}
+#highlightTools #colorStrip .classic-mark-wheel{width:34px!important;min-width:34px;height:37px!important;min-height:37px;border-radius:11px!important;flex:0 0 34px;padding:3px!important}
+#highlightTools #colorStrip .classic-mark-info{flex:0 0 auto;font-size:16px;min-width:35px;height:37px;padding:4px 9px}
+#highlightTools #colorStrip .classic-mark-index{flex:0 0 auto;font-size:12px;height:37px;padding:7px 11px}
+.text-highlight-advanced{margin:12px 0 2px;border:1px solid var(--line);padding:9px;border-radius:10px}
+.text-highlight-advanced>summary{cursor:pointer;font-size:12px;color:var(--ink)}
+.text-highlight-advanced .palette-section{margin:12px 0 4px}
+.text-highlight-advanced .highlight-swatches{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.text-highlight-advanced .palette-transparency{margin:9px 0}
+.note-main-separate{margin:9px 0 14px}
+.note-main-separate>summary{font-size:12px;font-weight:700;cursor:pointer;color:var(--mute);padding:9px 0}
+.note-main-separate>.note-content-reader{margin:8px 0 0}
+
+/* v10.9 — Let Read scroll as one document so a quote's verses and its private note
+   are not trapped inside a second scroll panel. */
+.note-read-quote-list{max-height:none!important;overflow:visible!important}
+/* v10.9 — Bible text loaded inside each manual quotation's Read card. */
+.note-reader-verse .quote-actual-scripture{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:8px 0}
+.quote-scripture-heading{font-size:11px;font-weight:750;color:var(--mute);margin-bottom:6px}
+.quote-scripture-verse{padding:5px 0;border-top:1px solid var(--line)}
+.quote-scripture-verse:first-of-type{border-top:0}
+.quote-scripture-verse strong{font-size:11px;color:var(--accent)}
+.quote-scripture-verse p{white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere;margin:3px 0 5px;font-size:13px}
+.note-reader-verse .quote-manual-text{padding:6px 2px}
+/* Use the browser/OS native selection colour and handles; no custom overlay. */
+
 </style>
 </head>
-<body>
+<body data-ui-revision="v10.13">
 <header class="top">
  <div class="toolbar">
  <a class="brand" href="#" id="brandHome" title="Intermediate Bible"><span class="logo"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 9c-6-5-13-5-20-2v29c8-3 15-2 20 3 5-5 12-6 20-3V7C37 4 30 4 24 9Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 9v30M34 12v14M28 18h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>Intermediate Bible</span></a>
  <button class="ic" id="bookBtn" title="Pilih kitab dan pasal">📖 <span id="chapterLabel">Kejadian 1</span></button>
  <button class="ic" id="originalBtn" title="Teks bahasa asli">א</button>
- <button class="ic" id="markBtn" title="Mode sorot">🎨</button>
+ <button class="ic" id="markBtn" title="Sorot ayat · Mark">🎨</button>
  <button class="ic" id="notesBtn" title="Catatan">📑</button>
  <button class="ic" id="bookmarkBtn" title="Bookmark">📌</button>
  <button class="ic" id="searchBtn" title="Cari ayat">⌕</button>
  <button class="ic" id="offlineBtn" title="Unduhan offline">⬇</button>
+ <button class="ic" id="cloudBtn" title="Cloud backup · Supabase">☁</button>
  <span class="grow"></span><span class="status" id="syncState">● Tersimpan lokal</span>
  <button class="ic" id="accountBtn" title="Akun (nonaktif: penyimpanan lokal)" hidden aria-hidden="true" tabindex="-1">👤</button>
  <button class="ic" id="languageBtn" title="Bahasa antarmuka / UI language">🌐</button>
  <button class="ic" id="settingsBtn" title="Pengaturan">⚙</button>
  </div>
- <div id="colorStrip" class="vers" style="display:none"></div>
+ <details id="highlightTools" class="highlight-tools"><summary>🖍 <span id="highlightToolTitle">Sorot & stabilo teks</span></summary><div id="colorStrip" class="highlight-tools-body"></div></details>
  <div id="versionStrip" class="vers"></div>
 </header>
 <main class="content" id="readerRegion">
@@ -635,26 +841,41 @@ const UI={
 function appLang(){return S.uiLang==='auto'?languageCode(VMAP[S.cols[0]]):S.uiLang}
 function T(k){return UI[appLang()]?.[k]||UI.id[k]||k}
 function bookName(b){return appLang()==='en'?b.en:appLang()==='zh'?b.zh:b.name}
-async function goVerse(book,chapter,verse){await navigate(book,chapter);const n=document.getElementById('v'+verse);if(n){n.scrollIntoView({behavior:'smooth',block:'center'});n.classList.add('jump-target');setTimeout(()=>n.classList.remove('jump-target'),2400)}else toast('Ayat '+verse+' tidak tersedia untuk pasal ini')}
+async function goVerse(book,chapter,verse){
+ const same=book===S.book&&Number(chapter)===S.ch;
+ if(same){closeModal()}else await navigate(book,chapter);
+ const target=document.getElementById('v'+Number(verse||1));
+ if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.classList.add('jump-target');setTimeout(()=>target.classList.remove('jump-target'),2400)}
+ else toast(v9Text('Ayat tidak tersedia pada pasal ini','Verse unavailable in this chapter','当前章节无此节'));
+}
+async function goFirstRef(refs){const first=[...(refs||[])].filter(r=>/^\w+\.\d+\.\d+$/.test(r)).sort(noteRefSort)[0];if(!first)return;const [b,c,n]=first.split('.');await goVerse(b,+c,+n)}
+function noteRefSort(a,b){const x=a.split('.'),y=b.split('.');return BOOKS.findIndex(z=>z.id===x[0])-BOOKS.findIndex(z=>z.id===y[0])||+x[1]-(+y[1])||+x[2]-(+y[2])}
+
 
 const COLORS=['#f3ce61','#b3e1b0','#acd7f5','#eaa9b5','#cbb7ef'];
 // Preserve the existing storage key so opening v7 does not reset user annotations.
 const STORAGE_KEY='intermediateBible:firebase:v1'; const LEGACY_KEY='wb2:state';
 const TEXT_ENGINE=6;
+function isUnsafeSupaKey(value){
+ const k=String(value||'').trim();
+ if(/^sb_secret_/i.test(k)||/^sb_(?!publishable_)/i.test(k)||/service_role/i.test(k))return true;
+ const parts=k.split('.');if(parts.length===3){try{return JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch{}}
+ return false;
+}
 const MAX_FILE=4*1024*1024;
 const randomId=()=>globalThis.crypto?.randomUUID?.()||String(Date.now())+'_'+Math.random().toString(36).slice(2);
 let DEVICE_ID=localStorage.getItem('ib:deviceId')||randomId();localStorage.setItem('ib:deviceId',DEVICE_ID);
-const blank=()=>({book:'kej',ch:1,cols:['ind_ayt','BSB'],dark:true,fs:18,widthMode:'wide',layout:'parallel',lineHeight:1.8,columnGap:20,verseSpacing:7,fontFamily:'serif',uiLang:'auto',versionTint:'subtle',showVerseNumbers:true,readerFocus:false,highlightMode:false,highlightColor:COLORS[0],records:{},dirty:{},noteGroups:[],noteGroupsMigrated:false,readingPlan:null,showOriginal:false,version:2});
+const blank=()=>({book:'kej',ch:1,cols:['ind_ayt','BSB'],dark:true,fs:18,widthMode:'wide',layout:'parallel',lineHeight:1.8,columnGap:20,verseSpacing:7,fontFamily:'serif',uiLang:'auto',versionTint:'subtle',showVerseNumbers:true,readerFocus:false,highlightMode:false,highlightColor:COLORS[0],highlightOpacity:20,textMarkColor:'#acd7f5',textMarkOpacity:72,records:{},dirty:{},noteGroups:[],noteGroupsMigrated:false,textHighlights:{},readingPlan:null,showOriginal:false,version:2});
 // ADMIN BUILD CONFIG (non-secret Firebase Web configuration): supplied only when the
 // project owner connects and authorizes a Google/Firebase project. The application
 // intentionally has no public Firebase administration form. Never paste a service
 // account private key or the ESV publisher key into this HTML.
 const FIREBASE_WEB_CONFIG = null;
-let S=blank(); let SETTINGS={firebase:{},nltKey:'',esvEndpoint:'',proxy:'',nltIframe:true};
+let S=blank(); let SETTINGS={firebase:{},nltKey:'',esvEndpoint:'',proxy:'',nltIframe:true,cloud:{url:'',anonKey:'',email:'',auto:false,lastRemoteVersion:''}};
 let fbase=null,fb=null,unsubscribe=null,flushTimer=null,authBusy=false,renderSeq=0,modalCleanup=null;
 const memory=new Map(); const requests=new Map(); let indexed=null; let cancelDownload=false;
 function safeJson(s,fall){try{return JSON.parse(s)}catch{return fall}}
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({...S,highlightMode:false}))}catch(e){console.warn('Penyimpanan lokal penuh',e);toast('Penyimpanan lokal penuh. Ekspor cadangan.')}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({...S,highlightMode:false}));queueCloudBackup()}catch(e){console.warn('Penyimpanan lokal penuh',e);toast('Penyimpanan lokal penuh. Ekspor cadangan.')}}
 function saveSettings(){localStorage.setItem('ib:settings',JSON.stringify(SETTINGS))}
 function getBook(){return BMAP[S.book]||BOOKS[0]}
 function keyOf(b,ch,n){return `${b}.${ch}.${n}`}
@@ -683,6 +904,11 @@ function restore(){
  if(saved&&saved.records){S={...blank(),...saved,dirty:saved.dirty||{}};S.highlightMode=false;}
  else {const legacy=safeJson(localStorage.getItem(LEGACY_KEY),null);if(legacy)oldToNew(legacy)}
  SETTINGS={...SETTINGS,...safeJson(localStorage.getItem('ib:settings'),{})};
+ SETTINGS.cloud={url:'',anonKey:'',email:'',auto:false,lastRemoteVersion:'',...(SETTINGS.cloud||{})};
+ if(isUnsafeSupaKey(SETTINGS.cloud.anonKey)){SETTINGS.cloud.anonKey='';SETTINGS.cloud.auto=false;saveSettings();}
+
+ if(!S.textHighlights||typeof S.textHighlights!=='object'||Array.isArray(S.textHighlights))S.textHighlights={};
+ if(!Array.isArray(S.noteGroups))S.noteGroups=[];
  if(FIREBASE_WEB_CONFIG?.apiKey&&FIREBASE_WEB_CONFIG?.projectId){SETTINGS.firebase={...FIREBASE_WEB_CONFIG}};
  migrateLegacyNotes();
  if(!BMAP[S.book])S.book='kej';S.ch=Math.min(getBook().ch,Math.max(1,Number(S.ch)||1));
@@ -695,6 +921,7 @@ function restore(){
  S.fontFamily=['serif','sans'].includes(S.fontFamily)?S.fontFamily:'serif';
  S.versionTint=['none','subtle','medium'].includes(S.versionTint)?S.versionTint:'subtle';
  S.uiLang=['auto','id','en','zh'].includes(S.uiLang)?S.uiLang:'auto';
+ S.highlightOpacity=Math.max(0,Math.min(70,Number(S.highlightOpacity??20)));S.textMarkOpacity=Math.max(10,Math.min(100,Number(S.textMarkOpacity??72)));S.textMarkColor=/^#[0-9a-f]{6}$/i.test(S.textMarkColor||'')?S.textMarkColor:'#acd7f5';
  S.showVerseNumbers=S.showVerseNumbers!==false;
  S.cols=(S.cols||[]).filter(c=>VMAP[c]).slice(0,8);if(!S.cols.length)S.cols=['ind_ayt'];
 }
@@ -702,8 +929,39 @@ function toast(msg){document.querySelector('.toast')?.remove();const n=document.
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function elt(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=String(content);return e}
 function rowButton(label,click,css='btn'){const b=elt('button',css,label);b.type='button';b.addEventListener('click',click);return b}
+/* A brief instruction is a one-tap ⓘ, not a permanent paragraph. */
+function quickHelp(id,en,zh){
+ const d=elt('details','help-disclosure'),s=elt('summary','', 'ⓘ'),pop=elt('div','help-pop',v9Text(id,en,zh));
+ s.title=v9Text('Petunjuk','Help','使用说明');s.setAttribute('aria-label',s.title);
+ d.append(s,pop);return d;
+}
+/* Tap = preset. Hold >= 480 ms = native colour wheel. The visible colour
+   input is a fallback when a mobile browser blocks opening a picker from hold. */
+function attachColorHold(button,input){
+ let started=0,long=false,blockedUntil=0,activeId=null;
+ button.title=(button.title?button.title+' · ':'')+v9Text('Tahan untuk roda warna','Hold for colour wheel','长按打开调色盘');
+ button.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;started=Date.now();activeId=e.pointerId;long=false});
+ button.addEventListener('pointerup',e=>{if(started&&activeId===e.pointerId&&Date.now()-started>=480){long=true;blockedUntil=Date.now()+850;input.value=input.value||'#acd7f5';input.click()}started=0;activeId=null});
+ button.addEventListener('pointercancel',()=>{started=0;activeId=null});
+ button.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){started=0;activeId=null}});
+ button.addEventListener('contextmenu',e=>{e.preventDefault();long=true;blockedUntil=Date.now()+850;input.click()});
+ button.addEventListener('click',e=>{if(long||Date.now()<blockedUntil){e.preventDefault();e.stopImmediatePropagation();long=false}},true);
+}
+function customColorInput(value,onChange,commitOnly=false){const el=elt('input','color-wheel-visible');el.type='color';el.value=/^#[0-9a-f]{6}$/i.test(value||'')?value:'#acd7f5';el.title=v9Text('Warna bebas · ketuk atau tahan warna lain','Custom colour · tap or hold another swatch','自定义颜色');el.setAttribute('aria-label',el.title);if(!commitOnly)el.addEventListener('input',()=>onChange(el.value));el.addEventListener('change',()=>onChange(el.value));return el}
+
+function opacityControl(value,onChange){
+ const wrap=elt('label','opacity-control');const name=elt('span','small muted',v9Text('Transparansi latar','Background opacity','背景不透明度'));const out=elt('output',null,Math.round(value)+'%');
+ const slider=elt('input');slider.type='range';slider.min='0';slider.max='100';slider.step='5';slider.value=String(value);
+ slider.setAttribute('aria-label',name.textContent);slider.addEventListener('input',()=>{out.textContent=slider.value+'%';onChange(Number(slider.value))});
+ wrap.append(name,slider,out);return wrap;
+}
+function clampAlpha(v,def=20){return Math.max(0,Math.min(100,v===null||v===undefined||v===''?def:Number.isFinite(Number(v))?Number(v):def))}
+function highlightOpacityOf(n){return clampAlpha(valueOf(keyOf(S.book,S.ch,n),'highlightOpacity'),S.highlightOpacity??20)}
+function doVerseHighlight(k,n){const old=valueOf(k,'highlight');const next=old===S.highlightColor?null:S.highlightColor;
+ recordChanged(k,'highlight',next);if(next)recordChanged(k,'highlightOpacity',S.highlightOpacity??20);patchHighlightDom(n);
+}
 function control(label,value,change,options){const wrap=elt('div');const l=elt('label','field',label);const el=options?elt('select','input'):elt('input','input');if(options){for(const [val,text] of options){const o=elt('option',null,text);o.value=val;el.append(o)}}el.value=value;el.onchange=()=>change(el.value);wrap.append(l,el);return wrap}
-function modal(title,fn){modalCleanup?.();modalCleanup=null;$('modalTitle').textContent=title;$('modalBody').classList.remove('search-modal-content');$('modalBody').replaceChildren();$('modal').classList.add('show');$('modal').setAttribute('aria-hidden','false');fn($('modalBody'));$('closeModal').focus()}
+function modal(title,fn){hideSelectionMenu();modalCleanup?.();modalCleanup=null;$('modalTitle').textContent=title;$('modalBody').classList.remove('search-modal-content');$('modalBody').replaceChildren();$('modal').classList.add('show');$('modal').setAttribute('aria-hidden','false');fn($('modalBody'));$('closeModal').focus()}
 function closeModal(){modalCleanup?.();modalCleanup=null;$('modal').classList.remove('show');$('modal').setAttribute('aria-hidden','true');$('modalBody').classList.remove('search-modal-content')}
 /* Punctuation repair: preserve original fragment boundaries when given, do not insert whitespace in reference numbers or CJK.
    Raw verse content (including surrounding whitespace) is kept until all pieces have been assembled. */
@@ -951,14 +1209,37 @@ function updateChrome(){
  $('readerFocusBtn').textContent=T(S.readerFocus?'focusExit':'focus');
  document.documentElement.lang=appLang()==='zh'?'zh-CN':appLang();
  $('chapterLabel').textContent=`${bookName(b)} ${S.ch}`;$('pageTitle').innerHTML=`${escapeHtml(bookName(b))} <small>${S.ch}</small>`;
- $('testament').textContent=b.nt?T('new'):T('old');$('markBtn').classList.toggle('active',!!S.highlightMode);$('originalBtn').classList.toggle('active',!!S.showOriginal);
- $('colorStrip').style.display=S.highlightMode?'flex':'none';$('colorStrip').replaceChildren();
- if(S.highlightMode){$('colorStrip').append(elt('span','tiny muted','Warna sorot: '));for(const c of COLORS){let n=rowButton(' ',()=>{S.highlightColor=c;save();updateChrome()},'sw'+(S.highlightColor===c?' active':''));n.style.background=c;n.title='Gunakan warna '+c;$('colorStrip').append(n)}$('colorStrip').append(elt('span','tiny muted','Ketuk ayat untuk menandai; tahan ½ detik untuk bookmark.'))}
+ $('testament').textContent=b.nt?T('new'):T('old');$('markBtn').classList.toggle('active',!!S.highlightMode||$('highlightTools').open);$('originalBtn').classList.toggle('active',!!S.showOriginal);
+ $('colorStrip').replaceChildren();
+ $('highlightToolTitle').textContent=v9Text('Sorot ayat','Mark','整节标记');
+ const strip=$('colorStrip');
+ // The classic v10.1 palette: one horizontal row, no cards, no tab layout.
+ strip.append(elt('span','classic-mark-label tiny muted',v9Text('Sorot:','Mark:','标记：')));
+ const wheel=customColorInput(S.highlightColor,v=>{S.highlightColor=v;save();strip.querySelectorAll('.classic-mark-swatch').forEach(b=>b.classList.toggle('active',b.dataset.color?.toLowerCase()===v.toLowerCase()))});
+ wheel.classList.add('classic-mark-wheel');
+ for(const c of COLORS){const n=rowButton(' ',()=>{S.highlightColor=c;save();updateChrome()},'sw classic-mark-swatch'+(S.highlightColor===c?' active':''));n.dataset.color=c;n.style.background=c;attachColorHold(n,wheel);strip.append(n)}
+ strip.append(wheel);
+ strip.append(rowButton('ⓘ',()=>modal(v9Text('Cara menandai ayat','How to mark Scripture','标记经文的方法'),body=>{
+   body.append(elt('p','small',v9Text('Ketuk warna palet lalu ketuk ayat sekali untuk menyorot seluruh ayat. Double-tap ayat untuk bookmark. Tahan teks ayat selama 0,5 detik untuk memilih kata; geser sambil menahan untuk memilih frasa. Pilih warna, lalu mode stabilo otomatis nonaktif. Tahan warna untuk roda warna.','Choose a palette colour, then tap a verse once to highlight it. Double-tap a verse to bookmark it. Hold a word for 0.5 seconds; drag while holding to extend the phrase. Select a colour to finish and turn off text highlighting. Hold a colour to open the colour wheel.','选择调色盘中的颜色，然后单击经文标记整节；双击经文可添加书签。长按文字使用独立的文字标记工具栏。')));
+   const advanced=elt('details','text-highlight-advanced');advanced.append(elt('summary',null,v9Text('Pengaturan Text Highlights (terpisah)','Text Highlights settings (separate)','文字标记设置（独立）')));
+   const words=elt('section','highlight-subgroup palette-section');words.append(elt('strong','palette-heading',v9Text('Text Highlights · Stabilo teks','Text Highlights','文字标记')));
+   const textColors=elt('div','highlight-swatches'),textWheel=customColorInput(S.textMarkColor||TX_COLORS[0],v=>{S.textMarkColor=v;save();updateChrome()});
+   for(const c of TX_COLORS){const n=rowButton(' ',()=>{S.textMarkColor=c;save();updateChrome()},'text-color-choice'+(S.textMarkColor===c?' active':''));n.style.background=c;textColors.append(n);attachColorHold(n,textWheel)}textColors.append(textWheel);words.append(textColors);
+   const wordsTransparency=elt('details','palette-transparency');wordsTransparency.append(elt('summary',null,v9Text('Transparansi teks','Text transparency','文本透明度')),opacityControl(S.textMarkOpacity,v=>{S.textMarkOpacity=v;save()}));words.append(wordsTransparency);
+   words.append(elt('p','tiny muted',v9Text('Tahan teks 0,5 detik; geser untuk memperluas frasa, kemudian pilih warna. Mode otomatis berhenti setelah warna dipilih.','Hold for 0.5 seconds, drag to extend the phrase, and pick a colour. Text highlighting automatically turns off.','长按文本选择词语，再从工具栏选择颜色。')));
+   advanced.append(words);body.append(advanced);
+ }),'btn classic-mark-info'));
+ strip.append(rowButton('☷ '+v9Text('Daftar sorot','All highlights','标记列表'),highlightIndexPicker,'btn classic-mark-index'));
  $('languageBtn').textContent=appLang()==='id'?'🌐 ID':appLang()==='zh'?'🌐 中文':'🌐 EN';
  document.querySelector('.reader-tools-label b').textContent=T('reader');$('readerSettingsBtn').textContent=T('view');$('prevBtn').textContent=T('prev');$('nextBtn').textContent=T('next');
  $('searchBtn').title=T('search');$('bookBtn').title=T('navigation');
  $('prevBtn').disabled=b.id===BOOKS[0].id&&S.ch===1;$('nextBtn').disabled=b.id===BOOKS[BOOKS.length-1].id&&S.ch===b.ch;
  renderVersions();
+}
+// Classic palette shortcut; no separate two-tab Highlights dialog.
+function highlightsPicker(){
+ const palette=$('highlightTools');palette.open=true;S.highlightMode=true;save();updateChrome();
+ palette.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function renderVersions(){const strip=$('versionStrip');strip.replaceChildren();for(const vid of S.cols){const ver=VMAP[vid];const btn=rowButton(`${ver.abbr}  ×`,()=>{if(S.cols.length<2){toast('Minimal satu versi');return}S.cols=S.cols.filter(v=>v!==vid);save();render()},'pill active');btn.title=`Hapus ${ver.name}`;btn.style.setProperty('--edition-tint',editionTint(vid));btn.classList.add('edition-chip');strip.append(btn)}
  strip.append(rowButton(T('addVersion'),versionPicker,'pill'));
@@ -1167,12 +1448,13 @@ function highlightColorOf(n){
  const raw=valueOf(keyOf(S.book,S.ch,n),'highlight');
  return typeof raw==='string'&&/^#[0-9a-f]{6}$/i.test(raw)?raw.toLowerCase():null;
 }
-function markGroupFor(color){
- const group=elt('div','mark-group');applyGroupColor(group,color);return group;
+function markGroupFor(color,opacity){
+ const group=elt('div','mark-group');applyGroupColor(group,color,opacity);return group;
 }
-function applyGroupColor(group,color){
+function applyGroupColor(group,color,opacity=S.highlightOpacity??20){
  group.style.setProperty('--mark',color);
- group.style.setProperty('--mark-bg',`color-mix(in srgb, ${color} ${S.dark?'24%':'18%'}, var(--panel))`);
+ group.style.setProperty('--mark-opacity',clampAlpha(opacity)+'%');
+ group.style.setProperty('--mark-bg',`color-mix(in srgb, ${color} ${clampAlpha(opacity)}%, var(--panel))`);
 }
 function updateGroupJoinClasses(group){
  if(!group?.classList.contains('mark-group'))return;
@@ -1210,15 +1492,16 @@ function patchHighlightDom(n){
  row.style.removeProperty('--mark');row.style.removeProperty('--mark-bg');
  if(!color){updateGroupJoinClasses(prev?.parentElement);updateGroupJoinClasses(next?.parentElement);return}
  row.style.setProperty('--mark',color);
- row.style.setProperty('--mark-bg',`color-mix(in srgb, ${color} ${S.dark?'24%':'18%'}, var(--panel))`);
+ row.style.setProperty('--mark-opacity',highlightOpacityOf(n)+'%');
+ row.style.setProperty('--mark-bg',`color-mix(in srgb, ${color} ${highlightOpacityOf(n)}%, var(--panel))`);
  const left=prev&&highlightColorOf(n-1)===color&&prev.parentElement?.classList.contains('mark-group')?prev.parentElement:null;
  const right=next&&highlightColorOf(n+1)===color&&next.parentElement?.classList.contains('mark-group')?next.parentElement:null;
  let group;
  if(left){group=left;group.append(row)}
  else if(right){group=right;group.prepend(row)}
- else{group=markGroupFor(color);row.replaceWith(group);group.append(row)}
+ else{group=markGroupFor(color,highlightOpacityOf(n));row.replaceWith(group);group.append(row)}
  if(left&&right&&left!==right){for(const item of [...right.children])left.append(item);right.remove()}
- applyGroupColor(group,color);updateGroupJoinClasses(group);
+ applyGroupColor(group,color,highlightOpacityOf(Number(group.querySelector('.vrow')?.id.slice(1))||n));updateGroupJoinClasses(group);
 }
 function patchBookmarkDom(n){
  const row=document.getElementById('v'+n);if(!row)return;
@@ -1227,12 +1510,25 @@ function patchBookmarkDom(n){
   const pin=row.querySelector('.verse-pin');if(pin){pin.textContent='📌';pin.classList.toggle('is-pinned',marked);pin.hidden=!marked;pin.setAttribute('aria-label',marked?'Lepas bookmark ayat '+n:'Bookmark ayat '+n);pin.setAttribute('aria-pressed',String(marked))}
   patchNoteIndicatorsDom(k);
 }
-function bindVerseTap(node,k){let timer=null,longFired=false;const n=Number(k.split('.').at(-1));
-  node.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input')||(e.button!==0&&e.pointerType==='mouse'))return;longFired=false;timer=setTimeout(()=>{longFired=true;const val=!!valueOf(k,'bookmark');recordChanged(k,'bookmark',!val);toast(val?'Bookmark dilepas':'Bookmark dipasang');patchBookmarkDom(n)},570)});
+let preventVerseTapUntil=0;
+function bindVerseTap(node,k){let timer=null,longFired=false,lastClick=0,pendingSingle=null;const n=Number(k.split('.').at(-1));
+ const cancelSingle=()=>{if(pendingSingle){clearTimeout(pendingSingle);pendingSingle=null}};
+ node.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,a,input')||(e.button!==0&&e.pointerType==='mouse'))return;
+  longFired=false;
+  if(!e.target.closest('.vnum'))return;
+  timer=setTimeout(()=>{longFired=true;cancelSingle();lastClick=0;preventVerseTapUntil=Date.now()+900;const val=!!valueOf(k,'bookmark');recordChanged(k,'bookmark',!val);toast(val?'Bookmark dilepas':'Bookmark dipasang');patchBookmarkDom(n)},570);
+ });
  for(const ev of ['pointerup','pointercancel','pointerleave'])node.addEventListener(ev,()=>{if(timer)clearTimeout(timer)});
- node.addEventListener('click',e=>{if(e.target.closest('.original-word')||e.target.closest('button,a,input'))return;
-  if(longFired){e.preventDefault();return}
-  if(S.highlightMode){const old=valueOf(k,'highlight');recordChanged(k,'highlight',old===S.highlightColor?null:S.highlightColor);patchHighlightDom(n)}
+ node.addEventListener('click',e=>{
+  if(e.target.closest('.original-word')||e.target.closest('button,a,input'))return;
+  if(longFired||Date.now()<preventVerseTapUntil){e.preventDefault();return}
+  const now=Date.now();const twice=lastClick>0&&now-lastClick<=420;
+  if(twice){cancelSingle();lastClick=0;e.preventDefault();hideSelectionMenu();window.getSelection()?.removeAllRanges();const marked=!!valueOf(k,'bookmark');recordChanged(k,'bookmark',!marked);patchBookmarkDom(n);toast(marked?'Bookmark dilepas':'Bookmark dipasang');return}
+  lastClick=now;
+  if(selectionMenu||selectionPayload()){cancelSingle();lastClick=0;return}
+  if(e.target.closest('.text-range-mark')){const tag=e.target.closest('.text-range-mark'),owner=tag.closest('.verse-text');const item=textMarks(owner.dataset.version,owner.dataset.ref).find(m=>m.id===tag.dataset.markId);if(item){lastClick=0;editTextMark(item);return}}
+  if(S.highlightMode){cancelSingle();pendingSingle=setTimeout(()=>{pendingSingle=null;lastClick=0;if(Date.now()>=preventVerseTapUntil&&!selectionPayload())doVerseHighlight(k,n)},430)}
  });
 }
 function nltIframe(b,ch){const div=elt('div','notice');div.append(elt('strong',null,'NLT: tampilan alternatif langsung dari penerbit'));
@@ -1258,6 +1554,219 @@ const DEFAULT_VERSION_TINTS=Object.freeze({
 });
 const OTHER_TINTS=['#87CBB6','#A5B9E8','#DEB6E1','#E8C184','#92D4DD','#D6AB9B','#9DAFE7','#BDD191'];
 function editionTint(id){if(DEFAULT_VERSION_TINTS[id])return DEFAULT_VERSION_TINTS[id];let h=0;for(const c of String(id))h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return OTHER_TINTS[h%OTHER_TINTS.length]}
+/* v10: translation-specific text ranges, never shared across editions. */
+const TX_COLORS=['#f3ce61','#b3e1b0','#acd7f5','#eaa9b5','#cbb7ef','#f4b98e'];
+function textMarkKey(version,ref){return String(version)+'|'+String(ref)}
+function textMarks(version,ref){return Array.isArray(S.textHighlights?.[textMarkKey(version,ref)])?S.textHighlights[textMarkKey(version,ref)]:[]}
+function validTextMark(m,length){return m&&Number.isInteger(m.start)&&Number.isInteger(m.end)&&m.start>=0&&m.end>m.start&&m.end<=length&&/^#[0-9a-f]{6}$/i.test(m.color||'')}
+function paintTextMarks(span){
+ if(!span)return;
+ const source=span.dataset.rawText||'';span.replaceChildren();
+ const marks=textMarks(span.dataset.version,span.dataset.ref).map(m=>{
+  if(typeof m.quote==='string'&&m.quote&&source.slice(m.start,m.end)!==m.quote){const at=source.indexOf(m.quote);return at<0?null:{...m,start:at,end:at+m.quote.length}}
+  return m;
+ }).filter(m=>validTextMark(m,source.length));
+ if(!marks.length){span.textContent=source;return}
+ const breaks=[0,source.length];for(const m of marks)breaks.push(m.start,m.end);
+ const ranges=[...new Set(breaks)].sort((a,b)=>a-b);
+ for(let i=0;i<ranges.length-1;i++){
+  const a=ranges[i],b=ranges[i+1];if(a===b)continue;
+  const on=marks.filter(m=>m.start<=a&&m.end>=b).at(-1);
+  if(!on){span.append(document.createTextNode(source.slice(a,b)));continue}
+  const tag=elt('mark','text-range-mark');tag.style.setProperty('--text-mark',on.color);tag.style.setProperty('--text-opacity',(clampAlpha(on.opacity,72))+'%');tag.textContent=source.slice(a,b);
+  tag.dataset.markId=on.id;tag.title=v9Text('Ketuk untuk melihat / mengubah stabilo teks','Tap to edit this text highlight','点击编辑文字标记');
+  span.append(tag);
+ }
+}
+function appendTextVersionCell(cell,version,ref,source){
+ const e=elt('span','verse-text');e.dataset.version=version;e.dataset.ref=ref;e.dataset.rawText=source;
+ paintTextMarks(e);cell.append(e);
+ return e;
+}
+function saveTextMark(mark){
+ const key=textMarkKey(mark.version,mark.ref);if(!S.textHighlights)S.textHighlights={};
+ const arr=(S.textHighlights[key]||[]).filter(m=>m.id!==mark.id);
+ arr.push(mark);S.textHighlights[key]=arr;save();patchTextMarks(mark.version,mark.ref);
+}
+function deleteTextMark(mark){const key=textMarkKey(mark.version,mark.ref);S.textHighlights[key]=(S.textHighlights[key]||[]).filter(m=>m.id!==mark.id);if(!S.textHighlights[key].length)delete S.textHighlights[key];save();patchTextMarks(mark.version,mark.ref)}
+function patchTextMarks(version,ref){for(const span of document.querySelectorAll('.verse-text'))if(span.dataset.version===version&&span.dataset.ref===ref)paintTextMarks(span)}
+let pickedText=null,selectionMenu=null,selectionHideTimer=null;
+let textHoldGesture=null,textHighlightActive=false,textMenuInteracting=false;
+function hideSelectionMenu(preservePreview=false){
+ // Closing the toolbar also leaves text-highlight mode. Never affect the
+ // separate whole-verse Mark palette or existing stored highlights.
+ if(selectionHideTimer!==null){clearTimeout(selectionHideTimer);selectionHideTimer=null}
+ selectionMenu?.remove();selectionMenu=null;
+ pickedText=null;textHighlightActive=false;textMenuInteracting=false;
+ if(!preservePreview)clearTextHoldPreview();
+}
+function syncTextHighlightSelection(){
+ // Only a deliberate 500ms text hold may activate this mode. Ordinary native
+ // selections never open the toolbar, but deselecting an active range closes it.
+ if(!textHighlightActive||!selectionMenu||textHoldGesture?.active||textMenuInteracting)return;
+ if(selectionHideTimer!==null)clearTimeout(selectionHideTimer);
+ selectionHideTimer=setTimeout(()=>{
+  selectionHideTimer=null;
+  if(textHighlightActive&&selectionMenu&&!textMenuInteracting&&!selectionPayload())hideSelectionMenu();
+ },75);
+}
+function textHighlightOutsidePointer(e){
+ if(!selectionMenu||selectionMenu.contains(e.target))return;
+ // A touch on native selection handles may pass through the verse text.
+ // Let selectionchange decide whether the range has actually been removed.
+ textMenuInteracting=false;
+ if(!e.target.closest?.('.verse-text')||!selectionPayload())hideSelectionMenu();
+}
+function selectionPayload(){
+ const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
+ const range=sel.getRangeAt(0),owner=node=>((node?.nodeType===1?node:node?.parentElement)?.closest?.('.verse-text'));
+ const a=owner(range.startContainer),b=owner(range.endContainer);
+ if(!a||a!==b||!a.dataset.ref||!a.dataset.version)return null;
+ const before=document.createRange();before.selectNodeContents(a);
+ try{before.setEnd(range.startContainer,range.startOffset)}catch{return null}
+ const start=before.toString().length,end=start+range.toString().length;
+ const raw=a.dataset.rawText||'';if(end>raw.length||start<0||end<=start||end-start>700)return null;
+ const quote=raw.slice(start,end);if(!quote.trim())return null;
+ return {ref:a.dataset.ref,version:a.dataset.version,start,end,quote};
+}
+function textQuoteDisplay(p){return `${VMAP[p.version]?.abbr||p.version} · ${noteRefLabel(p.ref)} — “${p.quote.slice(0,90)}${p.quote.length>90?'…':''}”`}
+function showSelectionMenu(payload){
+ // Keep the highlighted phrase visible while the colour toolbar is open.
+ hideSelectionMenu(true);pickedText=payload;textHighlightActive=true;
+ const menu=elt('div','text-selection-toolbar');menu.setAttribute('role','toolbar');menu.setAttribute('aria-label',v9Text('Warna stabilo teks','Text highlight colours','文字标记颜色'));
+ const label=elt('span','selection-quote',payload.quote.slice(0,55));menu.append(label);
+ // Focusing a colour button or adjusting opacity can temporarily collapse the
+ // platform selection. Preserve the cached range during toolbar interaction.
+ menu.addEventListener('pointerdown',()=>{
+  textMenuInteracting=true;
+  if(selectionHideTimer!==null){clearTimeout(selectionHideTimer);selectionHideTimer=null}
+ },{capture:true});
+ // The guard must end. Otherwise, once a toolbar control has been touched,
+ // later native deselection would never turn text highlighting off.
+ const finishToolbarInteraction=()=>setTimeout(()=>{
+  if(selectionMenu===menu){textMenuInteracting=false;syncTextHighlightSelection()}
+ },160);
+ menu.addEventListener('pointerup',finishToolbarInteraction);
+ menu.addEventListener('pointercancel',finishToolbarInteraction);
+ const markText=v=>{const current=selectionPayload()||pickedText||payload;S.textMarkColor=v;save();preventVerseTapUntil=Date.now()+1000;hideSelectionMenu();textHoldGesture=null;saveTextMark({...current,id:randomId(),color:v,opacity:S.textMarkOpacity??72,createdAt:Date.now()});toast(v9Text('Stabilo teks disimpan; mode otomatis nonaktif','Text highlight saved; hold mode is now off','文字标记已保存，模式自动关闭'))};
+ const wheel=customColorInput(S.textMarkColor||TX_COLORS[0],markText,true);
+ for(const c of TX_COLORS){const btn=rowButton(' ',()=>markText(c),'text-color-choice');btn.style.background=c;attachColorHold(btn,wheel);menu.append(btn)}menu.append(wheel,opacityControl(S.textMarkOpacity,v=>{S.textMarkOpacity=v;save()}))
+ menu.append(rowButton('📌',()=>{const [b,c,n]=payload.ref.split('.');const val=!!valueOf(payload.ref,'bookmark');recordChanged(payload.ref,'bookmark',!val);if(b===S.book&&+c===S.ch)patchBookmarkDom(+n);hideSelectionMenu();toast(val?'Bookmark dilepas':'Bookmark dipasang')},'btn text-add-note'));
+ const close=rowButton('×',hideSelectionMenu,'text-menu-close');close.setAttribute('aria-label',v9Text('Tutup','Close','关闭'));menu.append(close);
+ document.body.append(menu);selectionMenu=menu;
+}
+// Text Highlights: the colour toolbar activates at the 500ms hold threshold,
+// not when ordinary native text selection changes. Dragging expands the range;
+// deselecting or applying a colour turns the transient text mode off.
+function clearTextHoldPreview(){window.getSelection()?.removeAllRanges()}
+function textCaretOffsetAt(span,x,y){
+ let node=null,offset=0;
+ if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){node=p.offsetNode;offset=p.offset}}
+ if(!node&&document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){node=r.startContainer;offset=r.startOffset}}
+ if(!node||!span.contains(node)&&node!==span)return -1;
+ try{const before=document.createRange();before.selectNodeContents(span);before.setEnd(node,offset);return Math.min(span.dataset.rawText?.length||0,before.toString().length)}catch{return -1}
+}
+function textWordAt(text,offset){
+ const isWord=c=>/^[\p{L}\p{N}\p{M}]$/u.test(c||'');
+ let n=Math.max(0,Math.min(text.length-1,Math.trunc(offset)));
+ if(!isWord(text[n])&&n>0&&isWord(text[n-1]))n--;
+ if(!isWord(text[n]))return {start:n,end:Math.min(n+1,text.length)};
+ let start=n,end=n+1;
+ while(start>0&&isWord(text[start-1]))start--;
+ while(end<text.length&&isWord(text[end]))end++;
+ return {start,end};
+}
+function textNodePosition(span,index){
+ const walker=document.createTreeWalker(span,NodeFilter.SHOW_TEXT);let node,remaining=index,last=null;
+ while((node=walker.nextNode())){last=node;if(remaining<=node.textContent.length)return {node,offset:remaining};remaining-=node.textContent.length}
+ return last?{node:last,offset:last.textContent.length}:null;
+}
+function showTextHoldPreview(gesture){
+ // Display the exact range with the platform's native selection, not a blue div overlay.
+ const {span,start,end}=gesture;if(start>=end)return;
+ const a=textNodePosition(span,start),b=textNodePosition(span,end);if(!a||!b)return;
+ const r=document.createRange();try{r.setStart(a.node,a.offset);r.setEnd(b.node,b.offset)}catch{return}
+ const selection=window.getSelection();if(!selection)return;
+ selection.removeAllRanges();selection.addRange(r);
+}
+function textHoldPayload(g){
+ const quote=(g.span.dataset.rawText||'').slice(g.start,g.end);
+ return {ref:g.span.dataset.ref,version:g.span.dataset.version,start:g.start,end:g.end,quote};
+}
+function refreshTextHoldPayload(g){
+ const payload=textHoldPayload(g);if(!payload.quote.trim())return;
+ pickedText=payload;
+ const label=selectionMenu?.querySelector('.selection-quote');if(label)label.textContent=payload.quote.slice(0,55);
+}
+function textHoldStart(e){
+ if($('modal').classList.contains('show')||e.target.closest('button,a,input')||(e.pointerType==='mouse'&&e.button!==0))return;
+ const span=e.target.closest?.('.verse-text');if(!span||!span.dataset.rawText?.trim())return;
+ if(textHoldGesture){clearTimeout(textHoldGesture.timer);clearTextHoldPreview();textHoldGesture=null}
+ const g={span,id:e.pointerId,x:e.clientX,y:e.clientY,start:0,end:0,active:false,timer:null};textHoldGesture=g;
+ g.timer=setTimeout(()=>{
+  if(textHoldGesture!==g)return;
+  const offset=textCaretOffsetAt(span,g.x,g.y);if(offset<0)return;
+  const word=textWordAt(span.dataset.rawText,offset);g.start=word.start;g.end=word.end;g.active=true;
+  preventVerseTapUntil=Date.now()+1200;hideSelectionMenu();window.getSelection()?.removeAllRanges();showTextHoldPreview(g);
+  // The mode is visibly ready as soon as the half-second hold completes,
+  // even before the finger is released.
+  const payload=textHoldPayload(g);if(payload.quote.trim())showSelectionMenu(payload);
+ },500);
+}
+function textHoldMove(e){
+ const g=textHoldGesture;if(!g||e.pointerId!==g.id)return;
+ if(!g.active){if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>12){clearTimeout(g.timer);textHoldGesture=null}return}
+ if(e.cancelable)e.preventDefault();
+ const offset=textCaretOffsetAt(g.span,e.clientX,e.clientY);if(offset<0)return;
+ const word=textWordAt(g.span.dataset.rawText,offset);const anchor=textWordAt(g.span.dataset.rawText,textCaretOffsetAt(g.span,g.x,g.y));
+ g.start=Math.min(anchor.start,word.start);g.end=Math.max(anchor.end,word.end);
+ showTextHoldPreview(g);refreshTextHoldPayload(g);
+}
+function textHoldEnd(e){
+ const g=textHoldGesture;if(!g||e.pointerId!==g.id)return;
+ clearTimeout(g.timer);textHoldGesture=null;
+ if(!g.active){clearTextHoldPreview();return}
+ preventVerseTapUntil=Date.now()+1050;
+ if(e.cancelable)e.preventDefault();
+ const payload=textHoldPayload(g);
+ if(!payload.quote.trim()){hideSelectionMenu();return}
+ // Keep the browser's native text selection visible until a colour is chosen.
+ showTextHoldPreview(g);refreshTextHoldPayload(g);
+ if(!selectionMenu)showSelectionMenu(payload);
+}
+function textHoldCancel(e){const g=textHoldGesture;if(!g||e.pointerId!==g.id)return;clearTimeout(g.timer);textHoldGesture=null;clearTextHoldPreview()}
+function editTextMark(mark){
+ modal(v9Text('Stabilo teks','Text highlight','文字标记'),body=>{
+  body.append(elt('p','small muted',textQuoteDisplay(mark)));
+  const row=elt('div','flex');let markOpacity=clampAlpha(mark.opacity,72);const choose=v=>{saveTextMark({...mark,color:v,opacity:markOpacity});closeModal()};const wheel=customColorInput(mark.color,choose,true);
+  for(const c of TX_COLORS){const btn=rowButton(' ',()=>choose(c),'note-swatch');btn.style.background=c;attachColorHold(btn,wheel);row.append(btn)}row.append(wheel);body.append(row);body.append(opacityControl(markOpacity,v=>{markOpacity=v;saveTextMark({...mark,opacity:v});}));
+  body.append(rowButton(v9Text('Hapus stabilo teks','Remove highlight','删除文字标记'),()=>{deleteTextMark(mark);closeModal()},'btn warn'));
+ });
+}
+function highlightIndexPicker(){
+ modal(v9Text('Daftar sorot & stabilo','Highlights & text marks','经文标记列表'),body=>{
+  const whole=Object.entries(S.records||{}).filter(([ref,rec])=>/^\w+\.\d+\.\d+$/.test(ref)&&/^#[0-9a-f]{6}$/i.test(rec.highlight?.value||'')).sort(([a],[b])=>noteRefSort(a,b));
+  const ranges=[];for(const [ref,rec] of whole){const last=ranges.at(-1),p=ref.split('.');const color=rec.highlight.value.toLowerCase();
+   if(last&&last.color===color&&last.last.split('.')[0]===p[0]&&last.last.split('.')[1]===p[1]&&Number(last.last.split('.')[2])+1===Number(p[2])){last.last=ref;last.count++}
+   else ranges.push({ref,last:ref,count:1,color});
+  }
+  body.append(elt('p','small muted',v9Text('Ketuk Buka untuk pindah ke pasal dan menggulir ke ayat pertama dalam kelompok sorot.','Open a chapter and scroll to the first highlighted verse.','点击打开后跳转到第一个标记经节。')));
+  body.append(elt('div','caps',v9Text('Sorot seluruh ayat','Whole-verse highlights','整节标记')));
+  if(!ranges.length)body.append(elt('p','tiny muted','—'));
+  for(const r of ranges){const row=elt('div','note-quote-item');const dot=elt('i','palette-dot');dot.style.background=r.color;row.append(dot,elt('span',null,noteRefLabel(r.ref)+(r.count>1?' – '+r.last.split('.')[2]:'')));row.append(rowButton('↗ '+v9Text('Buka','Open','打开'),()=>{const [b,c,n]=r.ref.split('.');goVerse(b,+c,+n)},'btn'));body.append(row)}
+  body.append(elt('div','caps',v9Text('Stabilo kata per versi','Text marks by edition','各译本文字标记')));
+  const marks=Object.values(S.textHighlights||{}).flat().filter(m=>m&&m.ref&&m.version);
+  for(const m of marks){const row=elt('div','note-quote-item');const dot=elt('i','palette-dot');dot.style.background=m.color;row.append(dot,elt('span',null,textQuoteDisplay(m)));row.append(rowButton('↗',()=>{const [b,c,n]=m.ref.split('.');goVerse(b,+c,+n)},'btn'));body.append(row)}
+  if(!marks.length)body.append(elt('p','tiny muted','—'));
+ });
+}
+function showTextMarksPicker(){
+ modal(v9Text('Stabilo teks tersimpan','Saved text highlights','已保存的文字标记'),body=>{
+  const marks=Object.values(S.textHighlights||{}).flat().filter(m=>m&&m.ref&&m.version);
+  if(!marks.length){body.append(elt('p','small muted',v9Text('Tahan teks ayat selama 0,5 detik untuk mengaktifkan stabilo kata/frasa.','Hold a word for 0.5 seconds to activate text highlighting.','选中经文中的文字后标记。')));return}
+  for(const m of marks){const row=elt('div','note-quote-item');const tag=elt('i','palette-dot');tag.style.background=m.color;row.append(tag,elt('span',null,textQuoteDisplay(m)));row.append(rowButton('↗',()=>{const [b,ch,n]=m.ref.split('.');goVerse(b,+ch,+n)},'btn'));row.append(rowButton('✎',()=>editTextMark(m),'btn'));body.append(row)}
+ });
+}
 function loadingLabel(key){const items={id:{title:'Membuka Kitab Suci…',desc:'Mengambil teks ayat dan menyiapkan perbandingan terjemahan',progress:'Terjemahan selesai'},en:{title:'Opening Scripture…',desc:'Retrieving verses and preparing parallel translations',progress:'Translations ready'},zh:{title:'正在打开经文…',desc:'正在获取经文与准备译本对照',progress:'已加载译本'}};return (items[appLang()]||items.id)[key]}
 
 
@@ -1274,7 +1783,7 @@ function createChapterLoading(target,ids){
 }
 function updateChapterLoading(seq,loader,completed,total,last){if(seq!==renderSeq)return;loader.subtitle.textContent=`${loadingLabel('progress')}: ${completed}/${total}${last?' · '+last:''}`;loader.pb.setAttribute('aria-valuenow',String(completed));loader.pb.setAttribute('aria-valuemax',String(total));loader.bar.style.width=`${Math.max(4,100*completed/Math.max(1,total))}%`}
 
-async function render(){const seq=++renderSeq;updateChrome();const target=$('verses');
+async function render(){hideSelectionMenu();const seq=++renderSeq;updateChrome();const target=$('verses');
  const b=getBook(),ch=S.ch,ids=[...S.cols];const rById={};const total=ids.length+(S.showOriginal?1:0);let completed=0;const loader=createChapterLoading(target,ids);
  const done=id=>updateChapterLoading(seq,loader,++completed,total,id);
  const openIds=ids.filter(x=>!VMAP[x].licensed);await Promise.all(openIds.map(async id=>{try{rById[id]=await fetchOpenChapter(id,b,ch)}finally{done(VMAP[id]?.abbr||id)}}));
@@ -1296,7 +1805,7 @@ async function render(){const seq=++renderSeq;updateChrome();const target=$('ver
    const warning=elt('div','edition-error-banner');warning.setAttribute('role','status');
    const icon=elt('span','edition-error-icon','!');icon.setAttribute('aria-hidden','true');
    const content=elt('div','edition-error-content');
-   const heading=appLang()==='en'?'Could not load: ':appLang()==='zh'?'无法加载：':'Gagal memuat: ';
+   const heading=appLang()==='en'?'Unavailable: ':appLang()==='zh'?'暂不可用：':'Versi belum tersedia: ';
    content.append(elt('strong',null,heading+unavailable.map(e=>e.name).join(', ')));
    const hint=appLang()==='en'?'Unavailable editions are hidden from the verses below.':appLang()==='zh'?'下方已隐藏无法加载的译本。':'Versi yang gagal tidak ditampilkan dalam daftar ayat.';
    content.append(elt('span','edition-error-desc',hint));
@@ -1314,10 +1823,10 @@ async function render(){const seq=++renderSeq;updateChrome();const target=$('ver
   const row=elt('section','vrow'+(validMark?' marked':'')+(pinned?' pinned':''));row.id='v'+n;row.style.setProperty('--cols',visibleIds.length||1);
   if(validMark){
    row.style.setProperty('--mark',validMark);
-   row.style.setProperty('--mark-bg',`color-mix(in srgb, ${validMark} ${S.dark?'24%':'18%'}, var(--panel))`);
+   row.style.setProperty('--mark-opacity',highlightOpacityOf(n)+'%');row.style.setProperty('--mark-bg',`color-mix(in srgb, ${validMark} ${highlightOpacityOf(n)}%, var(--panel))`);
    // A single physical container forms one continuous colored outline; original-language rows can join too.
    if(activeGroup&&prevMarkRow&&prevMarkColor===validMark){row.classList.add('mjoin-top');prevMarkRow.classList.add('mjoin-bottom')}
-   else{activeGroup=elt('div','mark-group');activeGroup.style.setProperty('--mark',validMark);activeGroup.style.setProperty('--mark-bg',`color-mix(in srgb, ${validMark} ${S.dark?'24%':'18%'}, var(--panel))`);target.append(activeGroup)}
+   else{activeGroup=elt('div','mark-group');activeGroup.style.setProperty('--mark',validMark);activeGroup.style.setProperty('--mark-opacity',highlightOpacityOf(n)+'%');activeGroup.style.setProperty('--mark-bg',`color-mix(in srgb, ${validMark} ${highlightOpacityOf(n)}%, var(--panel))`);target.append(activeGroup)}
    activeGroup.append(row);
   }else{activeGroup=null;target.append(row)}
   prevMarkColor=validMark;prevMarkRow=validMark?row:null;
@@ -1326,7 +1835,7 @@ async function render(){const seq=++renderSeq;updateChrome();const target=$('ver
     const vid=visibleIds[i];
     const cell=elt('div','vcell edition-cell');cell.style.setProperty('--edition-tint',editionTint(vid));const ver=elt('span','inline-version',VMAP[vid].abbr+' · '+VMAP[vid].name);cell.append(ver);const num=elt('span','vnum',n);cell.append(num);
     const r=results[i];const text=r.m.get(n);
-    if(text)cell.append(document.createTextNode(text));
+    if(text)appendTextVersionCell(cell,vid,k,text);
     else cell.append(elt('span','small muted','—'));
     if(i===0&&note){const marker=makeNoteIndicators(k);if(marker)cell.append(marker)}
 
@@ -1348,6 +1857,26 @@ function swapVersion(id){modal('Ganti versi '+VMAP[id].abbr,body=>{const pos=S.c
 const v9Text=(id,en,zh)=>appLang()==='en'?en:appLang()==='zh'?zh:id;
 const noteGroupsFor=k=>(S.noteGroups||[]).filter(g=>g.refs?.includes(k));
 
+function noteSafeRichHtml(input){
+ const t=document.createElement('template');t.innerHTML=String(input||'');
+ const safe=(node)=>{
+  if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.nodeValue);
+  if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
+  if(['SCRIPT','STYLE','NOSCRIPT','IFRAME','OBJECT','SVG','IMG'].includes(node.tagName))return document.createDocumentFragment();
+  if(node.tagName==='BR')return document.createElement('br');
+  const frag=document.createDocumentFragment();for(const child of [...node.childNodes])frag.append(safe(child));
+  const ink=node.getAttribute('data-note-ink');
+  if(node.tagName==='SPAN'&&/^#[0-9a-fA-F]{6}$/.test(ink||'')){
+    const marked=document.createElement('span');marked.className='note-rich-mark';marked.dataset.noteInk=ink.toLowerCase();marked.style.setProperty('--note-ink',ink);marked.append(frag);return marked;
+  }
+  if(['DIV','P','LI'].includes(node.tagName)){const wrap=document.createDocumentFragment();wrap.append(frag);wrap.append(document.createElement('br'));return wrap}
+  return frag;
+ };
+ const output=document.createElement('div');for(const n of [...t.content.childNodes])output.append(safe(n));
+ return output.innerHTML;
+}
+function noteTextFromRich(node){return (node.innerText||node.textContent||'').replace(/\u00a0/g,' ').trim()}
+function noteRichDisplay(root,g){root.innerHTML=noteSafeRichHtml(g.noteHtml||'');if(!root.textContent.trim())root.textContent=g.text||''}
 function makeNoteIndicators(ref){
  const groups=noteGroupsFor(ref);
  if(!groups.length)return null;
@@ -1377,15 +1906,93 @@ function showNoteGroup(groupId,focusRef=null){
  const g=(S.noteGroups||[]).find(x=>x.id===groupId);
  if(!g){toast(v9Text('Catatan tidak ditemukan','Note not found','未找到笔记'));return}
  modal(v9Text('Baca catatan','Read note','阅读笔记'),body=>{
-  const card=elt('article','note-single-reading');card.style.setProperty('--note-accent',g.color||COLORS[2]);
+  const card=elt('article','note-single-reading');card.style.setProperty('--note-accent',g.color||COLORS[2]);card.style.setProperty('--note-wash',`color-mix(in srgb, ${g.color||COLORS[2]} ${clampAlpha(g.opacity,22)}%,var(--panel))`);
   const header=elt('div','note-group-top');header.append(elt('strong',null,v9Text('Catatan studi','Study note','研经笔记')));
   const color=elt('span','note-color-sample');color.style.background=g.color||COLORS[2];header.append(color);card.append(header);
-  card.append(elt('p',null,g.text));
+  // Note content is separate from every quotation's own annotation.
+  // Keep the main note readable, but collapse it when this note has quotations.
+  if((g.text||'').trim()||(g.noteHtml||'').trim()){
+   const hasQuotes=(g.snippets||[]).some(sn=>typeof sn.quote==='string'&&sn.quote.trim());
+   const notePart=hasQuotes?elt('details','note-main-separate'):elt('section','note-main-separate');
+   if(hasQuotes)notePart.append(elt('summary',null,v9Text('Catatan utama (terpisah dari catatan quote)','Main note (separate from quotation notes)','主笔记（与引文备注分开）')));
+   else notePart.append(elt('div','note-reading-title',v9Text('Isi catatan','Note content','笔记内容')));
+   const noteReadable=elt('div','note-content-reader');noteRichDisplay(noteReadable,g);notePart.append(noteReadable);card.append(notePart);
+  }
+  const linkedRefs=[...new Set(g.refs||[])].filter(k=>/^\w+\.\d+\.\d+$/.test(k)).sort(noteRefSort);
+  const editionIds=[...new Set([...(g.versions||[]),...(g.snippets||[]).map(s=>s.version)])].filter(v=>VMAP[v]);
+  const stored=(g.snippets||[]).filter(sn=>snippetRefs(sn).some(ref=>linkedRefs.includes(ref))&&editionIds.includes(sn.version)&&typeof sn.quote==='string'&&sn.quote.trim());
+  let activeEdition=editionIds.find(v=>stored.some(sn=>sn.version===v))||editionIds[0]||S.cols[0];
+  if(editionIds.length){
+   card.append(elt('div','note-reading-title',v9Text('Tampilkan terjemahan','Show translation','显示译本')));
+   const tabs=elt('div','note-edition-summary note-read-filters');tabs.setAttribute('role','group');tabs.setAttribute('aria-label',v9Text('Filter kutipan menurut versi','Filter quotations by edition','按译本筛选引文'));
+   const setEdition=id=>{activeEdition=id;for(const b of tabs.querySelectorAll('button')){const yes=b.dataset.edition===id;b.setAttribute('aria-pressed',String(yes))}renderReadingQuotes()};
+   for(const id of editionIds){
+    const n=stored.filter(s=>s.version===id).length;
+    const b=rowButton(`${VMAP[id]?.abbr||id}${n?' · '+n:''}`,()=>setEdition(id),'btn');b.dataset.edition=id;b.title=VMAP[id]?.name||id;tabs.append(b)
+   }
+   if(editionIds.length>1){const all=rowButton(v9Text('Semua','All','全部'),()=>setEdition('all'),'btn');all.dataset.edition='all';tabs.append(all)}
+   card.append(tabs);
+   card.append(elt('p','tiny muted',v9Text('Ketuk kode versi untuk melihat kutipan versi itu saja.','Tap an edition code to show only that translation.','点击译本代码仅显示该译本的引文。')));
+  }
+  const verseSection=elt('section','note-read-quote-list');card.append(verseSection);
+  let requestGeneration=0;
+  async function renderQuoteScripture(sn,host,token){
+   // Manual quotation text and its private annotation are separate from the real Bible verses.
+   // Request only referenced chapter/translation pairs; reuse the reader's memory/IDB caches.
+   const refs=snippetRefs(sn).filter(ref=>/^\w+\.\d+\.\d+$/.test(ref));
+   const groups=new Map();
+   for(const ref of refs){const [bid,ch]=ref.split('.'),key=bid+'|'+ch;if(!groups.has(key))groups.set(key,{bid,ch:+ch})}
+   const results=new Map();
+   await Promise.all([...groups].map(async([key,info])=>{
+    const book=BMAP[info.bid];if(!book){results.set(key,{ok:false,error:'Kitab tidak ditemukan',m:new Map()});return}
+    let result;
+    try{result=sn.version==='ESV'?await fetchEsv(book,info.ch):sn.version==='NLT'?await fetchNlt(book,info.ch):await fetchOpenChapter(sn.version,book,info.ch)}
+    catch(e){result={ok:false,error:String(e?.message||e),m:new Map()}}
+    results.set(key,result);
+   }));
+   if(token!==requestGeneration||!host.isConnected)return;
+   host.replaceChildren();
+   host.append(elt('div','quote-scripture-heading',v9Text('Isi ayat Alkitab','Bible verse text','经文正文')));
+   for(const ref of refs){const [bid,ch,n]=ref.split('.'),r=results.get(bid+'|'+ch);
+    const row=elt('div','quote-scripture-verse');row.append(elt('strong',null,noteRefLabel(ref)));
+    const verse=r?.ok?r.m?.get(+n):null;
+    if(typeof verse==='string'&&verse.trim())row.append(elt('p',null,verse));
+    else row.append(elt('p','small muted',r?.ok?v9Text('Teks ayat tidak tersedia dalam versi ini.','Verse unavailable in this translation.','此译本暂无该节文本。'):v9Text('Teks ayat tidak dapat dimuat. Periksa koneksi atau pengaturan versi.','Could not load verse text. Check connection or translation settings.','无法加载经文，请检查网络及译本设置。')));
+    host.append(row);
+   }
+  }
+  function renderReadingQuotes(){
+   const token=++requestGeneration;
+   verseSection.replaceChildren();
+   verseSection.append(elt('div','note-reading-title',v9Text('Kutipan yang terhubung','Linked quotations','关联的引文')));
+   const versions=activeEdition==='all'?editionIds:[activeEdition];
+   const matches=stored.filter(sn=>versions.includes(sn.version)).sort((a,b)=>noteRefSort(a.ref,b.ref)||versions.indexOf(a.version)-versions.indexOf(b.version));
+   if(matches.length){
+    for(const sn of matches){const q=elt('div','note-reader-verse');
+     const [bid,ch,n]=snippetRefs(sn)[0].split('.');
+     q.append(rowButton(`${VMAP[sn.version]?.abbr||sn.version} · ${snippetLabel(sn)}`,()=>goVerse(bid,+ch,+n),'note-verse-link'));
+     const scripture=elt('div','quote-actual-scripture');scripture.append(elt('p','small muted',v9Text('Memuat teks ayat…','Loading Scripture verses…','正在加载经文…')));q.append(scripture);
+     if((sn.quote||'').trim()){const manual=elt('div','quote-manual-text');manual.append(elt('div','quote-scripture-heading',v9Text('Manual Quote','Manual quotation','手动引文')),elt('p','quote-scripture-text',sn.quote));q.append(manual)}
+     if((sn.note||'').trim()){const detail=elt('div','quote-specific-note');detail.append(elt('div','note-quote-comment-title',v9Text('Catatan kutipan','Quotation note','引文备注')),elt('p',null,sn.note));q.append(detail)}
+     verseSection.append(q);
+     void renderQuoteScripture(sn,scripture,token)
+    }
+    const missing=versions.reduce((sum,v)=>sum+linkedRefs.filter(ref=>!stored.some(sn=>snippetRefs(sn).includes(ref)&&sn.version===v)).length,0);
+    if(missing)verseSection.append(elt('p','small muted',v9Text(`${missing} ayat belum memiliki kutipan manual pada versi terkait.`,`${missing} verses do not have a manual quotation for those editions.`,`有 ${missing} 节尚无手动引文。`)));
+    return;
+   }
+   if(!linkedRefs.length){verseSection.append(elt('p','small muted',v9Text('Belum ada ayat terkait.','No linked verses.','没有关联的经文。')));return}
+   verseSection.append(elt('p','small muted',v9Text('Belum ada kutipan manual untuk versi ini. Tambahkan melalui Edit Catatan.','No manual quotation for this translation. Add one in Edit Note.','此译本尚无手动引文，请进入编辑笔记添加。')));
+  }
+  if(editionIds.length){for(const b of card.querySelectorAll('.note-read-filters button'))b.setAttribute('aria-pressed',String(b.dataset.edition===activeEdition))}
+  renderReadingQuotes();
+  card.append(elt('div','note-reading-title',v9Text('Referensi ayat','Verse references','经文位置')));
   const references=elt('div','note-ref-pills');
-  for(const ref of g.refs||[]){const [book,ch,n]=ref.split('.');references.append(rowButton(noteRefLabel(ref),()=>goVerse(book,+ch,+n),'pill note-ref-link'))}
+  for(const range of compactRefRanges(linkedRefs)){const [book,ch,n]=range.first.split('.');references.append(rowButton(range.label,()=>goVerse(book,+ch,+n),'pill note-ref-link'))}
   card.append(references);body.append(card);
   const buttons=elt('div','flex');
-  buttons.append(rowButton(v9Text('✎ Edit catatan','✎ Edit note','✎ 编辑笔记'),()=>{const [b,c,n]=(g.refs[0]||focusRef||keyOf(S.book,S.ch,1)).split('.');editNote(b,+c,+n,g.id)},'btn primary'));
+  buttons.append(rowButton(v9Text('↗ Ayat pertama','↗ First linked verse','↗ 首个关联经节'),()=>goFirstRef(linkedRefs),'btn primary'));
+  buttons.append(rowButton(v9Text('✎ Edit catatan','✎ Edit note','✎ 编辑笔记'),()=>{const [b,c,n]=(linkedRefs[0]||focusRef||keyOf(S.book,S.ch,1)).split('.');editNote(b,+c,+n,g.id)},'btn primary'));
   buttons.append(rowButton(v9Text('Semua catatan','All notes','所有笔记'),()=>notePicker(focusRef),'btn'));
   buttons.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus catatan ini dari semua ayat terkait?','Delete this note from every linked verse?','从所有相关经节中删除此笔记？')))return;deleteNoteGroup(g.id);closeModal();toast(v9Text('Catatan dihapus','Note deleted','笔记已删除'))},'btn warn'));
   body.append(buttons);
@@ -1393,6 +2000,16 @@ function showNoteGroup(groupId,focusRef=null){
 }
 
 function noteRefLabel(k){const [bid,ch,n]=String(k).split('.');const b=BMAP[bid];return `${b?bookName(b):bid} ${ch}:${n}`}
+function compactRefRanges(refs){
+ const ord=(a,b)=>{const x=a.split('.'),y=b.split('.');return BOOKS.findIndex(z=>z.id===x[0])-BOOKS.findIndex(z=>z.id===y[0])||+x[1]-(+y[1])||+x[2]-(+y[2])};
+ const arr=[...new Set((refs||[]).filter(r=>/^\w+\.\d+\.\d+$/.test(r)))].sort(ord),out=[];
+ for(const ref of arr){const [book,ch,n]=ref.split('.'),last=out.at(-1);
+  if(last&&last.book===book&&last.ch===ch&&Number(n)===last.end+1){last.end=+n;continue}
+  out.push({book,ch,start:+n,end:+n,first:ref});
+ }
+ for(const r of out)r.label=`${bookName(BMAP[r.book])} ${r.ch}:${r.start}${r.end!==r.start?'–'+r.end:''}`;
+ return out;
+}
 function migrateLegacyNotes(){
  if(!Array.isArray(S.noteGroups))S.noteGroups=[];
  if(S.noteGroupsMigrated)return;
@@ -1422,9 +2039,16 @@ function parseNoteReferences(input,bid,ch){
  }
  return {refs:[...out].sort((a,b)=>{const x=a.split('.'),y=b.split('.');return BOOKS.findIndex(p=>p.id===x[0])-BOOKS.findIndex(p=>p.id===y[0])||Number(x[1])-Number(y[1])||Number(x[2])-Number(y[2])})};
 }
-function saveNoteGroup(groupId,text,color,refs){
- if(!text.trim()||!refs.length)throw new Error('Isi catatan dan minimal satu ayat diperlukan');
- const old=(S.noteGroups||[]).find(g=>g.id===groupId),priorRefs=[...(old?.refs||[])],next={id:old?.id||randomId(),text:text.trim(),color,refs:[...new Set(refs)],createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
+function snippetRefs(sn){
+ const values=Array.isArray(sn?.refs)&&sn.refs.length?sn.refs:[sn?.ref];
+ return [...new Set(values.filter(r=>typeof r==='string'&&/^\w+\.\d+\.\d+$/.test(r)))];
+}
+function snippetLabel(sn){
+ return compactRefRanges(snippetRefs(sn).sort(noteRefSort)).map(r=>r.label).join('; ')||noteRefLabel(sn.ref);
+}
+function saveNoteGroup(groupId,text,color,refs,snippets=null,opacity=null,editionIds=null,noteHtml=null){
+ if(!refs.length||(!text.trim()&&!(Array.isArray(snippets)&&snippets.some(q=>q?.quote?.trim()&&snippetRefs(q).some(ref=>refs.includes(ref))))))throw new Error('Pilih minimal satu ayat dan tulis catatan atau ambil kutipannya');
+ const old=(S.noteGroups||[]).find(g=>g.id===groupId),priorRefs=[...(old?.refs||[])],next={id:old?.id||randomId(),text:text.trim(),noteHtml:noteSafeRichHtml(noteHtml??old?.noteHtml??''),color,opacity:clampAlpha(opacity,old?.opacity??22),refs:[...new Set(refs)],snippets:(Array.isArray(snippets)?snippets:[...(old?.snippets||[])]).filter(sn=>sn&&snippetRefs(sn).some(ref=>refs.includes(ref))&&sn.version&&sn.quote&&(!Array.isArray(editionIds)||editionIds.includes(sn.version))).map(sn=>{const linked=snippetRefs(sn).filter(ref=>refs.includes(ref)).sort(noteRefSort);return {...sn,ref:linked[0],refs:linked}}),versions:[...new Set((Array.isArray(editionIds)?editionIds:(old?.versions||old?.snippets?.map(s=>s.version)||[])).filter(id=>typeof id==='string'&&VMAP[id]))],createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
  if(old)Object.assign(old,next);else S.noteGroups.push(next);
  save();patchNoteReferences([...priorRefs,...next.refs]);return next;
 }
@@ -1439,38 +2063,68 @@ function notePicker(focusRef=null){
  const mediaOnly=Object.entries(S.records||{}).filter(([key,r])=>r.media?.value?.length&&!groups.some(g=>g.refs?.includes(key)));
  if(!groups.length&&!mediaOnly.length){body.append(elt('p','small muted',v9Text('Belum ada catatan. Tulis sekali untuk beberapa ayat dari pasal atau kitab berbeda.','No notes yet. One note can link verses from different chapters or books.','暂无笔记。一条笔记可以关联不同章节或书卷的多节经文。')));return}
  body.append(elt('p','caps',`${groups.length} catatan · ${groups.reduce((n,g)=>n+g.refs.length,0)} tautan ayat`));
- for(const g of groups){const card=elt('article','notecard note-group-card');card.style.setProperty('--note-accent',g.color||COLORS[0]);
+ for(const g of groups){const card=elt('article','notecard note-group-card');card.style.setProperty('--note-accent',g.color||COLORS[0]);card.style.setProperty('--note-wash',`color-mix(in srgb, ${g.color||COLORS[0]} ${clampAlpha(g.opacity,22)}%,var(--panel))`);
   if(focusRef&&g.refs.includes(focusRef))card.classList.add('note-group-focused');
   const header=elt('div','note-group-top');header.append(elt('strong',null,`${g.refs.length} ${v9Text('ayat terhubung','linked verses','节已关联')}`));const color=elt('span','note-color-sample');color.style.background=g.color||COLORS[0];header.append(color);card.append(header);
-  const description=elt('p','note-group-text',g.text);card.append(description);
-  const refs=elt('div','note-ref-pills');for(const key of g.refs){const [bid,ch,n]=key.split('.');refs.append(rowButton(noteRefLabel(key),async()=>{await goVerse(bid,+ch,+n)},'pill note-ref-link'))}card.append(refs);
-  const actions=elt('div','flex');actions.append(rowButton(v9Text('Baca','Read','阅读'),()=>showNoteGroup(g.id,focusRef),'btn'));actions.append(rowButton(v9Text('✎ Edit','✎ Edit','✎ 编辑'),()=>{const first=g.refs[0]?.split('.')||[S.book,S.ch,1];editNote(first[0],+first[1],+first[2],g.id)}));actions.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus satu catatan ini dari semua ayat terkait?','Delete this note from all its verses?','从所有关联经节中删除此笔记？')))return;deleteNoteGroup(g.id);notePicker(focusRef)},'btn warn'));card.append(actions);body.append(card);
+  const description=elt('p','note-group-text',g.text||v9Text('Catatan berisi kutipan ayat','Quotation-only note','仅包含引文的笔记'));card.append(description);if((g.versions||[]).length){const ed=elt('div','note-edition-summary');for(const id of g.versions)if(VMAP[id])ed.append(elt('span',null,VMAP[id].abbr));card.append(ed)}for(const sn of (g.snippets||[]).slice(0,2)){card.append(elt('p','small muted',`${VMAP[sn.version]?.abbr||sn.version} · ${snippetLabel(sn)} · “${sn.quote.slice(0,110)}”`))}
+  const refs=elt('div','note-ref-pills');for(const range of compactRefRanges(g.refs)){const [bid,ch,n]=range.first.split('.');refs.append(rowButton(range.label,async()=>{await goVerse(bid,+ch,+n)},'pill note-ref-link'))}card.append(refs);
+  const actions=elt('div','flex');actions.append(rowButton(v9Text('Baca','Read','阅读'),()=>showNoteGroup(g.id,focusRef),'btn'));actions.append(rowButton(v9Text('↗ Ayat pertama','↗ First verse','↗ 首节'),()=>goFirstRef(g.refs),'btn')); actions.append(rowButton(v9Text('✎ Edit','✎ Edit','✎ 编辑'),()=>{const first=g.refs[0]?.split('.')||[S.book,S.ch,1];editNote(first[0],+first[1],+first[2],g.id)}));actions.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus satu catatan ini dari semua ayat terkait?','Delete this note from all its verses?','从所有关联经节中删除此笔记？')))return;deleteNoteGroup(g.id);notePicker(focusRef)},'btn warn'));card.append(actions);body.append(card);
  }
  for(const [key,r] of mediaOnly){const [bid,ch,n]=key.split('.');const card=elt('article','notecard note-group-card');card.append(elt('strong',null,`📎 Lampiran tanpa catatan · ${noteRefLabel(key)}`));card.append(elt('p','small muted',`${r.media.value.length} file tersimpan pada ayat ini`));card.append(rowButton('Buka / edit lampiran',()=>editNote(bid,+ch,+n),'btn'));body.append(card)}
  })}
-function editNote(bid,ch,n,groupId=null){
+function editNote(bid,ch,n,groupId=null,pendingSnippet=null){
  const group=(S.noteGroups||[]).find(g=>g.id===groupId);
  modal(group?v9Text('Edit satu catatan','Edit one note','编辑一条笔记'):v9Text('Buat catatan','New note','新建笔记'),body=>{
   body.classList.add('note-editor');
-  body.append(elt('p','small muted',v9Text('Satu catatan dapat digunakan bersama oleh banyak ayat, termasuk pasal dan kitab berbeda.','One note can link verses from different chapters and books.','同一条笔记可以关联不同章节和书卷的多节经文。')));
-  const note=elt('textarea','input');note.value=group?.text||'';note.placeholder=v9Text('Tulis satu catatan untuk seluruh ayat yang dipilih…','Write one note for all selected verses…','为所有选中的经节写一条笔记…');body.append(elt('label','field',v9Text('Isi catatan','Note text','笔记内容')),note);
-  const colorSelect=elt('div','note-color-swatches');let color=group?.color||COLORS[2];
+  body.append(quickHelp('Tulis catatan, pilih kata untuk stabilo di dalam catatan, lalu tentukan terjemahan, kitab, pasal, dan beberapa ayat pada pemilih di bawah.','Write a note, highlight words inside it, then pick translations, books, chapters and verses in one selector below.','先写笔记，可标记笔记中的文字；然后在下方选择译本、书卷、章节与经文。'));
+  const note=elt('div','note-rich-input');note.setAttribute('contenteditable','true');note.setAttribute('role','textbox');note.setAttribute('aria-multiline','true');note.setAttribute('data-placeholder',v9Text('Tulis satu catatan untuk seluruh ayat yang dipilih…','Write one note for all selected verses…','为选中的经文写一条笔记…'));
+  note.setAttribute('aria-label',v9Text('Isi catatan','Note text','笔记内容'));noteRichDisplay(note,group||{text:''});
+  body.append(elt('label','field',v9Text('Isi catatan','Note text','笔记内容')),note);
+  const noteInkBar=elt('div','note-highlight-toolbar');
+  let inkRange=null;
+  const captureInkSelection=()=>{const sel=window.getSelection();if(sel&&!sel.isCollapsed&&sel.rangeCount){const range=sel.getRangeAt(0);if(note.contains(range.commonAncestorContainer))inkRange=range.cloneRange()}};
+  note.addEventListener('mouseup',captureInkSelection);note.addEventListener('keyup',captureInkSelection);note.addEventListener('touchend',()=>setTimeout(captureInkSelection,90));
+  const setNoteInk=(hex)=>{
+   if(!inkRange||inkRange.collapsed||!note.contains(inkRange.commonAncestorContainer)){toast(v9Text('Pilih kata di isi catatan terlebih dahulu','Select some words in the note first','请先选中笔记中的文字'));return}
+   try{const r=inkRange.cloneRange();const mark=document.createElement('span');mark.className='note-rich-mark';mark.dataset.noteInk=hex;mark.style.setProperty('--note-ink',hex);mark.append(r.extractContents());r.insertNode(mark);inkRange=null;note.normalize();note.focus();window.getSelection()?.removeAllRanges()}
+   catch(e){toast(v9Text('Pilih teks dalam satu paragraf','Select text within one paragraph','请在同一段落中选择文字'))}
+  };
+  const noteInks=['#f3ce61','#b3e1b0','#acd7f5','#eaa9b5','#cbb7ef'];const inkWheel=customColorInput(noteInks[0],setNoteInk,true);
+  for(const c of noteInks){const sw=rowButton(' ',()=>setNoteInk(c),'note-swatch');sw.style.background=c;sw.title=v9Text('Stabilo teks yang dipilih','Highlight selected note text','标记所选文字');attachColorHold(sw,inkWheel);noteInkBar.append(sw)}noteInkBar.append(inkWheel);
+  body.append(noteInkBar);
+  const colorSelect=elt('div','note-color-swatches');let color=group?.color||COLORS[2],noteOpacity=clampAlpha(group?.opacity,22);
   const colors=[...COLORS,'#f9b875','#a3dccf','#d5c4f5','#c6cbd2'];
   const refreshSwatches=()=>colorSelect.querySelectorAll('button').forEach(btn=>btn.classList.toggle('active',btn.dataset.color.toLowerCase()===color.toLowerCase()));
-  for(const c of colors){const btn=rowButton(' ',()=>{color=c;refreshSwatches()},'note-swatch');btn.dataset.color=c;btn.style.background=c;btn.title=c;colorSelect.append(btn)}
-  const custom=elt('input');custom.type='color';custom.value=color;custom.title='Warna sendiri';custom.onchange=()=>{color=custom.value;refreshSwatches()};colorSelect.append(custom);body.append(elt('label','field',v9Text('Warna catatan','Note color','笔记颜色')),colorSelect);refreshSwatches();
+  const chooseColor=v=>{color=v;custom.value=v;noteColorDot.style.background=v;refreshSwatches()};const custom=customColorInput(color,chooseColor);
+  for(const c of colors){const btn=rowButton(' ',()=>chooseColor(c),'note-swatch');btn.dataset.color=c;btn.style.background=c;attachColorHold(btn,custom);colorSelect.append(btn)}
+  colorSelect.append(custom,quickHelp('Ketuk warna preset, atau tahan selama setengah detik untuk memilih warna lain.','Tap a preset colour, or hold it for the colour wheel.','点击预设颜色，长按打开调色盘。'));
+  const noteAppearance=elt('details','note-appearance');const appearanceTitle=elt('summary');const noteColorDot=elt('span','note-color-sample');noteColorDot.style.background=color;
+  appearanceTitle.append(noteColorDot,elt('span',null,v9Text('Warna & transparansi catatan','Note color & transparency','笔记颜色与透明度')));noteAppearance.append(appearanceTitle);
+  noteAppearance.append(colorSelect,opacityControl(noteOpacity,v=>{noteOpacity=v}));body.append(noteAppearance);refreshSwatches();
   // v9.2: visual multi-book, multi-chapter verse selector. One note keeps one shared set.
+  let syncQuotePairUI=()=>{};
   const selected=new Set((group?.refs?.length?group.refs:[keyOf(bid,ch,n)]).filter(k=>/^\w+\.\d+\.\d+$/.test(k)));
+  const snippets=[...(group?.snippets||[])];if(pendingSnippet)snippets.push({...pendingSnippet});
   let pickBook=BMAP[bid]?bid:S.book,pickChapter=Number(ch)||1;
   const box=elt('section','note-ref-selector');
   const top=elt('div','note-ref-selector-top');
-  const title=elt('strong',null,v9Text('Pilih ayat dari kitab / pasal mana pun','Select verses from any book / chapter','从任意书卷章节选择经文'));
+  const title=elt('strong',null,v9Text('Ayat & versi kutipan','Quotation verses & editions','引文经文与译本'));
   const count=elt('span','note-ref-count');top.append(title,count);box.append(top);
-  const hint=elt('p','small muted',v9Text('Pindah kitab atau pasal tanpa menghilangkan ayat yang sudah ditambahkan. Ketuk nomor untuk memilih/melepas.','Switch books or chapters without losing selected verses. Tap a verse number to add or remove it.','切换书卷或章节不会清除已选经文。点击节号可选择或取消。'));
-  box.append(hint);
-  const picked=elt('div','note-selected-list');picked.setAttribute('aria-live','polite');box.append(picked);
+  box.append(quickHelp('Pindah kitab/pasal tidak menghilangkan referensi yang sudah dipilih. Ketuk nomor ayat untuk memilih atau melepas.','Switching books or chapters preserves all selected references. Tap verse numbers to add or remove them.','切换书卷或章节不会清除已选经文。点击节号可选择或取消。'));
+  const versionHeader=elt('div','note-version-row');versionHeader.append(elt('strong',null,v9Text('1. Versi / terjemahan','1. Bible translations','1. 圣经译本')));
+  const versionToggle=rowButton(v9Text('Pilih versi ▾','Pick editions ▾','选择译本 ▾'),()=>{versionChooser.hidden=!versionChooser.hidden},'btn note-version-toggle');versionHeader.append(versionToggle);box.append(versionHeader);
+  const activeVersions=elt('div','note-active-versions');box.append(activeVersions);
+  const versionChooser=elt('div','note-version-chooser');versionChooser.hidden=true;
+  const versionSearch=elt('input','input');versionSearch.type='search';versionSearch.placeholder=v9Text('Cari versi…','Search translations…','搜索译本…');versionChooser.append(versionSearch);
+  const quoteVersion=elt('div','note-edition-checks');versionChooser.append(quoteVersion);
+  const savedVers=group?.versions?.length?group.versions:group?.snippets?.map(sn=>sn.version)||[];
+  for(const v of VERSIONS){const label=elt('label','note-edition-check');const tick=elt('input');tick.type='checkbox';tick.value=v.id;tick.checked=savedVers.length?savedVers.includes(v.id):v.id===S.cols[0];label.append(tick,elt('span',null,`${v.abbr} · ${v.name}`));quoteVersion.append(label)}
+  const selectedEditionIds=()=>[...quoteVersion.querySelectorAll('input:checked')].map(input=>input.value);
+  const updateVersionUI=()=>{const ids=selectedEditionIds();activeVersions.replaceChildren();for(const id of ids)activeVersions.append(elt('span',null,VMAP[id]?.abbr||id));if(!ids.length)activeVersions.append(elt('span',null,v9Text('Belum pilih versi','No translation selected','未选择译本')));versionToggle.textContent=v9Text(`Versi (${ids.length}) ▾`,`Edit editions (${ids.length}) ▾`,`译本 (${ids.length}) ▾`)};
+  quoteVersion.addEventListener('change',()=>{updateVersionUI();syncQuotePairUI()});versionSearch.addEventListener('input',()=>{const term=versionSearch.value.toLowerCase().trim();for(const label of quoteVersion.children)label.hidden=!label.textContent.toLowerCase().includes(term)});updateVersionUI();box.append(versionChooser);
+  const picked=elt('div','note-selected-list');picked.setAttribute('aria-live','polite');box.append(elt('div','caps',v9Text('Ayat terpilih','Picked verses','已选经节')),picked);
   const filters=elt('div','note-ref-filters');
-  const bookWrap=elt('label','note-ref-filter');bookWrap.append(elt('span',null,v9Text('Kitab','Book','书卷')));
+  const bookWrap=elt('label','note-ref-filter');bookWrap.append(elt('span',null,v9Text('2. Kitab','2. Book','2. 书卷')));
   const bookSel=elt('select','input');
   for(const [nt,txt] of [[false,v9Text('Perjanjian Lama','Old Testament','旧约')],[true,v9Text('Perjanjian Baru','New Testament','新约')]]){
    const grp=elt('optgroup');grp.label=txt;
@@ -1478,9 +2132,10 @@ function editNote(bid,ch,n,groupId=null){
    bookSel.append(grp);
   }
   bookWrap.append(bookSel);filters.append(bookWrap);
-  const chapterWrap=elt('label','note-ref-filter');chapterWrap.append(elt('span',null,v9Text('Pasal','Chapter','章')));
+  const chapterWrap=elt('label','note-ref-filter');chapterWrap.append(elt('span',null,v9Text('3. Pasal','3. Chapter','3. 章')));
   const chapterSel=elt('select','input');chapterWrap.append(chapterSel);filters.append(chapterWrap);box.append(filters);
   const chapterInfo=elt('div','note-ref-chapter-info');box.append(chapterInfo);
+  box.append(elt('div','caps',v9Text('4. Pilih ayat (boleh lebih dari satu)','4. Pick verses (multiple allowed)','4. 选择经文（可多选）')));
   const choices=elt('div','note-verse-choices');choices.setAttribute('role','group');choices.setAttribute('aria-label',v9Text('Nomor ayat','Verse numbers','节号'));box.append(choices);
   const chapterActions=elt('div','note-ref-actions');box.append(chapterActions);
   body.append(elt('label','field',v9Text('Ayat yang terhubung','Linked verses','已关联经文')),box);
@@ -1489,8 +2144,9 @@ function editNote(bid,ch,n,groupId=null){
   const refreshPicked=()=>{
    picked.replaceChildren();const arr=[...selected].sort(refSort);
    count.textContent=`${arr.length} ${v9Text('ayat','verses','节')}`;
-   if(!arr.length){picked.append(elt('span','small muted',v9Text('Belum ada ayat. Pilih dari daftar di bawah.','No verses selected. Select from the grid below.','尚未选择经文，请从下方选择。')));return}
-   for(const ref of arr){const chip=rowButton(noteRefLabel(ref)+' ×',()=>{selected.delete(ref);refreshPicked();refreshChoices()},'note-ref-chip');chip.title=v9Text('Hapus dari catatan','Remove from note','从笔记移除')+' · '+noteRefLabel(ref);chip.setAttribute('aria-label',chip.title);picked.append(chip)};
+   if(!arr.length){picked.append(elt('span','small muted',v9Text('Belum ada ayat. Pilih dari daftar di bawah.','No verses selected. Select from the grid below.','尚未选择经文，请从下方选择。')));syncQuotePairUI();return}
+   for(const range of compactRefRanges(arr)){const chip=rowButton(range.label+' ×',()=>{for(let verse=range.start;verse<=range.end;verse++)selected.delete(keyOf(range.book,range.ch,verse));refreshPicked();refreshChoices()},'note-ref-chip');chip.title=v9Text('Hapus rentang dari catatan','Remove range from note','从笔记中移除范围')+' · '+range.label;chip.setAttribute('aria-label',chip.title);picked.append(chip)};
+   syncQuotePairUI();
   };
   const refreshChoices=()=>{
    choices.replaceChildren();const cap=currentMax();let current=0;
@@ -1529,8 +2185,68 @@ function editNote(bid,ch,n,groupId=null){
    manual.value='';refreshPicked();refreshChoices();
   },'btn'));body.append(extra);
   body.append(elt('p','tiny muted',v9Text('Jumlah ayat per pasal mengikuti penomoran KJV; beberapa versi mempunyai perbedaan.','Chapter verse counts follow KJV numbering; some translations differ.','各章节节数依照英王钦定本，其他译本可能不同。')));
+  // One manual quotation can reference multiple verses and one translation.
+  // Legacy single-verse quotations remain available and editable, without network fetch.
+  const quoteBox=elt('section','note-quote-preview manual-quote-compose');
+  const titleRow=elt('div','manual-quote-heading');titleRow.append(elt('strong',null,v9Text('Manual Quotes · Kutipan manual','Manual Quotes','手动引文')));
+  titleRow.append(quickHelp('Pilih versi dan beberapa ayat, lalu isi kutipan serta catatan khusus untuk kutipan tersebut.','Select an edition and multiple verses, then enter the quotation and its own note.','选择译本及多节经文，然后输入引文及该引文的备注。'));
+  quoteBox.append(titleRow);
+  const quoteList=elt('div','manual-quote-list');quoteBox.append(quoteList);
+  const quoteVersionSelect=elt('select','input');quoteVersionSelect.setAttribute('aria-label',v9Text('Versi kutipan manual','Manual quotation translation','手动引文译本'));
+  const manualRefs=elt('div','manual-quote-ref-list');manualRefs.setAttribute('role','group');manualRefs.setAttribute('aria-label',v9Text('Pilih beberapa ayat untuk kutipan','Select multiple verses for quotation','选择多节经文'));
+  const selectionButtons=elt('div','flex');
+  const chosenRefs=()=>[...manualRefs.querySelectorAll('input:checked')].map(e=>e.value);
+  const selectRefs=(all)=>{for(const el of manualRefs.querySelectorAll('input'))el.checked=all};
+  selectionButtons.append(rowButton(v9Text('Pilih semua ayat','Select all verses','选择全部经文'),()=>selectRefs(true),'btn'),rowButton(v9Text('Kosongkan','Clear selection','清空选择'),()=>selectRefs(false),'btn'));
+  const manualText=elt('textarea','input');manualText.rows=3;manualText.placeholder=v9Text('Tulis teks ayat/kutipan untuk ayat-ayat yang dipilih…','Write the Scripture quotation for the selected verses…','为所选经文输入引文…');
+  const quoteNote=elt('textarea','input manual-quote-note-input');quoteNote.rows=3;quoteNote.placeholder=v9Text('Catatan atau penjelasan untuk kutipan ini (opsional)…','Your note about this quotation (optional)…','此引文的备注（可选）…');
+  quoteNote.setAttribute('aria-label',v9Text('Catatan khusus kutipan','Quotation note','引文备注'));
+  const composerStatus=elt('p','small muted');composerStatus.setAttribute('aria-live','polite');
+  let editingQuote=null;
+  const syncManual=()=>{
+   const priorVersion=quoteVersionSelect.value;quoteVersionSelect.replaceChildren();
+   for(const vid of selectedEditionIds()){const opt=elt('option',null,VMAP[vid]?.abbr||vid);opt.value=vid;quoteVersionSelect.append(opt)}
+   if(selectedEditionIds().includes(priorVersion))quoteVersionSelect.value=priorVersion;
+   const priorChecked=new Set(chosenRefs()),priorAvailable=new Set([...manualRefs.querySelectorAll('input')].map(e=>e.value)),hadRefs=manualRefs.children.length>0;
+   manualRefs.replaceChildren();for(const ref of [...selected].sort(refSort)){
+    const label=elt('label','manual-quote-ref-option'),inp=elt('input');inp.type='checkbox';inp.value=ref;inp.checked=hadRefs?(priorAvailable.has(ref)?priorChecked.has(ref):true):true;
+    label.append(inp,elt('span',null,noteRefLabel(ref)));manualRefs.append(label);
+   }
+   composerStatus.textContent=v9Text(`${snippets.length} kutipan tersimpan di editor`,`${snippets.length} quotation(s) in editor`,`${snippets.length} 条引文`);
+   renderManualList();
+  };
+  const renderManualList=()=>{
+   quoteList.replaceChildren();
+   if(!snippets.length){quoteList.append(elt('p','small muted',v9Text('Belum ada kutipan. Pilih ayat di atas, tulis kutipan, lalu Tambah.','No quotations yet. Select verses, write text, then Add.','尚无引文。选择经文并输入内容。')));return}
+   for(const [i,sn] of snippets.entries()){
+    const card=elt('div','manual-quote-preview');
+    card.append(elt('small',null,`${VMAP[sn.version]?.abbr||sn.version} · ${snippetLabel(sn)}`));
+    card.append(elt('p',null,sn.quote));
+    if((sn.note||'').trim()){const detail=elt('div','manual-quote-note-preview');detail.append(elt('small',null,v9Text('Catatan kutipan','Quotation note','引文备注')),elt('p',null,sn.note));card.append(detail)}
+    const actions=elt('div','flex');actions.append(rowButton(v9Text('Edit','Edit','编辑'),()=>{
+     editingQuote=i;quoteVersionSelect.value=sn.version;manualText.value=sn.quote;quoteNote.value=sn.note||'';
+     const wanted=new Set(snippetRefs(sn));for(const el of manualRefs.querySelectorAll('input'))el.checked=wanted.has(el.value);
+     manualText.focus();
+    },'btn'));
+    actions.append(rowButton(v9Text('Hapus','Remove','删除'),()=>{snippets.splice(i,1);if(editingQuote===i)editingQuote=null;renderManualList()},'btn warn'));
+    card.append(actions);quoteList.append(card);
+   }
+  };
+  quoteBox.append(elt('label','field',v9Text('Versi kutipan','Quotation translation','引文译本')),quoteVersionSelect);
+  quoteBox.append(elt('div','caps',v9Text('Pilih ayat untuk kutipan ini (boleh beberapa)','Verses for this quotation (multiple allowed)','选择多节经文')));
+  quoteBox.append(manualRefs,selectionButtons,elt('label','field',v9Text('Teks ayat / Kutipan','Scripture quotation','经文引文')),manualText,elt('label','field',v9Text('Catatan untuk kutipan ini','Note for this quotation','该引文的备注')),quoteNote);
+  const addManual=rowButton(v9Text('＋ Tambah / Perbarui kutipan','＋ Add / update quotation','＋ 添加 / 更新引文'),()=>{
+    const refs=chosenRefs().sort(refSort),version=quoteVersionSelect.value,quote=manualText.value.trim();
+    if(!refs.length||!version||!quote){toast(v9Text('Pilih versi, satu atau lebih ayat, lalu tulis kutipan.','Select a translation, one or more verses and type a quotation.','请选择译本、经文并输入引文。'));return}
+    const item={id:editingQuote!==null?snippets[editingQuote]?.id||randomId():randomId(),ref:refs[0],refs,version,quote,note:quoteNote.value.trim(),manual:true};
+    if(editingQuote!==null&&snippets[editingQuote])snippets[editingQuote]=item;else snippets.push(item);
+    editingQuote=null;manualText.value='';quoteNote.value='';syncManual();
+  },'btn primary');quoteBox.append(addManual,composerStatus);
+  syncQuotePairUI=syncManual;quoteVersion.addEventListener('change',syncManual);
+  syncManual();box.append(quoteBox);
+
   const actions=elt('div','flex');actions.append(rowButton(v9Text('Simpan satu catatan','Save one note','保存为一条笔记'),()=>{
-   try{saveNoteGroup(groupId,note.value,color,[...selected].sort(refSort));closeModal();toast(v9Text('Catatan tersimpan untuk ','Note saved for ','笔记已关联 ')+selected.size+v9Text(' ayat',' verses',' 节经文'))}catch(e){toast(e.message)}
+   try{saveNoteGroup(groupId,noteTextFromRich(note),color,[...selected].sort(refSort),snippets.filter(sn=>snippetRefs(sn).some(ref=>selected.has(ref))&&selectedEditionIds().includes(sn.version)),noteOpacity,selectedEditionIds(),note.innerHTML);closeModal();toast(v9Text('Catatan tersimpan untuk ','Note saved for ','笔记已关联 ')+selected.size+v9Text(' ayat',' verses',' 节经文'))}catch(e){toast(e.message)}
   },'btn primary'));
   actions.append(rowButton(v9Text('Batal','Cancel','取消'),()=>notePicker()));if(group)actions.append(rowButton(v9Text('Hapus catatan','Delete note','删除笔记'),()=>{if(!confirm('Hapus catatan ini dari semua ayat?'))return;deleteNoteGroup(group.id);notePicker()},'btn warn'));body.append(actions);
   // Existing media remains attached to its original verse; new notes do not duplicate files across references.
@@ -1553,7 +2269,7 @@ async function attachFile(k,file){if(file.size>MAX_FILE){toast('File maksimal 4M
  const id=randomId();await idbPut('media',id,{blob:file,name:file.name,type:file.type});const entry={id,type:file.type.startsWith('image')?'image':'audio',mime:file.type,name:file.name,at:Date.now()};recordChanged(k,'media',[...(valueOf(k,'media')||[]),entry]);toast('Lampiran disimpan lokal');
  if(fb?.user)uploadMedia(k,entry).catch(e=>toast('Media lokal tersimpan, unggah Google gagal: '+e.message));
 }
-function bookmarksPicker(){modal('Bookmark',body=>{const items=Object.entries(S.records).filter(([,r])=>r.bookmark?.value).sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true}));if(!items.length){body.append(elt('p','small muted','Tidak ada bookmark'));return}for(const [k] of items){const [bid,ch,n]=k.split('.');const card=elt('div','notecard');card.append(elt('strong',null,`${BMAP[bid]?.name||bid} ${ch}:${n}`));const row=elt('div','flex');row.append(rowButton('Buka',()=>{navigate(bid,+ch);setTimeout(()=>document.getElementById('v'+n)?.scrollIntoView({behavior:'smooth',block:'center'}),350)}),rowButton('Lepas',()=>{recordChanged(k,'bookmark',false);card.remove();if(bid===S.book&&+ch===S.ch)patchBookmarkDom(+n)}));card.append(row);body.append(card)}})}
+function bookmarksPicker(){modal('Bookmark',body=>{const items=Object.entries(S.records).filter(([,r])=>r.bookmark?.value).sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true}));if(!items.length){body.append(elt('p','small muted','Tidak ada bookmark'));return}for(const [k] of items){const [bid,ch,n]=k.split('.');const card=elt('div','notecard');card.append(elt('strong',null,`${BMAP[bid]?.name||bid} ${ch}:${n}`));const row=elt('div','flex');row.append(rowButton('Buka',()=>goVerse(bid,+ch,+n)),rowButton('Lepas',()=>{recordChanged(k,'bookmark',false);card.remove();if(bid===S.book&&+ch===S.ch)patchBookmarkDom(+n)}));card.append(row);body.append(card)}})}
 function parseReference(s){
  const q=String(s||'').trim().toLocaleLowerCase();
  const m=q.match(/^(.*?)\s+(\d+)(?:\s*[:.]\s*(\d+))?$/);if(!m)return null;
@@ -1596,7 +2312,7 @@ function searchPicker(){modal(T('search'),body=>{
  const selectAll=rowButton(appLang()==='en'?'Select all':'Pilih semua',()=>{for(const c of checkboxes.values())c.checked=true;updateSummary()},'pill');
  const selectNone=rowButton(appLang()==='en'?'Clear':'Kosongkan',()=>{for(const c of checkboxes.values())c.checked=false;updateSummary()},'pill');
  tools.append(selectVisible,selectAll,selectNone);updateSummary();panel.append(details);
- const examples=elt('p','tiny muted search-hints','Contoh: kasih · love · λόγος · בראשית · H7225 · G3056 · Yohanes 3:16');panel.append(examples,status,output);
+ const examples=quickHelp('Contoh pencarian: kasih · love · λόγος · בראשית · H7225 · G3056 · Yohanes 3:16. Gunakan filter cakupan dan terjemahan untuk membatasi hasil.','Search examples: love · λόγος · בראשית · H7225 · G3056 · John 3:16. Choose a scope and translations to narrow results.','搜索示例：love · λόγος · בראשית · H7225 · G3056 · 约翰福音 3:16。可通过范围和译本筛选。');panel.append(examples,status,output);
  let cancelled=false,sequence=0;
  const goBtn=rowButton('⌕ '+T('searchButton'),()=>go(),'btn primary');
  const stopBtn=rowButton(T('stop'),()=>{cancelled=true;sequence++;goBtn.disabled=false;status.textContent=appLang()==='en'?'Search stopped':'Pencarian dihentikan'},'btn');
@@ -1660,7 +2376,7 @@ function offlinePicker(){
  modal(t.title,body=>{
   body.classList.add('offline-modal-content');
   const root=elt('div','offline-library');body.append(root);
-  root.append(elt('p','small muted',t.intro));
+  root.append(quickHelp(OFFLINE_TEXT.id.intro,OFFLINE_TEXT.en.intro,OFFLINE_TEXT.zh.intro));
    const dashboard=elt('div','offline-dashboard');const boardTop=elt('div','offline-dashboard-top');
    const boardCount=elt('strong','offline-dashboard-count','0');const boardMeta=elt('span','offline-dashboard-meta','');
    boardTop.append(boardCount,boardMeta);const boardTrack=elt('div','offline-dashboard-track'),boardFill=elt('i');boardTrack.append(boardFill);dashboard.append(boardTop,boardTrack);root.append(dashboard);
@@ -1856,7 +2572,7 @@ async function subscribeFirebase(uid){if(!fb)return;const {dbMod,firestore}=fb;
   if(fb?.user?.uid!==uid)return;
   const serverKeys=new Set(), changedHighlights=new Set();let changedContent=false;
   for(const item of snap.docs){const k=item.id;serverKeys.add(k);if(!/^\w+\.\d+\.\d+$/.test(k))continue;const data=item.data();const current=S.records[k]||{};
-   for(const field of ['highlight','bookmark','note','noteColor','media']){
+   for(const field of ['highlight','highlightOpacity','bookmark','note','noteColor','media']){
      if(S.dirty[k]?.[field])continue;
      const before=current[field];const after=Object.hasOwn(data,field)?data[field]:undefined;
      if(JSON.stringify(before)!==JSON.stringify(after)){
@@ -1933,12 +2649,14 @@ async function blobToBase64(blob){return await new Promise((res,rej)=>{const rea
 function base64ToBlob(data){const [header,s]=data.split(',');const mime=(header.match(/data:(.*?);/)||[])[1]||'application/octet-stream';const raw=atob(s),u=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);return new Blob([u],{type:mime})}
 async function exportBackup(){
  try{const files={};let cloudOnly=0;for(const r of Object.values(S.records))for(const meta of r.media?.value||[]){const v=await idbGet('media',meta.id);if(v?.blob)files[meta.id]={name:meta.name||v.name,mime:meta.mime||v.type,data:await blobToBase64(v.blob)};else cloudOnly++}
- const payload={format:'IntermediateBible-Firebase-v1',created:new Date().toISOString(),book:S.book,ch:S.ch,cols:S.cols,fs:S.fs,dark:S.dark,records:S.records,noteGroups:S.noteGroups,readingPlan:S.readingPlan,attachments:files,cloudOnlyAttachments:cloudOnly};
+ const payload={format:'IntermediateBible-Firebase-v1',created:new Date().toISOString(),book:S.book,ch:S.ch,cols:S.cols,fs:S.fs,dark:S.dark,highlightOpacity:S.highlightOpacity,textMarkOpacity:S.textMarkOpacity,textMarkColor:S.textMarkColor,records:S.records,noteGroups:S.noteGroups,textHighlights:S.textHighlights,readingPlan:S.readingPlan,attachments:files,cloudOnlyAttachments:cloudOnly};
  const uri=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=elt('a');a.href=uri;a.download=`IntermediateBible-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(uri),30000);toast('Backup dibuat'+(cloudOnly?`. ${cloudOnly} lampiran hanya di cloud, tidak ikut.`:''));
  }catch(e){toast('Ekspor gagal: '+e.message)}
 }
 async function importBackup(file){if(!file)return;try{if(file.size>30*1024*1024)throw new Error('Maksimum berkas backup 30 MB');const payload=JSON.parse(await file.text());let added=0;
- if(payload.format==='IntermediateBible-Firebase-v1'&&payload.records){if(Array.isArray(payload.noteGroups)){const safeGroups=payload.noteGroups.filter(g=>g&&typeof g.text==='string'&&Array.isArray(g.refs)&&g.refs.every(k=>/^\w+\.\d+\.\d+$/.test(k))).map(g=>({...g,id:typeof g.id==='string'?g.id:randomId()}));const seen=new Set(S.noteGroups.map(g=>g.id));for(const g of safeGroups)if(!seen.has(g.id)){S.noteGroups.push(g);added++}S.noteGroupsMigrated=true;}if(!Array.isArray(payload.noteGroups))S.noteGroupsMigrated=false;if(payload.readingPlan?.days>0&&payload.readingPlan?.startDate)S.readingPlan=payload.readingPlan;for(const [k,r] of Object.entries(payload.records)){
+ if(payload.format==='IntermediateBible-Firebase-v1'&&payload.records){if(Array.isArray(payload.noteGroups)){const safeGroups=payload.noteGroups.filter(g=>g&&typeof g.text==='string'&&Array.isArray(g.refs)&&g.refs.every(k=>/^\w+\.\d+\.\d+$/.test(k))).map(g=>({...g,id:typeof g.id==='string'?g.id:randomId()}));const seen=new Set(S.noteGroups.map(g=>g.id));for(const g of safeGroups)if(!seen.has(g.id)){S.noteGroups.push(g);added++}S.noteGroupsMigrated=true;}if(!Array.isArray(payload.noteGroups))S.noteGroupsMigrated=false;if(payload.readingPlan?.days>0&&payload.readingPlan?.startDate)S.readingPlan=payload.readingPlan;for(const prop of ['highlightOpacity','textMarkOpacity'])if(Number.isFinite(Number(payload[prop])))S[prop]=clampAlpha(payload[prop]);if(/^#[0-9a-f]{6}$/i.test(payload.textMarkColor||''))S.textMarkColor=payload.textMarkColor;
+ if(payload.textHighlights&&typeof payload.textHighlights==='object'){for(const [k,marks] of Object.entries(payload.textHighlights)){if(!/^[a-z0-9_.-]+\|\w+\.\d+\.\d+$/i.test(k)||!Array.isArray(marks))continue;const have=S.textHighlights[k]||[];S.textHighlights[k]=[...have,...marks.filter(m=>m&&typeof m.quote==='string'&&/^#[0-9a-f]{6}$/i.test(m.color||'')&&!have.some(x=>x.id===m.id))]}}
+ for(const [k,r] of Object.entries(payload.records)){
   if(!/^\w+\.\d+\.\d+$/.test(k)||!r||typeof r!=='object')continue;
   for(const field of ['highlight','bookmark','note','noteColor','media'])if(Object.hasOwn(r,field)){recordChanged(k,field,r[field]?.value??null);added++}
  }
@@ -2018,6 +2736,294 @@ async function toggleReaderFocus(){
  if(S.readerFocus){if(document.documentElement.requestFullscreen){try{await document.documentElement.requestFullscreen()}catch(e){toast('Mode fokus aktif. Fullscreen browser dibatasi; gunakan F11 jika perlu.')}}}
  else if(document.fullscreenElement&&document.exitFullscreen){try{await document.exitFullscreen()}catch{}}
 }
+
+/* Supabase v10 optional per-user sync. Google Colab is NOT an always-on storage
+   endpoint; JSON exports can be imported into Colab/Drive separately.
+   No service_role or private server key may be used in browser. */
+let supaClient=null,supaIdentity='',cloudBusy=false,cloudTimer=null,supaUser=null;let localChangeCount=0;
+async function setupSupa(){
+ const c=SETTINGS.cloud||{},url=(c.url||'').trim(),key=(c.anonKey||'').trim();
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url))throw Error('URL Supabase tidak valid. Gunakan https://PROJECT.supabase.co');
+ if(!key||key.length<20)throw Error('Masukkan Supabase publishable key (sb_publishable_...) atau legacy anon JWT.');
+ if(isUnsafeSupaKey(key))throw Error('KUNCI RAHASIA DITOLAK. Gunakan sb_publishable_ atau legacy anon JWT. Jangan simpan secret/service_role di HTML.');
+ if(!key.startsWith('sb_publishable_')){
+  const parts=key.split('.');if(parts.length!==3)throw Error('Key Supabase tidak dikenal. Gunakan sb_publishable_ atau legacy anon JWT.');
+  let role='';try{role=JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/'))).role||''}catch{throw Error('JWT Supabase tidak valid')}
+  if(role!=='anon')throw Error('JWT dengan role '+role+' tidak boleh digunakan di aplikasi. Gunakan anon JWT.');
+ }
+ const identity=url+'|'+key;
+ if(supaClient&&supaIdentity===identity)return supaClient;
+ let mod;try{mod=await import('https://esm.sh/@supabase/supabase-js@2.118.0?bundle')}catch(e){console.warn('Supabase ESM CDN primary failed',e);mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm')}
+ supaClient=mod.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'ib-cloud-auth-'+url.replace(/\W/g,'')}});
+ supaIdentity=identity;return supaClient;
+}
+function cloudPayload(){return {format:'IB-cloud-v10',book:S.book,ch:S.ch,cols:S.cols,records:S.records,noteGroups:S.noteGroups,textHighlights:S.textHighlights||{},readingPlan:S.readingPlan,updatedAt:new Date().toISOString(),mediaNotIncluded:true}}
+function canonicalSnapshot(x){
+ if(Array.isArray(x))return '['+x.map(canonicalSnapshot).join(',')+']';
+ if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonicalSnapshot(x[k])).join(',')+'}';
+ return JSON.stringify(x);
+}
+function validCloudPayload(data){return !!(data&&data.format==='IB-cloud-v10'&&data.records&&!Array.isArray(data.records)&&typeof data.records==='object'&&Array.isArray(data.noteGroups)&&data.textHighlights&&typeof data.textHighlights==='object'&&!Array.isArray(data.textHighlights))}
+function replaceFromCloud(snapshot){
+ if(!validCloudPayload(snapshot))throw Error('Format backup cloud tidak dikenali atau tidak lengkap');
+ S.records=snapshot.records;S.noteGroups=snapshot.noteGroups;S.noteGroupsMigrated=true;S.textHighlights=snapshot.textHighlights||{};S.readingPlan=snapshot.readingPlan||null;
+ if(BMAP[snapshot.book])S.book=snapshot.book;
+ S.ch=Math.min(getBook().ch,Math.max(1,Number(snapshot.ch)||1));
+ if(Array.isArray(snapshot.cols)){const good=snapshot.cols.filter(x=>VMAP[x]);if(good.length)S.cols=good.slice(0,8)}
+ S.dirty={};save();render();
+}
+async function cloudAccount(){const client=await setupSupa();const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)throw Error('Masuk dengan email OTP lebih dulu');supaUser=data.user;return {client,user:data.user}}
+async function readCloudRow(){const {client,user}=await cloudAccount();const {data,error}=await client.from('ib_user_snapshots').select('snapshot,saved_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data}
+async function pushCloud(manual=false){
+ if(cloudBusy){queueCloudBackup();return}cloudBusy=true;const startingChangeCount=localChangeCount;
+ try{const {client,user}=await cloudAccount();const old=await readCloudRow();const oldVer=old?.saved_at||'';
+  if(oldVer&&(!SETTINGS.cloud.lastRemoteVersion||Date.parse(oldVer)!==Date.parse(SETTINGS.cloud.lastRemoteVersion))){if(!manual){toast('Backup cloud berubah di perangkat lain. Pulihkan/cek konflik di Pengaturan.');SETTINGS.cloud.auto=false;saveSettings();return}
+   if(!confirm('Cloud memiliki revisi yang lebih baru/berbeda. Tindakan ini akan MENIMPA backup cloud. Lanjutkan?'))return;
+  }
+  const now=new Date().toISOString(),snapshot=JSON.parse(JSON.stringify(cloudPayload()));const {error}=await client.from('ib_user_snapshots').upsert({user_id:user.id,snapshot,saved_at:now},{onConflict:'user_id'});
+  if(error)throw error;
+  // Do not claim success until the server returns exactly the persisted snapshot.
+  const verified=await readCloudRow();
+  if(!validCloudPayload(verified?.snapshot)||canonicalSnapshot(verified.snapshot)!==canonicalSnapshot(snapshot))throw Error('Verifikasi backup Supabase gagal: isi server tidak identik dengan data yang diunggah.');
+  SETTINGS.cloud.lastRemoteVersion=verified.saved_at||now;SETTINGS.cloud.lastSyncedAt=verified.saved_at||now;saveSettings();toast('Backup Supabase diverifikasi ✓ (teks; media tidak termasuk)');
+ }catch(e){toast('Supabase: '+(e.message||e));console.warn('cloud sync',e)}finally{cloudBusy=false;if(SETTINGS.cloud.auto&&localChangeCount!==startingChangeCount){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>pushCloud(false),1500)}}
+}
+async function testSupabaseCloud(){
+ try{const {user}=await cloudAccount(),row=await readCloudRow();if(row?.snapshot&&!validCloudPayload(row.snapshot))throw Error('Snapshot ditemukan tetapi formatnya tidak valid');
+  toast('Supabase ✓ login '+(user.email||user.id)+' · SELECT tabel berhasil · '+(row?.snapshot?'backup ditemukan':'belum ada backup (uji upload untuk verifikasi RLS)'));
+ }catch(e){toast('Tes Supabase gagal: '+(e.message||e))}
+}
+async function pullCloud(){try{const row=await readCloudRow();if(!row?.snapshot){toast('Belum ada backup di akun ini');return}
+ if(!confirm('Pulihkan snapshot cloud? Catatan/sorot/bookmark/target lokal akan DIGANTI. Ekspor JSON dahulu sebagai cadangan.'))return;
+ SETTINGS.cloud.auto=false;replaceFromCloud(row.snapshot);SETTINGS.cloud.lastRemoteVersion=row.saved_at||'';SETTINGS.cloud.lastSyncedAt=row.saved_at||'';saveSettings();toast('Data berhasil dipulihkan dari Supabase');
+}catch(e){toast('Pulihkan cloud: '+(e.message||e))}}
+function queueCloudBackup(){localChangeCount++;queueGoogleDriveBackup();if(!SETTINGS?.cloud?.auto||!SETTINGS.cloud?.url)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>pushCloud(false),3200)}
+async function sendCloudOtp(email){try{const client=await setupSupa();const opts={shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname};const {error}=await client.auth.signInWithOtp({email,options:opts});if(error)throw error;toast('Periksa email: tautan masuk atau kode OTP dikirim.')}catch(e){toast('OTP: '+(e.message||e))}}
+async function verifyCloudOtp(email,token){try{const client=await setupSupa();const {error}=await client.auth.verifyOtp({email,token,type:'email'});if(error)throw error;toast('Login Supabase berhasil');cloudSettingsPicker()}catch(e){toast('Verifikasi OTP: '+(e.message||e))}}
+const CLOUD_SQL=`create table if not exists public.ib_user_snapshots (
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ snapshot jsonb not null,
+ saved_at timestamptz not null default now()
+);
+alter table public.ib_user_snapshots enable row level security;
+revoke all on public.ib_user_snapshots from anon;
+grant select,insert,update on public.ib_user_snapshots to authenticated;
+drop policy if exists ib_owner_only on public.ib_user_snapshots;
+create policy ib_owner_only on public.ib_user_snapshots for all to authenticated
+using ((select auth.uid()) = user_id)
+with check ((select auth.uid()) = user_id);`;
+function cloudSettingsPicker(){modal(v9Text('Backup & Sinkronisasi Cloud','Cloud backup & sync','云端备份与同步'),body=>{
+ const notice=elt('div','notice');notice.append(elt('strong',null,v9Text('Akun terpisah per pengguna','Separate account per reader','每人独立账号')));
+ notice.append(elt('p','small muted',v9Text('Setiap pengguna memakai email login masing-masing. Supabase mengisolasi data dengan RLS. Google Colab bukan server sinkron; ekspor JSON dapat dibuka di Colab/Google Drive.','Each reader logs in with a unique email. RLS isolates data. Colab is not an always-on sync server; use JSON backups with Colab/Drive.','每个用户通过邮箱登录，RLS 隔离数据。Colab 不是持续运行的同步服务器。')));body.append(notice);
+  const supaGuide=elt('details','cloud-guide');supaGuide.append(elt('summary',null,v9Text('ⓘ Tutorial Supabase: dari proyek sampai backup','ⓘ Supabase setup tutorial','ⓘ Supabase 设置指南')));
+  const sg=elt('ol');const steps=appLang()==='en'?[
+   'Create a Supabase project at supabase.com/dashboard. Wait until the database is ready.',
+   'Open SQL Editor and run the SQL provided below. It creates ib_user_snapshots and enables per-user Row Level Security.',
+   'Under Project Settings → API (or Connect), copy Project URL and the public publishable/anon key; NEVER use service_role/secret.',
+   'In Authentication → URL Configuration, set Site URL and add this GitHub Pages URL as an allowed redirect URL.',
+   'In Authentication → Email, enable email sign-in. If you need a numeric OTP rather than a magic link, configure the email template to use {{ .Token }}.',
+   'Paste URL, public key and your email below. Send sign-in, open the email and complete authentication.',
+   'Use Check login, then Upload local data. On a second device, sign in with the same email and choose Restore.',
+   'Turn on Auto backup only after the first successful upload. Export a JSON backup before restoring or replacing data.',
+   'Use Test login + table to check the configured project. Then upload and verify the backup. Only publishable/anon keys are accepted; no database is created automatically.'
+  ]:appLang()==='zh'?[
+   '在 Supabase Dashboard 创建项目，等待数据库准备完成。','进入 SQL Editor，运行下方 SQL，创建启用 RLS 的个人备份表。',
+   '在项目 API 设置中复制 Project URL 与公开 publishable/anon 密钥，绝不可使用 service_role 密钥。',
+   '在 Authentication URL Configuration 中添加此 GitHub Pages 网址。','启用邮件登录；数字验证码需在邮件模板中使用 {{ .Token }}。',
+   '输入配置及邮箱，完成邮件验证。','检查登录并上传本地数据；其他设备使用同一邮箱登录后恢复。','自动备份前先完成首次上传，恢复前请导出 JSON。'
+  ]:[
+   'Buat proyek di supabase.com/dashboard, tunggu database siap.',
+   'Buka SQL Editor, jalankan SQL di bagian bawah menu ini untuk membuat tabel ib_user_snapshots dengan Row Level Security per pengguna.',
+   'Di Project Settings → API (atau Connect), salin Project URL dan publishable/anon key PUBLIK. Jangan pernah memakai service_role/secret key.',
+   'Di Authentication → URL Configuration, daftarkan URL GitHub Pages aplikasi sebagai Site URL atau Redirect URL yang diizinkan.',
+   'Aktifkan login email. Jika ingin kode OTP angka, atur template email menggunakan {{ .Token }}; jika tidak, gunakan tautan login dari email.',
+   'Isi URL, key publik, dan email di bawah. Kirim kode/tautan, selesaikan login, lalu tekan Cek akun.',
+   'Tekan Unggah data lokal. Di perangkat lain, masuk menggunakan email yang sama, lalu pilih Pulihkan cloud.',
+   'Aktifkan backup otomatis setelah unggahan pertama berhasil; ekspor JSON dahulu sebelum memulihkan data.',
+   'Gunakan Tes login + tabel untuk memastikan proyek terhubung, lalu Unggah untuk verifikasi tulis-baca. Aplikasi tidak membuat proyek atau tabel otomatis; gunakan SQL di bawah.'
+  ];for(const st of steps)sg.append(elt('li',null,st));supaGuide.append(sg);
+  const supp=elt('p','tiny muted',v9Text('Catatan: foto/audio belum ikut ke backup Supabase. Perangkat berbeda tidak otomatis menggabungkan edit yang bertabrakan.','Note: Supabase snapshots exclude media, and concurrent device edits are not merged automatically.','注意：Supabase 快照不含媒体，不自动合并多个设备的冲突编辑。'));supaGuide.append(supp);
+  const docs=elt('a',null,'Supabase Docs');docs.href='https://supabase.com/docs/guides/auth/auth-email-passwordless';docs.rel='noopener noreferrer';docs.target='_blank';supaGuide.append(docs);body.append(supaGuide);
+  const c=SETTINGS.cloud;
+  const url=control('Supabase Project URL (HTTPS)',c.url||'',v=>{c.url=v.trim();c.lastRemoteVersion='';saveSettings();supaClient=null});url.querySelector('input').placeholder='https://xxxx.supabase.co';body.append(url);
+ const anon=control('Supabase publishable/anon key (JANGAN service_role)',c.anonKey||'',v=>{
+   if(isUnsafeSupaKey(v)){anon.querySelector('input').value=c.anonKey||'';toast('Kunci rahasia/service_role ditolak, tidak disimpan.');return}
+   c.anonKey=v.trim();saveSettings();supaClient=null
+ });anon.querySelector('input').type='password';anon.querySelector('input').autocomplete='off';body.append(anon);
+ const email=control(v9Text('Email pengguna','Your email','用户邮箱'),c.email||'',v=>{c.email=v.trim();saveSettings()});email.querySelector('input').type='email';body.append(email);
+ const code=elt('input','input');code.placeholder=v9Text('Kode OTP (jika email berisi angka)','Email OTP code (if supplied)','邮箱验证码');code.autocomplete='one-time-code';body.append(code);
+ const actions=elt('div','flex');actions.append(rowButton(v9Text('Kirim kode/tautan masuk','Send sign-in link','发送登录链接'),()=>{
+  const candidate=anon.querySelector('input').value.trim();
+  if(isUnsafeSupaKey(candidate)){anon.querySelector('input').value=c.anonKey||'';toast('Kunci rahasia/service_role ditolak dan tidak disimpan.');return}
+  c.email=email.querySelector('input').value.trim();c.url=url.querySelector('input').value.trim();c.anonKey=candidate;saveSettings();sendCloudOtp(c.email)
+ },'btn primary'));
+ actions.append(rowButton(v9Text('Verifikasi OTP','Verify OTP','验证代码'),()=>verifyCloudOtp(c.email,code.value.trim()),'btn'));
+ actions.append(rowButton(v9Text('✓ Tes login + tabel','✓ Test login + table','✓ 测试登录与表'),testSupabaseCloud,'btn'));body.append(actions);
+ const auto=elt('label','setting-row');auto.append(elt('strong','small',v9Text('Backup otomatis setelah mengedit','Auto backup after edits','编辑后自动备份')));const checked=elt('input');checked.type='checkbox';checked.checked=!!c.auto;checked.onchange=async()=>{if(checked.checked){try{await cloudAccount()}catch(e){checked.checked=false;toast('Login Supabase dahulu: '+e.message);return}}c.auto=checked.checked;saveSettings();if(c.auto)queueCloudBackup()};auto.append(checked);body.append(auto);
+ body.append(elt('p','small muted',v9Text('Otomatis hanya mengirim perubahan dari perangkat ini setelah login. Jika cloud berubah di tempat lain, aplikasi menghentikan auto-backup untuk mencegah penimpaan. Lampiran media hanya disertakan dalam ekspor JSON lokal.','Auto-backup stops on remote conflicts. Media are included only in local JSON export.','自动备份遇到云端冲突会停止，媒体附件仅保存在本地 JSON 导出中。')));
+ const ops=elt('div','flex');ops.append(rowButton('↑ '+v9Text('Unggah data lokal','Upload local data','上传本地数据'),()=>pushCloud(true),'btn primary'));
+ ops.append(rowButton('↓ '+v9Text('Pulihkan cloud','Restore cloud','从云端恢复'),pullCloud,'btn'));
+ ops.append(rowButton(v9Text('Ekspor JSON + media','Export JSON + media','导出 JSON 和媒体'),exportBackup,'btn'));
+ ops.append(rowButton(v9Text('Impor JSON','Import JSON','导入 JSON'),()=>{$('importFile').value='';$('importFile').click()},'btn'));
+ ops.append(rowButton(v9Text('Keluar akun','Sign out','退出登录'),async()=>{try{await (await setupSupa()).auth.signOut();c.auto=false;saveSettings();toast('Keluar akun')}catch(e){toast(e.message)}},'btn'));body.append(ops);
+ body.append(elt('p','tiny muted','Last sync: '+(c.lastSyncedAt||'—')));
+ const setup=elt('details');setup.append(elt('summary',null,v9Text('SQL untuk membuat tabel & RLS (pemilik proyek)','Setup table / RLS SQL','创建数据库及 RLS 的 SQL')));
+ setup.append(elt('p','small muted',v9Text('Tempel di Supabase SQL Editor milik admin proyek. Hanya gunakan publishable key pada aplikasi.','Run in Supabase SQL Editor as project admin. Never expose a service_role key.','在 Supabase SQL 编辑器中运行，仅在网页使用公开密钥。')));
+ const pre=elt('pre','cloud-sql',CLOUD_SQL);setup.append(pre);setup.append(rowButton(v9Text('Salin SQL','Copy SQL','复制 SQL'),()=>navigator.clipboard?.writeText(CLOUD_SQL),'btn'));body.append(setup);
+ body.append(rowButton('← '+v9Text('Penyedia Cloud','Cloud providers','云端服务'),cloudHubPicker,'btn'));
+})}
+
+/* Google Drive OAuth token flow + private per-account appDataFolder.
+   Tokens are held in memory only; browser web client ID is public metadata. */
+const GOOGLE_DRIVE_SCOPE='https://www.googleapis.com/auth/drive.appdata';
+const GOOGLE_DRIVE_NAME='IntermediateBible-private-backup.json';
+let googleToken='',googleTokenExpires=0,googleScriptPromise=null,googleDriveBusy=false,googleDriveTimer=null,googleDriveChangeCounter=0;
+function googleDriveConfig(){if(!SETTINGS.googleDrive||typeof SETTINGS.googleDrive!=='object')SETTINGS.googleDrive={clientId:'',auto:false,lastFileId:'',lastModified:''};return SETTINGS.googleDrive}
+function ensureGoogleIdentity(){
+ if(window.google?.accounts?.oauth2)return Promise.resolve();
+ if(googleScriptPromise)return googleScriptPromise;
+ googleScriptPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.onload=()=>window.google?.accounts?.oauth2?resolve():reject(Error('Google Identity Services tidak tersedia'));script.onerror=()=>reject(Error('Gagal memuat layanan Google. Periksa internet.'));document.head.append(script)}).catch(e=>{googleScriptPromise=null;throw e});
+ return googleScriptPromise;
+}
+async function googleDriveToken(interactive=false){
+ if(googleToken&&Date.now()<googleTokenExpires-60000)return googleToken;
+ googleToken='';googleTokenExpires=0;
+ if(!interactive)throw Error('Sesi Google sudah berakhir. Hubungkan kembali secara manual.');
+ if(!/^https:\/\//.test(location.origin)&&!/^http:\/\/localhost(?::\d+)?$/.test(location.origin)&&!/^http:\/\/127\.0\.0\.1(?::\d+)?$/.test(location.origin))throw Error('OAuth Google membutuhkan situs HTTPS (misalnya GitHub Pages), bukan file lokal/content://.');
+ const c=googleDriveConfig();
+ if(!/^[0-9]+-[a-z0-9-]+\.apps\.googleusercontent\.com$/i.test(c.clientId.trim()))throw Error('Masukkan OAuth Client ID aplikasi web yang benar.');
+ await ensureGoogleIdentity();
+ return new Promise((resolve,reject)=>{
+  const client=google.accounts.oauth2.initTokenClient({client_id:c.clientId.trim(),scope:GOOGLE_DRIVE_SCOPE,callback:(reply)=>{
+   if(reply?.error||!reply?.access_token){reject(Error(reply?.error_description||reply?.error||'Google authorization dibatalkan'));return}
+   googleToken=reply.access_token;googleTokenExpires=Date.now()+Math.max(300,Number(reply.expires_in)||3600)*1000;resolve(googleToken);
+  },error_callback:(error)=>reject(Error(error?.message||error?.type||'Google OAuth error'))});
+  try{client.requestAccessToken({prompt:'consent'})}catch(e){reject(e)}
+ });
+}
+async function googleDriveRequest(url,opts={},interactive=false){
+ const token=await googleDriveToken(interactive),headers={Authorization:'Bearer '+token,...opts.headers};
+ const response=await fetch(url,{...opts,headers});
+ if(!response.ok){let detail='';try{const err=await response.json();detail=err?.error?.message||''}catch{}if(response.status===401){googleToken='';googleTokenExpires=0}throw Error(`Google Drive HTTP ${response.status}${detail?' · '+detail.slice(0,220):''}`)}
+ return response;
+}
+async function googleDriveLatest(interactive=false){
+ const query=new URLSearchParams({spaces:'appDataFolder',q:`name = '${GOOGLE_DRIVE_NAME}' and trashed = false`,fields:'files(id,name,modifiedTime),nextPageToken',orderBy:'modifiedTime desc',pageSize:'100'});
+ const r=await googleDriveRequest('https://www.googleapis.com/drive/v3/files?'+query,{},interactive);
+ return ((await r.json()).files||[])[0]||null;
+}
+async function googleDriveUpload(interactive=true){
+ if(googleDriveBusy)return;googleDriveBusy=true;const c=googleDriveConfig(),changeAtStart=googleDriveChangeCounter;
+ try{
+  const remote=await googleDriveLatest(interactive),isKnown=remote&&c.lastFileId===remote.id&&c.lastModified===remote.modifiedTime;
+  if(remote&&!isKnown){
+   if(!interactive){c.auto=false;saveSettings();toast(v9Text('Google Drive berubah. Backup otomatis dihentikan untuk mencegah penimpaan.','Google Drive changed. Automatic backup paused to prevent overwriting.','Google Drive 已更改，自动备份暂停。'));return}
+   if(!confirm(v9Text('Backup Google Drive sudah ada atau berubah di perangkat lain. Tindakan ini akan MENIMPA versi cloud. Sebaiknya pulihkan/periksa dahulu. Tetap unggah?','A Google Drive backup already exists or changed elsewhere. Uploading will OVERWRITE it. Continue?','云端存在备份或发生变化。上传将覆盖，是否继续？')))return;
+  }
+  const json=JSON.stringify(cloudPayload());let request;
+  if(remote){
+   request=await googleDriveRequest(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(remote.id)}?uploadType=media&fields=id,name,modifiedTime`,{method:'PATCH',headers:{'Content-Type':'application/json; charset=utf-8'},body:json});
+  }else{
+   const boundary='ibBoundary'+Date.now().toString(36);
+   const data=`--${boundary}\r\nContent-Type: application/json; charset=utf-8\r\n\r\n${JSON.stringify({name:GOOGLE_DRIVE_NAME,mimeType:'application/json',parents:['appDataFolder']})}\r\n--${boundary}\r\nContent-Type: application/json; charset=utf-8\r\n\r\n${json}\r\n--${boundary}--\r\n`;
+   request=await googleDriveRequest('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body:data});
+  }
+  const saved=await request.json(),id=saved.id||remote?.id||'';
+ if(!id)throw Error('Google Drive tidak mengembalikan File ID');
+ // A successful HTTP upload is not sufficient: fetch the file back and compare all JSON content.
+ const verifyResponse=await googleDriveRequest(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media`);
+ const stored=await verifyResponse.json();
+ if(!validCloudPayload(stored)||canonicalSnapshot(stored)!==canonicalSnapshot(JSON.parse(json)))throw Error('Verifikasi Google Drive gagal: snapshot yang terbaca berbeda dari file unggahan.');
+ c.lastFileId=id;c.lastModified=saved.modifiedTime||'';c.lastSyncedAt=new Date().toISOString();saveSettings();toast(v9Text('Backup Google Drive diverifikasi ✓','Google Drive backup verified ✓','Google Drive 备份已核实 ✓'));
+ }catch(e){if(!interactive){c.auto=false;saveSettings()}toast('Google Drive: '+(e.message||e));console.warn('Google Drive backup',e)}
+ finally{googleDriveBusy=false;if(c.auto&&googleDriveChangeCounter!==changeAtStart&&googleToken)queueGoogleDriveBackup()}
+}
+async function googleDriveRestore(){
+ try{
+  const remote=await googleDriveLatest(true);
+  if(!remote){toast(v9Text('Belum ada backup di Google Drive akun ini','No backup found in this Google account','此 Google 账号尚无备份'));return}
+  const response=await googleDriveRequest(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(remote.id)}?alt=media`);
+  const payload=await response.json();
+  if(!validCloudPayload(payload))throw Error('File cloud bukan format IntermediateBible yang valid');
+  if(!confirm(v9Text('Pulihkan backup Google Drive? Catatan, sorot, dan bookmark lokal akan DIGANTI. Ekspor JSON lokal dahulu.','Restore Google Drive backup? This REPLACES local notes, highlights and bookmarks. Export JSON first.','从 Google Drive 恢复将覆盖本地笔记和标记，建议先导出 JSON。')))return;
+  const c=googleDriveConfig();c.auto=false;replaceFromCloud(payload);c.lastFileId=remote.id;c.lastModified=remote.modifiedTime;c.lastSyncedAt=new Date().toISOString();saveSettings();toast(v9Text('Backup Google Drive berhasil dipulihkan','Google Drive backup restored','已从 Google Drive 恢复'));
+ }catch(e){toast('Google Drive restore: '+(e.message||e));console.warn(e)}
+}
+async function testGoogleDriveCloud(){
+ try{const file=await googleDriveLatest(true);if(!file){toast('Google Drive ✓ koneksi & izin appDataFolder aktif · belum ada backup');return}
+  const r=await googleDriveRequest(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file.id)}?alt=media`),snapshot=await r.json();
+  if(!validCloudPayload(snapshot))throw Error('Backup yang ditemukan bukan snapshot IntermediateBible yang valid');
+  toast('Google Drive ✓ login/izin aktif · backup dapat dibaca · '+snapshot.noteGroups.length+' catatan');
+ }catch(e){toast('Tes Google Drive gagal: '+(e.message||e))}
+}
+function queueGoogleDriveBackup(){googleDriveChangeCounter++;const c=googleDriveConfig();if(!c.auto)return;clearTimeout(googleDriveTimer);googleDriveTimer=setTimeout(()=>{
+ if(googleToken&&Date.now()<googleTokenExpires-60000)googleDriveUpload(false);
+ else{c.auto=false;saveSettings();toast(v9Text('Sesi Google berakhir. Backup otomatis dijeda hingga login kembali.','Google session expired. Automatic backup paused.','Google 会话过期，自动备份已暂停。'))}
+},5000)}
+function cloudHubPicker(){modal(v9Text('☁ Backup & Cloud','☁ Backup & Cloud','☁ 备份与云端'),body=>{
+ body.append(elt('p','small muted',v9Text('Pilih penyedia. Data lokal tetap berjalan tanpa akun cloud.','Choose a provider; local notes still work without cloud sign-in.','请选择云端服务；离线数据仍可使用。')));
+ body.append(elt('p','tiny muted',v9Text('Cloud membackup catatan, quote, bookmark, sorot, dan rencana baca. Foto/audio, unduhan Alkitab offline, serta sebagian preferensi tampilan TIDAK termasuk; gunakan ekspor JSON + media sebagai cadangan tambahan.','Cloud includes notes, quotes, bookmarks, highlights and reading plans; it excludes photo/audio attachments, offline Bible downloads and some display preferences. Also keep a JSON + media export.','云端备份笔记、引文、书签、高亮与阅读计划；不含照片音频、离线经文下载和部分界面设置。')));
+ const grid=elt('div','cloud-provider-grid');
+ for(const [name,desc,action] of [
+  ['Google Drive',v9Text('Login Google · backup privat di akun masing-masing','Google sign-in · private backup per account','使用 Google 登录，独立私有备份'),googleDrivePicker],
+  ['Supabase',v9Text('Login email OTP · database khusus aplikasi','Email OTP · dedicated app database','邮件验证登录，专用数据库'),cloudSettingsPicker]]){
+  const card=elt('div','cloud-provider-card');card.append(elt('strong',null,name),elt('p',null,desc),rowButton(v9Text('Konfigurasi / Buka','Configure / Open','配置 / 打开'),action,'btn primary'));card.append(rowButton('ⓘ '+v9Text('Tutorial','Setup guide','使用教程'),()=>{action();const help=$('modalBody').querySelector('details.cloud-guide');if(help){help.open=true;help.scrollIntoView({block:'nearest'})}},'btn'));grid.append(card)
+ }body.append(grid);
+ body.append(rowButton(v9Text('↑ Ekspor backup JSON lengkap + media','↑ Export full JSON backup + media','↑ 导出包含媒体的 JSON 备份'),exportBackup,'btn'));
+ body.append(rowButton(v9Text('↓ Impor backup JSON','↓ Import JSON backup','↓ 导入 JSON 备份'),()=>{$('importFile').value='';$('importFile').click()},'btn'));
+ body.append(quickHelp('Google Colab adalah notebook sementara, bukan layanan sinkron otomatis. Google Drive dapat backup otomatis selama aplikasi terbuka dan sesi Google aktif.','Colab is a temporary notebook, not a sync service. Google Drive supports backups while the page is open and Google access remains valid.','Colab 是临时笔记本，不是云端同步服务。Google Drive 可在应用打开且授权有效时自动备份。'));
+})}
+function googleDrivePicker(){modal(v9Text('☁ Google Drive · backup pribadi','☁ Google Drive · private backup','☁ Google Drive 私有备份'),body=>{
+ const cfg=googleDriveConfig();ensureGoogleIdentity().catch(()=>{});
+ const help=elt('details','cloud-guide');help.open=false;
+ help.append(elt('summary',null,v9Text('ⓘ Tutorial mengaktifkan Google Drive','ⓘ Google Drive setup guide','ⓘ Google Drive 设置教程')));
+ const steps=elt('ol');
+ const texts=appLang()==='en'?[
+  'Open Google Cloud Console and create/select a Google Cloud project.',
+  'Enable Google Drive API in APIs & Services → Library.',
+  'Set up OAuth consent screen / Google Auth Platform. For Testing mode, add your Google account under Test users.',
+  'Create OAuth client ID for Web application in Clients / Credentials (not Desktop or Android).',
+  'Add Authorized JavaScript origin matching this website exactly (origin only, not /IntermediateBible/).',
+  'Paste the public Client ID below, save, and click Connect Google. The secret key must NEVER be added to HTML.',
+  'Upload local data, then on another device sign into the same Google account and choose Restore.']:
+  appLang()==='zh'?[
+  '在 Google Cloud Console 创建或选择项目。','在 API 库启用 Google Drive API。','配置 OAuth 同意屏幕，测试阶段将邮箱添加为测试用户。','创建 Web 应用的 OAuth 客户端 ID。','添加此网站的 JavaScript 授权来源（仅域名来源）。','在下方粘贴客户端 ID，点击连接 Google；请勿在 HTML 中加入 Client Secret。','上传本地数据；在新设备登录同一账号后恢复。']:[
+  'Buka Google Cloud Console, buat atau pilih proyek.',
+  'Aktifkan Google Drive API di APIs & Services → Library.',
+  'Konfigurasi OAuth consent screen / Google Auth Platform. Dalam mode Testing, tambahkan email sendiri ke Test users.',
+  'Buat OAuth Client ID bertipe Web application (bukan Desktop/Android).',
+  'Tambahkan Authorized JavaScript origins yang sama persis dengan origin situs ini (tanpa path /IntermediateBible/).',
+  'Salin Client ID publik ke bawah, tekan Simpan dan Hubungkan Google. JANGAN masukkan Client Secret ke HTML.',
+  'Tekan Tes koneksi + backup sebelum mengandalkan cloud. Unggah backup, kemudian di perangkat lain login akun Google yang sama dan pilih Pulihkan.',
+  'Mode Testing hanya mengizinkan pengguna yang masuk daftar Test users; OAuth harus disetujui lewat popup Google. Token Google dapat kedaluwarsa sehingga backup otomatis berhenti sampai login ulang.'];
+ for(const step of texts)steps.append(elt('li',null,step));help.append(steps);
+ const site=elt('div','small muted');site.append(elt('strong',null,v9Text('Origin situs ini: ','This site origin: ','当前网站来源：')));site.append(elt('code',null,location.origin));help.append(site);
+ const link=elt('a',null,'Google Cloud Console');link.href='https://console.cloud.google.com/apis/credentials';link.target='_blank';link.rel='noopener noreferrer';help.append(link);body.append(help);
+ const client=control('OAuth Web Client ID',cfg.clientId||'',val=>{cfg.clientId=val.trim();cfg.lastFileId='';cfg.lastModified='';cfg.auto=false;googleToken='';googleTokenExpires=0;saveSettings()});client.querySelector('input').placeholder='1234567890-xxxx.apps.googleusercontent.com';body.append(client);
+ body.append(elt('p','small muted',v9Text('Backup Google disimpan di area appDataFolder privat, tidak tampil di daftar file Drive biasa dan tidak dapat diakses pengguna lain. Backup otomatis hanya bekerja selama tab aktif dan sesi OAuth masih valid. Foto/audio belum diunggah ke Google Drive.','Backups are stored in the private appDataFolder (not normal My Drive). Auto backup works only while this page and OAuth access remain active. Media are not included.','备份存储在私有 appDataFolder，不显示在普通云盘；自动备份仅在授权有效且页面打开时生效。')));
+ const status=elt('p','small muted',cfg.lastSyncedAt?v9Text('Backup terakhir: ','Last backup: ','上次备份：')+cfg.lastSyncedAt:v9Text('Belum ada backup dari perangkat ini','No backup yet from this device','本设备尚无备份'));body.append(status);
+ const connect=rowButton(v9Text('🔑 Hubungkan Google','🔑 Connect Google','🔑 连接 Google'),async()=>{cfg.clientId=client.querySelector('input').value.trim();saveSettings();try{await googleDriveToken(true);toast('Google Drive terhubung ✓');googleDrivePicker()}catch(e){toast('Google OAuth: '+e.message)}},'btn primary');body.append(connect);
+ const row=elt('div','flex');row.append(rowButton(v9Text('✓ Tes koneksi + backup','✓ Test connection + backup','✓ 测试连接与备份'),testGoogleDriveCloud,'btn'));
+ row.append(rowButton(v9Text('↑ Unggah backup','↑ Upload backup','↑ 上传备份'),()=>googleDriveUpload(true),'btn primary'));
+ row.append(rowButton(v9Text('↓ Pulihkan backup','↓ Restore backup','↓ 恢复备份'),googleDriveRestore,'btn'));body.append(row);
+ const auto=elt('label','setting-row');auto.append(elt('strong','small',v9Text('Backup otomatis (selama sesi Google aktif)','Auto backup while Google session is active','Google 会话期间自动备份')));
+ const box=elt('input');box.type='checkbox';box.checked=!!cfg.auto;box.onchange=()=>{if(box.checked&&(!googleToken||Date.now()>googleTokenExpires-60000)){box.checked=false;toast(v9Text('Hubungkan Google terlebih dahulu','Connect Google first','请先连接 Google'));return}cfg.auto=box.checked;saveSettings();if(cfg.auto)queueGoogleDriveBackup()};auto.append(box);body.append(auto);
+ body.append(rowButton(v9Text('Putuskan sesi Google (data Drive tetap ada)','Disconnect Google (keep cloud data)','断开 Google 会话（保留云端数据）'),()=>{googleToken='';googleTokenExpires=0;cfg.auto=false;saveSettings();toast(v9Text('Sesi Google diputuskan','Google session disconnected','已断开 Google 会话'))},'btn'));
+ body.append(rowButton('← '+v9Text('Penyedia Cloud','Cloud providers','云端服务'),cloudHubPicker,'btn'));
+})}
+
+function nltSettingsPicker(){modal(v9Text('Konfigurasi NLT','NLT configuration','NLT 设置'),body=>{
+ body.append(elt('p','small muted',v9Text('NLT TEST anonim memiliki batas penggunaan. API key pribadi hanya tersimpan di browser ini, jangan dikirim ke repository publik.','NLT TEST access is rate limited. Your personal API key stays in this browser; do not commit it to GitHub.','NLT TEST 有请求限制，个人密钥仅保存在此浏览器。')));
+ const input=control('NLT API key · blank = TEST',SETTINGS.nltKey||'',v=>{SETTINGS.nltKey=v.trim();saveSettings();memory.clear()});input.querySelector('input').type='password';body.append(input);
+ const proxy=control(v9Text('Proxy NLT (opsional)','NLT proxy (optional)','NLT 代理（可选）'),SETTINGS.proxy||'',v=>{SETTINGS.proxy=v.trim();saveSettings();memory.clear()});proxy.querySelector('input').placeholder='https://your-proxy.example/?url=';body.append(proxy);
+ const line=elt('label','setting-row');const check=elt('input');check.type='checkbox';check.checked=SETTINGS.nltIframe!==false;check.onchange=()=>{SETTINGS.nltIframe=check.checked;saveSettings()};line.append(elt('span','small',v9Text('Tampilkan tautan/iframe penerbit bila gagal','Official publisher fallback','失败时显示官方页面')),check);body.append(line);
+ const status=elt('div','small muted');body.append(status);
+ body.append(rowButton(v9Text('Uji NLT pada pasal ini','Test NLT for this chapter','测试当前章节'),async()=>{
+  status.textContent=v9Text('Menguji…','Testing…','测试中…');memory.delete(`NLT|${S.book}|${S.ch}`);
+  const d=await fetchNlt(getBook(),S.ch,0);status.textContent=d.ok?`NLT OK · ${d.m.size} verses`:`NLT: ${d.error||'Unavailable'}`;
+ },'btn primary'));
+ body.append(rowButton(v9Text('Tutup','Close','关闭'),closeModal,'btn'));
+})}
 function settingsPicker(){modal(T('settings'),body=>{
  const section=(heading,text)=>{body.append(elt('div','divider'),elt('div','caps',heading));if(text)body.append(elt('p','small muted',text))};
  section(T('settings'));const r=elt('div','flex');r.append(rowButton('🌐 '+T('bibleLang')+' · '+appLang().toUpperCase(),languagePicker));r.append(rowButton(S.dark?'Mode terang':'Mode gelap',()=>{S.dark=!S.dark;save();updateChrome();settingsPicker()}));body.append(r);
@@ -2031,11 +3037,11 @@ function settingsPicker(){modal(T('settings'),body=>{
  readActions.append(rowButton(T('view'),()=>readingSettingsPicker(true),'btn primary'));
  readActions.append(rowButton(T(S.readerFocus?'focusExit':'focus'),()=>{toggleReaderFocus();settingsPicker()},'btn'));
  readerEntry.append(readActions);body.append(readerEntry);const habitRow=elt('div','flex');habitRow.append(rowButton('📅 '+(appLang()==='en'?'Reading plan':appLang()==='zh'?'阅读计划':'Rencana bacaan'),readingPlanPicker,'btn'),rowButton('☀ '+(appLang()==='en'?'Daily verse':appLang()==='zh'?'每日经文':'Ayat harian'),dailyVersePicker,'btn'));body.append(habitRow);
- section('NLT / ESV (penerbit resmi)','NLT memakai API resmi. ESV membutuhkan endpoint server dengan kunci API yang disimpan rahasia; Firebase tidak diperlukan. Jangan tempel kunci ESV di HTML atau kolom NLT.');
- body.append(rowButton('⚙ Konfigurasi ESV resmi (opsional)',esvSettingsPicker,'btn primary'));
- const nlt=control('Kunci NLT (kosong = TEST anonim)',SETTINGS.nltKey||'',v=>{SETTINGS.nltKey=v;saveSettings();memory.clear();render()});nlt.querySelector('input').autocomplete='off';body.append(nlt);
- const proxy=control('Proxy CORS umum (khusus NLT dan kompatibilitas lama)',SETTINGS.proxy||'',v=>{SETTINGS.proxy=v.trim();saveSettings();memory.clear();render()});proxy.querySelector('input').placeholder='https://your-proxy.example/?url=';body.append(proxy);
- const ck=elt('label','flex small');const check=elt('input');check.type='checkbox';check.checked=SETTINGS.nltIframe!==false;check.onchange=()=>{SETTINGS.nltIframe=check.checked;saveSettings()};ck.append(check,document.createTextNode('Coba iframe resmi NLT jika API gagal'));body.append(ck);
+ section(v9Text('API penerbit','Publisher APIs','出版商 API'),v9Text('ESV memakai Worker bawaan. Konfigurasi NLT tersedia di bawah.','ESV uses the built-in Worker. NLT configuration is below.','ESV 使用内置代理，NLT 设置见下方。'));
+ const apiActions=elt('div','flex');apiActions.append(rowButton('⚙ ESV',esvSettingsPicker,'btn'),rowButton('⚙ NLT',nltSettingsPicker,'btn'));body.append(apiActions);
+ body.append(elt('p','small muted',v9Text('NLT: buka tombol ⚙ NLT untuk pengaturan key, proxy, dan uji koneksi.','NLT: open ⚙ NLT for key, proxy and connection tests.','NLT：点击 ⚙ NLT 设置密钥、代理与测试连接。')));
+ body.append(rowButton('🖍 '+v9Text('Semua sorot & stabilo','All highlights & text marks','全部标记'),highlightIndexPicker,'btn'));body.append(quickHelp('Untuk stabilo kata: tekan lama teks, lalu geser pemilih teks. Pilih warna yang muncul; tiap versi disimpan terpisah. Tahan warna untuk roda warna.','To mark words: long-press text and drag the selection handles, then choose a colour. Each translation is separate. Hold a colour for the wheel.','长按经文选中文字，再选择颜色；不同译本各自保存。长按颜色可打开调色盘。'));
+ body.append(rowButton('☁ '+v9Text('Cloud · Google Drive / Supabase','Cloud · Google Drive / Supabase','云端 · Google Drive / Supabase'),cloudHubPicker,'btn primary'));
  section('Cadangan & migrasi','Mode lokal: sorot, bookmark, catatan, dan lampiran tersimpan di browser perangkat ini. Ekspor JSON sebelum membersihkan data browser atau mengganti perangkat.');
  const dataRow=elt('div','flex');dataRow.append(rowButton('Ekspor JSON + lampiran lokal',exportBackup,'btn primary'),rowButton('Impor JSON',()=>{$('importFile').value='';$('importFile').click()}));body.append(dataRow);
  body.append(rowButton('Impor ulang data lama dari browser ini',()=>{const raw=safeJson(localStorage.getItem(LEGACY_KEY),null);if(!raw){toast('Data lama wb2:state tidak ditemukan di origin browser ini');return}if(confirm('Impor ulang semua catatan dari aplikasi lama?')){oldToNew(raw);render();toast('Data lokal lama diimpor ulang')}},'btn'));
@@ -2094,12 +3100,22 @@ const DAILY_REFS=['mzm.23.1','ams.3.5','mat.5.9','yoh.3.16','flp.4.6','rom.8.28'
 function todayReference(){const date=localIsoDate();let seed=2166136261;for(const c of date){seed^=c.charCodeAt(0);seed=Math.imul(seed,16777619)>>>0}const [book,ch,n]=DAILY_REFS[seed%DAILY_REFS.length].split('.');return {book,ch:+ch,n:+n}}
 async function dailyVersePicker(){const r=todayReference(),b=BMAP[r.book];modal(appLang()==='en'?'Verse of the day':appLang()==='zh'?'每日经文':'Ayat harian',body=>{
  const card=elt('div','daily-verse-card');card.append(elt('div','daily-glow','☀'),elt('h3',null,planReference(r)));
- const quote=elt('p','daily-verse-text',v9Text('Mengambil ayat untuk hari ini…','Loading today’s verse…','正在加载今日经文…'));const meta=elt('div','daily-verse-meta');card.append(quote,meta);body.append(card);
- body.append(rowButton(v9Text('Buka ayat','Open verse','打开经文'),async()=>{await goVerse(r.book,r.ch,r.n)},'btn primary'),rowButton(v9Text('📅 Rencana baca','📅 Reading plan','📅 阅读计划'),readingPlanPicker,'btn'));
- const vid=S.cols.find(id=>!VMAP[id]?.licensed)||(appLang()==='en'?'BSB':appLang()==='zh'?'cmn_cu1':'ind_ayt');fetchOpenChapter(vid,b,r.ch).then(d=>{
-  if(!card.isConnected)return;const verse=d.ok?d.m.get(r.n):null;quote.textContent=verse||v9Text('Teks ayat belum tersedia secara offline. Buka ayat melalui pembaca saat online.','Verse text is unavailable offline. Open it in the reader when online.','离线状态下暂无经文，请联网后打开阅读器。');
-  meta.textContent=`${VMAP[vid]?.name||vid} · ${localIsoDate()}`;
- }).catch(()=>{if(card.isConnected)quote.textContent=v9Text('Teks belum tersedia. Periksa jaringan atau buka lewat pembaca.','Verse unavailable. Check the connection or open the reader.','经文暂不可用，请检查网络或在阅读器中打开。')});
+ const quote=elt('p','daily-verse-text',v9Text('Mengambil ayat hari ini…','Loading today’s verse…','正在获取每日经文…'));const meta=elt('div','daily-verse-meta');card.append(quote,meta);body.append(card);
+ const tools=elt('div','flex');body.append(tools);
+ tools.append(rowButton(v9Text('Buka ayat','Open verse','打开经文'),()=>goVerse(r.book,r.ch,r.n),'btn primary'));
+ tools.append(rowButton(v9Text('📅 Rencana baca','📅 Reading plan','📅 阅读计划'),readingPlanPicker,'btn'));
+ const chooser=elt('details','daily-version-details');chooser.append(elt('summary',null,'⇄ '+v9Text('Lihat versi lain','View other versions','查看其他译本')));
+ const selector=elt('select','input');for(const v of VERSIONS){const option=elt('option',null,`${v.abbr} · ${v.name}`);option.value=v.id;selector.append(option)}chooser.append(selector);
+ const additional=rowButton(v9Text('Lihat versi terpilih','Show selected version','显示所选译本'),()=>loadVerse(selector.value),'btn');chooser.append(additional);body.append(chooser);
+ let generation=0;
+ async function loadVerse(vid){const g=++generation;quote.textContent=v9Text('Mengambil teks…','Loading text…','正在获取经文…');meta.textContent=VMAP[vid]?.name||vid;
+  try{const data=vid==='ESV'?await fetchEsv(b,r.ch):vid==='NLT'?await fetchNlt(b,r.ch,0):await fetchOpenChapter(vid,b,r.ch);
+   if(g!==generation||!card.isConnected)return;
+   quote.textContent=data.ok&&data.m.has(r.n)?data.m.get(r.n):v9Text('Teks versi ini belum tersedia.','This translation is unavailable.','当前译本不可用。');
+   meta.textContent=`${VMAP[vid]?.name||vid} · ${localIsoDate()}`;
+  }catch(e){if(g===generation&&card.isConnected)quote.textContent=v9Text('Teks belum tersedia.','Verse unavailable.','经文暂不可用。')}
+ }
+ const first=S.cols.find(id=>!VMAP[id]?.licensed)||(appLang()==='en'?'BSB':appLang()==='zh'?'cmn_cu1':'ind_ayt');selector.value=first;loadVerse(first);
  })}
 let easterClicks=[];function easterTap(){const now=Date.now();easterClicks=easterClicks.filter(t=>now-t<4800);easterClicks.push(now);if(easterClicks.length<7)return;easterClicks=[];easterEggPicker()}
 function easterEggPicker(){modal('✦ Shalom!',body=>{
@@ -2109,14 +3125,38 @@ function easterEggPicker(){modal('✦ Shalom!',body=>{
  })}
 
 function initHandlers(){
+  document.addEventListener('pointerdown',textHighlightOutsidePointer,{capture:true,passive:true});
+  document.addEventListener('selectionchange',syncTextHighlightSelection);
+  document.addEventListener('pointerdown',textHoldStart,{passive:true});
+  document.addEventListener('pointermove',textHoldMove,{passive:false});
+  document.addEventListener('pointerup',textHoldEnd,{passive:false});
+  document.addEventListener('pointercancel',e=>{
+   // Android may cancel pointer tracking when a finger moves. Keep an activated
+   // gesture alive until the corresponding touchend, but still cancel pre-hold scrolls.
+   if(textHoldGesture?.active&&e.pointerType==='touch')return;
+   textHoldCancel(e);
+  });
+  document.addEventListener('touchmove',e=>{
+   const g=textHoldGesture;if(!g?.active)return;
+   if(e.cancelable)e.preventDefault(); // prevent pan only AFTER the 500ms hold
+   const t=e.touches?.[0];if(t)textHoldMove({pointerId:g.id,clientX:t.clientX,clientY:t.clientY,cancelable:false});
+  },{passive:false});
+  document.addEventListener('touchend',e=>{
+   const g=textHoldGesture;if(!g?.active)return;
+   // Fallback if Chrome issued pointercancel after touchmove; regular pointerup
+   // handles the normal path and clears textHoldGesture first.
+   textHoldEnd({pointerId:g.id,cancelable:e.cancelable,preventDefault:()=>e.preventDefault()});
+  },{passive:false});
+  // Never open the text palette from native text selection or the Android selection handles.
+  // Let the platform show its native text selection handles and context menu.
  $('brandHome').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});easterTap()};$('languageBtn').onclick=languagePicker;
- $('bookBtn').onclick=bookPicker;$('originalBtn').onclick=()=>{S.showOriginal=!S.showOriginal;save();render()};$('markBtn').onclick=()=>{S.highlightMode=!S.highlightMode;updateChrome()};$('notesBtn').onclick=()=>notePicker();$('bookmarkBtn').onclick=bookmarksPicker;
- $('searchBtn').onclick=searchPicker;$('offlineBtn').onclick=offlinePicker;$('accountBtn').onclick=()=>toast('Mode lokal aktif');$('settingsBtn').onclick=settingsPicker;
+ $('bookBtn').onclick=bookPicker;$('originalBtn').onclick=()=>{S.showOriginal=!S.showOriginal;save();render()};$('markBtn').onclick=()=>{const palette=$('highlightTools');palette.open=!palette.open;S.highlightMode=palette.open;save();updateChrome();if(palette.open)palette.scrollIntoView({block:'nearest',behavior:'smooth'})};$('notesBtn').onclick=()=>notePicker();$('bookmarkBtn').onclick=bookmarksPicker;
+ $('searchBtn').onclick=searchPicker;$('offlineBtn').onclick=offlinePicker;$('cloudBtn').onclick=cloudHubPicker;$('accountBtn').onclick=()=>toast('Mode lokal aktif');$('settingsBtn').onclick=settingsPicker;
  $('prevBtn').onclick=()=>shiftChapter(-1);$('nextBtn').onclick=()=>shiftChapter(1);$('closeModal').onclick=closeModal;
  $('readerWidthBtn').onclick=()=>{S.widthMode=S.widthMode==='wide'?'comfort':'wide';save();updateChrome()};
  $('readerSettingsBtn').onclick=readingSettingsPicker;$('readerFocusBtn').onclick=toggleReaderFocus;$('readingPlanBtn').onclick=readingPlanPicker;$('dailyVerseBtn').onclick=dailyVersePicker;
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&S.readerFocus){S.readerFocus=false;save();updateChrome()}});
- $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideSelectionMenu();closeModal()}});
  $('importFile').addEventListener('change',e=>importBackup(e.target.files?.[0]));
  window.addEventListener('online',()=>{render()});
 }
@@ -2134,7 +3174,7 @@ function runSelfTests(){const cases=[
  if(demo.get(16)!=='For God loved.')errors.push({case:'NLT parser',actual:demo.get(16)});
  return {passed:cases.length+3-errors.length,failed:errors.length,errors};
 }
-window.IntermediateBibleTest={editNote,runSelfTests,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S,parseNoteReferences,saveNoteGroup,noteGroupsFor,showNoteGroup,patchNoteIndicatorsDom,planVerseAt,planDayRange,readingPlanPicker,dailyVersePicker,readingTotal:READING_TOTAL};
+window.IntermediateBibleTest={validCloudPayload,canonicalSnapshot,testSupabaseCloud,testGoogleDriveCloud,googleDriveConfig,googleDriveLatest,googleDriveUpload,googleDriveRestore,cloudHubPicker,googleDrivePicker,highlightsPicker,goVerse,goFirstRef,paintTextMarks,saveTextMark,deleteTextMark,textMarkKey,textMarks,selectionPayload,textHoldStart,textHoldMove,textHoldEnd,textHoldCancel,cloudPayload,replaceFromCloud,cloudSettingsPicker,showTextMarksPicker,highlightIndexPicker,editNote,runSelfTests,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S,parseNoteReferences,saveNoteGroup,noteGroupsFor,showNoteGroup,patchNoteIndicatorsDom,planVerseAt,planDayRange,readingPlanPicker,dailyVersePicker,readingTotal:READING_TOTAL,compactRefRanges,doVerseHighlight,nltSettingsPicker};
 restore();initHandlers();render();$('syncState').textContent='● Tersimpan lokal';
 </script>
 </body>
