@@ -480,7 +480,11 @@ html[data-theme="dark"]{--highlight-neutral:#1a1a1a}
 .note-ref-manual textarea{margin:10px 0 7px}
 @media(max-width:650px){.note-ref-selector{padding:10px}.note-ref-filters{grid-template-columns:minmax(0,1fr) 105px;gap:6px}.note-verse-choices{grid-template-columns:repeat(6,minmax(0,1fr));max-height:205px}.note-ref-chip{font-size:11px}.note-verse-choice{min-height:42px}}
 
+.text-erase-choice{min-height:32px;padding:6px 10px!important;border:1px solid var(--line);background:var(--raised);color:var(--ink);font-size:12px!important;white-space:nowrap;flex:0 0 auto}
+.text-erase-choice:disabled{opacity:.35;cursor:not-allowed}
 /* v10: select precise text per edition; keep chapter-level outline independent. */
+/* A verse number is a control, not part of the selectable verse text. */
+.vcell .vnum{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin-right:2px}
 .verse-text{white-space:pre-wrap;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;cursor:text;touch-action:pan-y}
 .text-range-mark{color:inherit!important;background:color-mix(in srgb,var(--text-mark) 72%,var(--panel))!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:2px solid var(--text-mark);border-radius:3px;cursor:pointer;padding:1px 0}
 /* v10.1: compact help and touch-friendly custom colour picker. */
@@ -1220,13 +1224,13 @@ function updateChrome(){
  for(const c of COLORS){const n=rowButton(' ',()=>{S.highlightColor=c;save();updateChrome()},'sw classic-mark-swatch'+(S.highlightColor===c?' active':''));n.dataset.color=c;n.style.background=c;attachColorHold(n,wheel);strip.append(n)}
  strip.append(wheel);
  strip.append(rowButton('ⓘ',()=>modal(v9Text('Cara menandai ayat','How to mark Scripture','标记经文的方法'),body=>{
-   body.append(elt('p','small',v9Text('Ketuk warna palet lalu ketuk ayat sekali untuk menyorot seluruh ayat. Double-tap ayat untuk bookmark. Tahan teks ayat selama 0,5 detik untuk memilih kata; geser sambil menahan untuk memilih frasa. Pilih warna, lalu mode stabilo otomatis nonaktif. Tahan warna untuk roda warna.','Choose a palette colour, then tap a verse once to highlight it. Double-tap a verse to bookmark it. Hold a word for 0.5 seconds; drag while holding to extend the phrase. Select a colour to finish and turn off text highlighting. Hold a colour to open the colour wheel.','选择调色盘中的颜色，然后单击经文标记整节；双击经文可添加书签。长按文字使用独立的文字标记工具栏。')));
+   body.append(elt('p','small',v9Text('Ketuk warna palet lalu ketuk ayat sekali untuk menyorot seluruh ayat. Double-tap ayat untuk bookmark. Tahan teks ayat 0,5 detik, lalu geser pegangan seleksi bawaan untuk memilih frasa. Pilih warna untuk menandai, atau Hapus warna untuk unhighlight. Mode otomatis nonaktif setelah tindakan. Tahan warna untuk roda warna.','Choose a palette colour, then tap a verse once to highlight it. Double-tap a verse to bookmark it. Hold a word for 0.5 seconds, then drag the native selection handles to expand the phrase. Choose a colour to highlight or Unhighlight to remove it. The mode then turns off. Hold a colour to open the colour wheel.','选择调色盘中的颜色，然后单击经文标记整节；双击经文可添加书签。长按文字使用独立的文字标记工具栏。')));
    const advanced=elt('details','text-highlight-advanced');advanced.append(elt('summary',null,v9Text('Pengaturan Text Highlights (terpisah)','Text Highlights settings (separate)','文字标记设置（独立）')));
    const words=elt('section','highlight-subgroup palette-section');words.append(elt('strong','palette-heading',v9Text('Text Highlights · Stabilo teks','Text Highlights','文字标记')));
    const textColors=elt('div','highlight-swatches'),textWheel=customColorInput(S.textMarkColor||TX_COLORS[0],v=>{S.textMarkColor=v;save();updateChrome()});
    for(const c of TX_COLORS){const n=rowButton(' ',()=>{S.textMarkColor=c;save();updateChrome()},'text-color-choice'+(S.textMarkColor===c?' active':''));n.style.background=c;textColors.append(n);attachColorHold(n,textWheel)}textColors.append(textWheel);words.append(textColors);
    const wordsTransparency=elt('details','palette-transparency');wordsTransparency.append(elt('summary',null,v9Text('Transparansi teks','Text transparency','文本透明度')),opacityControl(S.textMarkOpacity,v=>{S.textMarkOpacity=v;save()}));words.append(wordsTransparency);
-   words.append(elt('p','tiny muted',v9Text('Tahan teks 0,5 detik; geser untuk memperluas frasa, kemudian pilih warna. Mode otomatis berhenti setelah warna dipilih.','Hold for 0.5 seconds, drag to extend the phrase, and pick a colour. Text highlighting automatically turns off.','长按文本选择词语，再从工具栏选择颜色。')));
+   words.append(elt('p','tiny muted',v9Text('Tahan teks 0,5 detik, atur frasa dengan pegangan seleksi bawaan, lalu pilih warna atau Hapus warna. Mode otomatis berhenti.','Hold for 0.5 seconds, adjust the native selection handles, then highlight or remove colour. Text highlighting automatically turns off.','长按文本选择词语，再从工具栏选择颜色。')));
    advanced.append(words);body.append(advanced);
  }),'btn classic-mark-info'));
  strip.append(rowButton('☷ '+v9Text('Daftar sorot','All highlights','标记列表'),highlightIndexPicker,'btn classic-mark-index'));
@@ -1590,7 +1594,7 @@ function saveTextMark(mark){
 }
 function deleteTextMark(mark){const key=textMarkKey(mark.version,mark.ref);S.textHighlights[key]=(S.textHighlights[key]||[]).filter(m=>m.id!==mark.id);if(!S.textHighlights[key].length)delete S.textHighlights[key];save();patchTextMarks(mark.version,mark.ref)}
 function patchTextMarks(version,ref){for(const span of document.querySelectorAll('.verse-text'))if(span.dataset.version===version&&span.dataset.ref===ref)paintTextMarks(span)}
-let pickedText=null,selectionMenu=null,selectionHideTimer=null;
+let pickedText=null,selectionMenu=null,selectionHideTimer=null,selectionSyncFrame=0;
 let textHoldGesture=null,textHighlightActive=false,textMenuInteracting=false;
 function hideSelectionMenu(preservePreview=false){
  // Closing the toolbar also leaves text-highlight mode. Never affect the
@@ -1601,35 +1605,113 @@ function hideSelectionMenu(preservePreview=false){
  if(!preservePreview)clearTextHoldPreview();
 }
 function syncTextHighlightSelection(){
- // Only a deliberate 500ms text hold may activate this mode. Ordinary native
- // selections never open the toolbar, but deselecting an active range closes it.
- if(!textHighlightActive||!selectionMenu||textHoldGesture?.active||textMenuInteracting)return;
- if(selectionHideTimer!==null)clearTimeout(selectionHideTimer);
- selectionHideTimer=setTimeout(()=>{
-  selectionHideTimer=null;
-  if(textHighlightActive&&selectionMenu&&!textMenuInteracting&&!selectionPayload())hideSelectionMenu();
- },75);
+ // Let the browser own the selection and its draggable handles. Coalesce
+ // selectionchange notifications to one read per animation frame.
+ if(!textHighlightActive||!selectionMenu||textMenuInteracting||textHoldGesture?.active)return;
+ if(selectionSyncFrame)return;
+ selectionSyncFrame=requestAnimationFrame(()=>{
+  selectionSyncFrame=0;
+  if(!textHighlightActive||!selectionMenu||textMenuInteracting||textHoldGesture?.active)return;
+  const current=selectionPayload();
+  if(current){
+   if(selectionHideTimer!==null){clearTimeout(selectionHideTimer);selectionHideTimer=null}
+   pickedText=current;
+   const label=selectionMenu.querySelector('.selection-quote');
+   if(label&&label.textContent!==current.quote.slice(0,55))label.textContent=current.quote.slice(0,55);
+   updateTextEraseButton(current);
+  }else if(selectionHideTimer===null){
+   // Android can briefly collapse a selection while moving a native handle.
+   selectionHideTimer=setTimeout(()=>{
+    selectionHideTimer=null;
+    if(!textHighlightActive||!selectionMenu||textMenuInteracting||textHoldGesture?.active)return;
+    const final=selectionPayload();
+    if(final){pickedText=final;updateTextEraseButton(final)}else hideSelectionMenu();
+   },180);
+  }
+ });
 }
 function textHighlightOutsidePointer(e){
  if(!selectionMenu||selectionMenu.contains(e.target))return;
- // A touch on native selection handles may pass through the verse text.
- // Let selectionchange decide whether the range has actually been removed.
- textMenuInteracting=false;
- if(!e.target.closest?.('.verse-text')||!selectionPayload())hideSelectionMenu();
+ // Tapping a selection handle often targets the verse or even its parent.
+ // Never swallow such touches. A real deselection is handled above.
+ if(!e.target.closest?.('#verses')){
+  // Native selection handles sometimes target the page rather than the text.
+  // Wait for real deselection instead of dismissing a handle mid-drag.
+  setTimeout(()=>{if(selectionMenu&&!textMenuInteracting&&!selectionPayload())hideSelectionMenu()},190);
+ }
 }
 function selectionPayload(){
  const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
  const range=sel.getRangeAt(0),owner=node=>((node?.nodeType===1?node:node?.parentElement)?.closest?.('.verse-text'));
- const a=owner(range.startContainer),b=owner(range.endContainer);
- if(!a||a!==b||!a.dataset.ref||!a.dataset.version)return null;
- const before=document.createRange();before.selectNodeContents(a);
- try{before.setEnd(range.startContainer,range.startOffset)}catch{return null}
- const start=before.toString().length,end=start+range.toString().length;
- const raw=a.dataset.rawText||'';if(end>raw.length||start<0||end<=start||end-start>700)return null;
- const quote=raw.slice(start,end);if(!quote.trim())return null;
- return {ref:a.dataset.ref,version:a.dataset.version,start,end,quote};
+ const startSpan=owner(range.startContainer),endSpan=owner(range.endContainer);
+ // Android sometimes puts a selection boundary in the number/whitespace just
+ // before the FIRST word. Accept the part that intersects this verse's text,
+ // instead of treating that valid multiword selection as a single word.
+ if(startSpan&&endSpan&&startSpan!==endSpan)return null;
+ const span=startSpan||endSpan;
+ if(!span?.dataset.ref||!span.dataset.version)return null;
+ const cell=span.closest('.vcell');
+ if(!cell||!cell.contains(range.startContainer)||!cell.contains(range.endContainer))return null;
+ const textRange=document.createRange();textRange.selectNodeContents(span);
+ if(!range.intersectsNode(span))return null;
+ const clipped=range.cloneRange();
+ try{
+  if(clipped.compareBoundaryPoints(Range.START_TO_START,textRange)<0)
+   clipped.setStart(textRange.startContainer,textRange.startOffset);
+  if(clipped.compareBoundaryPoints(Range.END_TO_END,textRange)>0)
+   clipped.setEnd(textRange.endContainer,textRange.endOffset);
+  const before=document.createRange();before.selectNodeContents(span);
+  before.setEnd(clipped.startContainer,clipped.startOffset);
+  const start=before.toString().length,end=start+clipped.toString().length;
+  const raw=span.dataset.rawText||'';
+  if(end>raw.length||start<0||end<=start||end-start>700)return null;
+  const quote=raw.slice(start,end);if(!quote.trim())return null;
+  return {ref:span.dataset.ref,version:span.dataset.version,start,end,quote};
+ }catch{return null}
 }
 function textQuoteDisplay(p){return `${VMAP[p.version]?.abbr||p.version} · ${noteRefLabel(p.ref)} — “${p.quote.slice(0,90)}${p.quote.length>90?'…':''}”`}
+function textRangeHasMarks(payload){
+ if(!payload)return false;
+ return textMarks(payload.version,payload.ref).some(m=>m.start<payload.end&&m.end>payload.start);
+}
+function updateTextEraseButton(payload){
+ const button=selectionMenu?.querySelector('.text-erase-choice');if(!button)return;
+ const has=textRangeHasMarks(payload);
+ button.disabled=!has;
+ button.title=has?v9Text('Hapus warna hanya pada teks yang dipilih','Remove colour from the selected words only','只移除所选文本标记'):v9Text('Tidak ada stabilo pada seleksi ini','Selected text has no highlight','选中的文本未标记');
+}
+function removeTextMarksInRange(payload){
+ if(!payload||payload.start>=payload.end)return false;
+ const key=textMarkKey(payload.version,payload.ref);
+ const old=textMarks(payload.version,payload.ref);if(!old.length)return false;
+ const span=[...document.querySelectorAll('.verse-text')].find(e=>e.dataset.version===payload.version&&e.dataset.ref===payload.ref);
+ const source=span?.dataset.rawText||'';
+ const result=[];let changed=false;
+ for(const mark of old){
+  // Resolve an older quote against its current verse, as the renderer does.
+  let m=mark;
+  if(source&&typeof m.quote==='string'&&m.quote&&source.slice(m.start,m.end)!==m.quote){
+   const at=source.indexOf(m.quote);if(at>=0)m={...m,start:at,end:at+m.quote.length};
+  }
+  if(m.start>=payload.end||m.end<=payload.start){result.push(mark);continue}
+  changed=true;
+  // Cutting a selected portion keeps the untouched left/right sections,
+  // even if the original stored highlight crossed the selection boundary.
+  if(m.start<payload.start){
+   const end=Math.min(m.end,payload.start);
+   result.push({...m,id:randomId(),end,quote:source?source.slice(m.start,end):m.quote.slice(0,end-m.start)});
+  }
+  if(m.end>payload.end){
+   const start=Math.max(m.start,payload.end);
+   result.push({...m,id:randomId(),start,quote:source?source.slice(start,m.end):m.quote.slice(start-m.start)});
+  }
+ }
+ if(!changed)return false;
+ if(result.length)S.textHighlights[key]=result;
+ else delete S.textHighlights[key];
+ save();patchTextMarks(payload.version,payload.ref);
+ return true;
+}
 function showSelectionMenu(payload){
  // Keep the highlighted phrase visible while the colour toolbar is open.
  hideSelectionMenu(true);pickedText=payload;textHighlightActive=true;
@@ -1650,14 +1732,21 @@ function showSelectionMenu(payload){
  menu.addEventListener('pointercancel',finishToolbarInteraction);
  const markText=v=>{const current=selectionPayload()||pickedText||payload;S.textMarkColor=v;save();preventVerseTapUntil=Date.now()+1000;hideSelectionMenu();textHoldGesture=null;saveTextMark({...current,id:randomId(),color:v,opacity:S.textMarkOpacity??72,createdAt:Date.now()});toast(v9Text('Stabilo teks disimpan; mode otomatis nonaktif','Text highlight saved; hold mode is now off','文字标记已保存，模式自动关闭'))};
  const wheel=customColorInput(S.textMarkColor||TX_COLORS[0],markText,true);
- for(const c of TX_COLORS){const btn=rowButton(' ',()=>markText(c),'text-color-choice');btn.style.background=c;attachColorHold(btn,wheel);menu.append(btn)}menu.append(wheel,opacityControl(S.textMarkOpacity,v=>{S.textMarkOpacity=v;save()}))
+ for(const c of TX_COLORS){const btn=rowButton(' ',()=>markText(c),'text-color-choice');btn.style.background=c;attachColorHold(btn,wheel);menu.append(btn)}menu.append(wheel);
+ const erase=rowButton('⌫ '+v9Text('Hapus warna','Unhighlight','取消标记'),()=>{
+  const current=selectionPayload()||pickedText||payload;
+  // Clear the DOM selection before repainting marked text nodes.
+  preventVerseTapUntil=Date.now()+1000;hideSelectionMenu();textHoldGesture=null;
+  const removed=removeTextMarksInRange(current);
+  toast(removed?v9Text('Stabilo pada teks terpilih dihapus','Selected highlight removed','选中标记已移除'):v9Text('Teks terpilih belum diberi stabilo','Selected text has no highlight','所选文本未标记'));
+ },'btn text-erase-choice');
+ menu.append(erase,opacityControl(S.textMarkOpacity,v=>{S.textMarkOpacity=v;save()}));erase.disabled=!textRangeHasMarks(payload)
  menu.append(rowButton('📌',()=>{const [b,c,n]=payload.ref.split('.');const val=!!valueOf(payload.ref,'bookmark');recordChanged(payload.ref,'bookmark',!val);if(b===S.book&&+c===S.ch)patchBookmarkDom(+n);hideSelectionMenu();toast(val?'Bookmark dilepas':'Bookmark dipasang')},'btn text-add-note'));
  const close=rowButton('×',hideSelectionMenu,'text-menu-close');close.setAttribute('aria-label',v9Text('Tutup','Close','关闭'));menu.append(close);
  document.body.append(menu);selectionMenu=menu;
 }
-// Text Highlights: the colour toolbar activates at the 500ms hold threshold,
-// not when ordinary native text selection changes. Dragging expands the range;
-// deselecting or applying a colour turns the transient text mode off.
+// Text Highlights: after a 500ms hold, browser-native range selection takes
+// over. No per-move preventDefault, caret recalculation, or range replacement.
 function clearTextHoldPreview(){window.getSelection()?.removeAllRanges()}
 function textCaretOffsetAt(span,x,y){
  let node=null,offset=0;
@@ -1682,7 +1771,7 @@ function textNodePosition(span,index){
  return last?{node:last,offset:last.textContent.length}:null;
 }
 function showTextHoldPreview(gesture){
- // Display the exact range with the platform's native selection, not a blue div overlay.
+ // Set the initial native selection once; NEVER rewrite it as a handle moves.
  const {span,start,end}=gesture;if(start>=end)return;
  const a=textNodePosition(span,start),b=textNodePosition(span,end);if(!a||!b)return;
  const r=document.createRange();try{r.setStart(a.node,a.offset);r.setEnd(b.node,b.offset)}catch{return}
@@ -1693,48 +1782,110 @@ function textHoldPayload(g){
  const quote=(g.span.dataset.rawText||'').slice(g.start,g.end);
  return {ref:g.span.dataset.ref,version:g.span.dataset.version,start:g.start,end:g.end,quote};
 }
-function refreshTextHoldPayload(g){
- const payload=textHoldPayload(g);if(!payload.quote.trim())return;
- pickedText=payload;
- const label=selectionMenu?.querySelector('.selection-quote');if(label)label.textContent=payload.quote.slice(0,55);
+// A mobile browser may dispatch pointercancel when its native word-selection UI
+// starts. That is not necessarily a failed long press: accept that native range
+// if (and only if) it belongs to the same 500ms hold. Never fight the handles.
+const TEXT_HOLD_DELAY=500;
+const TEXT_HOLD_DRIFT_TOUCH=24;
+const TEXT_HOLD_NATIVE_GRACE=650;
+function clearTextHoldCandidate(g){
+ if(!g)return;
+ clearTimeout(g.timer);clearTimeout(g.recoverTimer);
+ if(textHoldGesture===g)textHoldGesture=null;
+}
+function nativeHoldPayload(g){
+ const p=selectionPayload();
+ if(!p||p.version!==g.span.dataset.version||p.ref!==g.span.dataset.ref)return null;
+ // A cached selection elsewhere in the same verse must not arm the palette.
+ const at=textCaretOffsetAt(g.span,g.x,g.y);
+ if(at>=0&&(at<p.start-3||at>p.end+3))return null;
+ return p;
+}
+function activateTextHold(g,nativeOnly=false){
+ if(textHoldGesture!==g||g.active||g.scrolled||Date.now()-g.started<TEXT_HOLD_DELAY-5)return false;
+ let payload=nativeHoldPayload(g);
+ if(!payload){
+  if(nativeOnly)return false;
+  const offset=textCaretOffsetAt(g.span,g.x,g.y);
+  if(offset<0){clearTextHoldCandidate(g);return false}
+  const word=textWordAt(g.span.dataset.rawText,offset);
+  g.start=word.start;g.end=word.end;
+  showTextHoldPreview(g);payload=textHoldPayload(g);
+ }else{g.start=payload.start;g.end=payload.end}
+ if(!payload.quote.trim()){clearTextHoldCandidate(g);return false}
+ g.active=true;preventVerseTapUntil=Date.now()+1200;
+ showSelectionMenu(payload);
+ // A cancelled pointer has no pointerup. Do not let that orphaned gesture
+ // suppress later selectionchange/unselect updates indefinitely.
+ if(g.canceled)clearTextHoldCandidate(g);
+ return true;
+}
+function recoverNativeTextHold(){
+ const g=textHoldGesture;
+ if(!g||!g.canceled||g.active||g.scrolled)return;
+ if(Date.now()-g.started>=TEXT_HOLD_DELAY)activateTextHold(g,true);
+}
+function scheduleNativeTextHoldRecovery(g){
+ if(textHoldGesture!==g||g.active)return;
+ if(Date.now()-g.started>TEXT_HOLD_DELAY+TEXT_HOLD_NATIVE_GRACE){clearTextHoldCandidate(g);return}
+ clearTimeout(g.recoverTimer);
+ g.recoverTimer=setTimeout(()=>{
+  if(!activateTextHold(g,true))scheduleNativeTextHoldRecovery(g);
+ },85);
 }
 function textHoldStart(e){
- if($('modal').classList.contains('show')||e.target.closest('button,a,input')||(e.pointerType==='mouse'&&e.button!==0))return;
+ // Cancel previous candidate even when the user taps outside the verse.
+ if(textHoldGesture&&!textHoldGesture.active)clearTextHoldCandidate(textHoldGesture);
+ if($('modal').classList.contains('show')||e.target.closest('button,a,input')||(e.pointerType==='mouse'&&e.button!==0)||e.isPrimary===false)return;
+ // Don't treat dragging a native selection handle as a new long press.
+ if(textHighlightActive&&selectionMenu&&selectionPayload())return;
  const span=e.target.closest?.('.verse-text');if(!span||!span.dataset.rawText?.trim())return;
- if(textHoldGesture){clearTimeout(textHoldGesture.timer);clearTextHoldPreview();textHoldGesture=null}
- const g={span,id:e.pointerId,x:e.clientX,y:e.clientY,start:0,end:0,active:false,timer:null};textHoldGesture=g;
+ const g={span,id:e.pointerId,x:e.clientX,y:e.clientY,start:0,end:0,
+  started:Date.now(),active:false,canceled:false,scrolled:false,timer:null,recoverTimer:null};
+ textHoldGesture=g;
  g.timer=setTimeout(()=>{
   if(textHoldGesture!==g)return;
-  const offset=textCaretOffsetAt(span,g.x,g.y);if(offset<0)return;
-  const word=textWordAt(span.dataset.rawText,offset);g.start=word.start;g.end=word.end;g.active=true;
-  preventVerseTapUntil=Date.now()+1200;hideSelectionMenu();window.getSelection()?.removeAllRanges();showTextHoldPreview(g);
-  // The mode is visibly ready as soon as the half-second hold completes,
-  // even before the finger is released.
-  const payload=textHoldPayload(g);if(payload.quote.trim())showSelectionMenu(payload);
- },500);
+  if(g.canceled){
+   if(!activateTextHold(g,true))scheduleNativeTextHoldRecovery(g);
+  }else activateTextHold(g);
+ },TEXT_HOLD_DELAY);
 }
 function textHoldMove(e){
  const g=textHoldGesture;if(!g||e.pointerId!==g.id)return;
- if(!g.active){if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>12){clearTimeout(g.timer);textHoldGesture=null}return}
- if(e.cancelable)e.preventDefault();
- const offset=textCaretOffsetAt(g.span,e.clientX,e.clientY);if(offset<0)return;
- const word=textWordAt(g.span.dataset.rawText,offset);const anchor=textWordAt(g.span.dataset.rawText,textCaretOffsetAt(g.span,g.x,g.y));
- g.start=Math.min(anchor.start,word.start);g.end=Math.max(anchor.end,word.end);
- showTextHoldPreview(g);refreshTextHoldPayload(g);
+ // Allow normal hand tremor. Scrolls/intentional swipes still cancel promptly.
+ if(!g.active&&Math.hypot(e.clientX-g.x,e.clientY-g.y)>(e.pointerType==='touch'?TEXT_HOLD_DRIFT_TOUCH:12)){
+  g.scrolled=true;clearTextHoldCandidate(g);
+ }
 }
 function textHoldEnd(e){
  const g=textHoldGesture;if(!g||e.pointerId!==g.id)return;
- clearTimeout(g.timer);textHoldGesture=null;
- if(!g.active){clearTextHoldPreview();return}
+ // Browsers may postpone a timer while showing native text-selection controls.
+ if(!g.active&&Date.now()-g.started>=TEXT_HOLD_DELAY)activateTextHold(g);
+ const active=g.active;
+ clearTextHoldCandidate(g);
+ if(!active)return;
  preventVerseTapUntil=Date.now()+1050;
- if(e.cancelable)e.preventDefault();
- const payload=textHoldPayload(g);
+ const payload=selectionPayload()||textHoldPayload(g);
  if(!payload.quote.trim()){hideSelectionMenu();return}
- // Keep the browser's native text selection visible until a colour is chosen.
- showTextHoldPreview(g);refreshTextHoldPayload(g);
- if(!selectionMenu)showSelectionMenu(payload);
+ pickedText=payload;
+ const label=selectionMenu?.querySelector('.selection-quote');if(label)label.textContent=payload.quote.slice(0,55);
+ updateTextEraseButton(payload);
+ syncTextHighlightSelection();
 }
-function textHoldCancel(e){const g=textHoldGesture;if(!g||e.pointerId!==g.id)return;clearTimeout(g.timer);textHoldGesture=null;clearTextHoldPreview()}
+function textHoldCancel(e){
+ const g=textHoldGesture;if(!g||e.pointerId!==g.id)return;
+ if(g.active){clearTextHoldCandidate(g);syncTextHighlightSelection();return}
+ // Android frequently sends pointercancel BEFORE its selectionchange event.
+ // Keep the deadline but only open if a real native range appears. A scroll
+ // event will cancel this recovery immediately.
+ g.canceled=true;
+ if(Date.now()-g.started>=TEXT_HOLD_DELAY){
+  if(!activateTextHold(g,true))scheduleNativeTextHoldRecovery(g);
+ }
+}
+function cancelTextHoldOnScroll(){
+ const g=textHoldGesture;if(g&&!g.active){g.scrolled=true;clearTextHoldCandidate(g)}
+}
 function editTextMark(mark){
  modal(v9Text('Stabilo teks','Text highlight','文字标记'),body=>{
   body.append(elt('p','small muted',textQuoteDisplay(mark)));
@@ -1833,7 +1984,7 @@ async function render(){hideSelectionMenu();const seq=++renderSeq;updateChrome()
   row.setAttribute('aria-label',`${b.name} ${ch}:${n}`);
   for(let i=0;i<visibleIds.length;i++){
     const vid=visibleIds[i];
-    const cell=elt('div','vcell edition-cell');cell.style.setProperty('--edition-tint',editionTint(vid));const ver=elt('span','inline-version',VMAP[vid].abbr+' · '+VMAP[vid].name);cell.append(ver);const num=elt('span','vnum',n);cell.append(num);
+    const cell=elt('div','vcell edition-cell');cell.style.setProperty('--edition-tint',editionTint(vid));const ver=elt('span','inline-version',VMAP[vid].abbr+' · '+VMAP[vid].name);cell.append(ver);const num=elt('span','vnum',n);cell.append(num,document.createTextNode(' ')); // Real word boundary after the nonselectable verse number.
     const r=results[i];const text=r.m.get(n);
     if(text)appendTextVersionCell(cell,vid,k,text);
     else cell.append(elt('span','small muted','—'));
@@ -3127,26 +3278,14 @@ function easterEggPicker(){modal('✦ Shalom!',body=>{
 function initHandlers(){
   document.addEventListener('pointerdown',textHighlightOutsidePointer,{capture:true,passive:true});
   document.addEventListener('selectionchange',syncTextHighlightSelection);
+  document.addEventListener('selectionchange',recoverNativeTextHold);
   document.addEventListener('pointerdown',textHoldStart,{passive:true});
-  document.addEventListener('pointermove',textHoldMove,{passive:false});
-  document.addEventListener('pointerup',textHoldEnd,{passive:false});
-  document.addEventListener('pointercancel',e=>{
-   // Android may cancel pointer tracking when a finger moves. Keep an activated
-   // gesture alive until the corresponding touchend, but still cancel pre-hold scrolls.
-   if(textHoldGesture?.active&&e.pointerType==='touch')return;
-   textHoldCancel(e);
-  });
-  document.addEventListener('touchmove',e=>{
-   const g=textHoldGesture;if(!g?.active)return;
-   if(e.cancelable)e.preventDefault(); // prevent pan only AFTER the 500ms hold
-   const t=e.touches?.[0];if(t)textHoldMove({pointerId:g.id,clientX:t.clientX,clientY:t.clientY,cancelable:false});
-  },{passive:false});
-  document.addEventListener('touchend',e=>{
-   const g=textHoldGesture;if(!g?.active)return;
-   // Fallback if Chrome issued pointercancel after touchmove; regular pointerup
-   // handles the normal path and clears textHoldGesture first.
-   textHoldEnd({pointerId:g.id,cancelable:e.cancelable,preventDefault:()=>e.preventDefault()});
-  },{passive:false});
+  document.addEventListener('pointermove',textHoldMove,{passive:true});
+  document.addEventListener('pointerup',textHoldEnd,{passive:true});
+  document.addEventListener('pointercancel',textHoldCancel);
+  document.addEventListener('scroll',cancelTextHoldOnScroll,{capture:true,passive:true});
+  // No global touchmove/touchend preventDefault handlers: those caused laggy
+  // selection handles and prevented Android from managing its own range.
   // Never open the text palette from native text selection or the Android selection handles.
   // Let the platform show its native text selection handles and context menu.
  $('brandHome').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});easterTap()};$('languageBtn').onclick=languagePicker;
@@ -3174,7 +3313,7 @@ function runSelfTests(){const cases=[
  if(demo.get(16)!=='For God loved.')errors.push({case:'NLT parser',actual:demo.get(16)});
  return {passed:cases.length+3-errors.length,failed:errors.length,errors};
 }
-window.IntermediateBibleTest={validCloudPayload,canonicalSnapshot,testSupabaseCloud,testGoogleDriveCloud,googleDriveConfig,googleDriveLatest,googleDriveUpload,googleDriveRestore,cloudHubPicker,googleDrivePicker,highlightsPicker,goVerse,goFirstRef,paintTextMarks,saveTextMark,deleteTextMark,textMarkKey,textMarks,selectionPayload,textHoldStart,textHoldMove,textHoldEnd,textHoldCancel,cloudPayload,replaceFromCloud,cloudSettingsPicker,showTextMarksPicker,highlightIndexPicker,editNote,runSelfTests,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S,parseNoteReferences,saveNoteGroup,noteGroupsFor,showNoteGroup,patchNoteIndicatorsDom,planVerseAt,planDayRange,readingPlanPicker,dailyVersePicker,readingTotal:READING_TOTAL,compactRefRanges,doVerseHighlight,nltSettingsPicker};
+window.IntermediateBibleTest={validCloudPayload,canonicalSnapshot,testSupabaseCloud,testGoogleDriveCloud,googleDriveConfig,googleDriveLatest,googleDriveUpload,googleDriveRestore,cloudHubPicker,googleDrivePicker,highlightsPicker,goVerse,goFirstRef,paintTextMarks,saveTextMark,deleteTextMark,removeTextMarksInRange,textRangeHasMarks,textMarkKey,textMarks,selectionPayload,textHoldStart,textHoldMove,textHoldEnd,textHoldCancel,cloudPayload,replaceFromCloud,cloudSettingsPicker,showTextMarksPicker,highlightIndexPicker,editNote,runSelfTests,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S,parseNoteReferences,saveNoteGroup,noteGroupsFor,showNoteGroup,patchNoteIndicatorsDom,planVerseAt,planDayRange,readingPlanPicker,dailyVersePicker,readingTotal:READING_TOTAL,compactRefRanges,doVerseHighlight,nltSettingsPicker};
 restore();initHandlers();render();$('syncState').textContent='● Tersimpan lokal';
 </script>
 </body>
