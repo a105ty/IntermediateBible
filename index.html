@@ -689,6 +689,164 @@ html[data-theme="dark"]{--highlight-neutral:#1a1a1a}
 .note-reader-verse .quote-manual-text{padding:6px 2px}
 /* Use the browser/OS native selection colour and handles; no custom overlay. */
 
+
+/* v10.14 — shared light/dark surfaces for search and all list-like dialogs.
+   Visual-only update: reader selection, long-press, highlights and storage are unchanged. */
+:root{
+ --list-surface:color-mix(in srgb,var(--raised) 64%,var(--panel));
+ --list-edge:color-mix(in srgb,var(--line) 86%,var(--panel));
+ --list-hover:color-mix(in srgb,var(--accent) 8%,var(--panel));
+}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+/* Search matches read like the verse cards, with translation-specific colour identifiers. */
+#modalBody.search-modal-content .search-results{gap:9px;padding:3px 1px 12px}
+#modalBody.search-modal-content .search-result{
+ position:relative;display:flex;flex-direction:column;align-items:stretch;gap:7px;
+ min-height:76px;margin:0;padding:13px 14px;
+ text-align:start;white-space:normal;overflow-wrap:anywhere;
+ background:var(--list-surface);color:var(--ink);
+ border:1px solid var(--list-edge);border-inline-start:3px solid var(--edition-tint,var(--accent));
+ border-radius:12px;box-shadow:none;
+ transition:background-color .14s ease,border-color .14s ease;
+ cursor:pointer;
+}
+#modalBody.search-modal-content .search-result:hover,
+#modalBody.search-modal-content .search-result:focus-visible{
+ background:var(--list-hover);
+ border-color:color-mix(in srgb,var(--edition-tint,var(--accent)) 55%,var(--line));
+ border-inline-start-color:var(--edition-tint,var(--accent));
+}
+#modalBody.search-modal-content .search-result:active{background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
+#modalBody.search-modal-content .search-result .hit-head{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 9px;
+ margin:0;color:var(--ink);font:750 12px/1.5 system-ui,sans-serif;
+}
+#modalBody.search-modal-content .hit-reference{color:var(--ink)}
+#modalBody.search-modal-content .hit-edition{
+ display:inline-flex;align-items:center;max-width:100%;gap:4px;
+ padding:3px 8px;border:1px solid color-mix(in srgb,var(--edition-tint,var(--accent)) 47%,var(--line));
+ border-radius:6px;background:color-mix(in srgb,var(--edition-tint,var(--accent)) 14%,var(--panel));
+ color:var(--ink);font:750 10px/1.3 system-ui,sans-serif;
+}
+#modalBody.search-modal-content .hit-preview{
+ display:block;color:var(--ink);font:400 14px/1.65 Georgia,"Times New Roman",serif;
+ white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;
+}
+#modalBody.search-modal-content .search-status{color:var(--mute);font-size:11px;line-height:1.5}
+/* Filters, translation choices and navigators share the same paper-like surface. */
+#modalBody .search-edition-details,
+#modalBody .search-edition-item,
+#modalBody .version-card,
+#modalBody .offline-card,
+#modalBody .booknav-book,
+#modalBody .booknav-chapter,
+#modalBody .note-verse-choice,
+#modalBody .manual-quote-ref-option,
+#modalBody .note-ref-quote-row,
+#modalBody .plan-day,
+#modalBody .note-quote-item,
+#modalBody .note-reader-verse,
+#modalBody .notecard:not(.note-group-card){border-color:var(--list-edge);color:var(--ink)}
+#modalBody .search-edition-details,
+#modalBody .search-edition-item,
+#modalBody .version-card:not(.selected),
+#modalBody .offline-card,
+#modalBody .booknav-book:not(.active),
+#modalBody .booknav-chapter:not(.active),
+#modalBody .note-verse-choice:not(.chosen),
+#modalBody .manual-quote-ref-option,
+#modalBody .note-ref-quote-row,
+#modalBody .plan-day,
+#modalBody .note-quote-item,
+#modalBody .note-reader-verse,
+#modalBody .notecard:not(.note-group-card){background:var(--list-surface)}
+#modalBody .search-edition-item:has(input:checked),
+#modalBody .manual-quote-ref-option:has(input:checked){
+ border-color:color-mix(in srgb,var(--accent) 48%,var(--line));
+ background:color-mix(in srgb,var(--accent) 9%,var(--panel));
+}
+#modalBody .version-card:not(.selected):hover,
+#modalBody .booknav-book:not(.active):hover,
+#modalBody .booknav-chapter:not(.active):hover,
+#modalBody .note-verse-choice:not(.chosen):hover,
+#modalBody .manual-quote-ref-option:hover{
+ background:var(--list-hover);border-color:color-mix(in srgb,var(--accent) 48%,var(--line));
+}
+#modalBody .version-card.selected{background:color-mix(in srgb,var(--edition-tint) 12%,var(--panel))}
+#modalBody .offline-card{border-inline-start:3px solid color-mix(in srgb,var(--edition-tint) 70%,var(--line))}
+#modalBody .plan-day.today{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+#modalBody .note-quote-item{border:1px solid var(--list-edge);border-radius:11px}
+#modalBody .note-quote-item .btn,#modalBody .plan-day .btn{flex-shrink:0}
+#modalBody .notecard:not(.note-group-card){border-radius:12px;padding:13px;margin-top:9px}
+#modalBody .notecard:not(.note-group-card)>.flex{margin-top:9px}
+#modalBody .search-edition-details{overflow:hidden}
+#modalBody .search-edition-summary{color:var(--ink)}
+#modalBody .search-edition-item input,#modalBody .plan-day input{accent-color:var(--accent)}
+#modalBody .version-group-heading,#modalBody .offline-heading{color:var(--mute)}
+#modalBody .booknav-book,#modalBody .booknav-chapter,#modalBody .version-card{transition:background-color .14s ease,border-color .14s ease}
+@media(max-width:650px){
+ #modalBody.search-modal-content .search-result{min-height:72px;padding:11px 12px;gap:6px}
+ #modalBody.search-modal-content .hit-preview{font-size:14px;line-height:1.6}
+ #modalBody .note-quote-item{gap:7px;padding:10px}
+ #modalBody .note-quote-item .btn{min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+ #modalBody.search-modal-content .search-result,
+ #modalBody .booknav-book,#modalBody .booknav-chapter,#modalBody .version-card{transition:none}
+}
+
+
+/* Theme-owned dropdowns: replace Android's unstyleable native option screen. */
+.ib-themed-select{display:block;position:relative;min-width:0;width:100%}
+.ib-themed-select>.ib-native-select{display:none!important}
+.ib-themed-select-trigger{
+ display:flex!important;align-items:center;justify-content:space-between;gap:12px;
+ width:100%;min-width:0;min-height:45px;text-align:left;cursor:pointer;
+ color:var(--ink);background:var(--list-surface,var(--raised));
+ border:1px solid var(--list-edge,var(--line));border-radius:11px;
+ padding:10px 13px;font-size:14px;font-weight:600;line-height:1.5;
+ -webkit-tap-highlight-color:transparent;
+}
+.ib-themed-select-trigger .ib-select-value{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib-themed-select-trigger .ib-select-chevron{flex:none;color:var(--accent);font-size:15px;line-height:1}
+.ib-themed-select-trigger:hover,.ib-themed-select-trigger[aria-expanded=true]{border-color:var(--accent);background:var(--list-hover,var(--soft))}
+.ib-themed-select-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ib-themed-select-trigger:disabled{opacity:.48;cursor:not-allowed}
+.ib-themed-select-overlay{
+ position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;
+ padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));
+ background:rgba(0,0,0,.68);backdrop-filter:blur(2px);
+}
+.ib-themed-select-panel{
+ display:flex;flex-direction:column;gap:0;width:min(100%,540px);max-height:min(82dvh,740px);
+ min-height:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+ border-radius:17px;overflow:hidden;box-shadow:var(--shadow);
+}
+.ib-themed-select-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 15px 10px;border-bottom:1px solid var(--line)}
+.ib-themed-select-title{font-size:15px;font-weight:750;color:var(--accent);min-width:0;overflow-wrap:anywhere}
+.ib-themed-select-close{display:grid;place-items:center;border:1px solid var(--line);background:var(--raised);color:var(--ink);border-radius:8px;width:34px;height:34px;flex:none;font-size:20px}
+.ib-themed-select-search{flex:none;margin:10px 13px 4px;width:calc(100% - 26px);min-height:43px;font-size:14px}
+.ib-themed-select-list{display:grid;align-content:start;gap:5px;padding:10px 12px 14px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--line) transparent}
+.ib-themed-select-group{font-size:10px;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:var(--mute);padding:13px 8px 5px}
+.ib-themed-select-item{
+ width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ background:var(--list-surface,var(--raised));border:1px solid var(--list-edge,var(--line));
+ border-radius:9px;text-align:left;color:var(--ink);font-size:14px;line-height:1.45;
+ min-height:47px;padding:11px 13px;overflow-wrap:anywhere;
+}
+.ib-themed-select-item[aria-selected=true]{border-color:var(--accent);background:var(--soft);color:var(--ink);font-weight:750}
+.ib-themed-select-item[aria-selected=true]::after{content:'✓';color:var(--accent);font-size:17px;flex:none}
+.ib-themed-select-item:active{background:var(--soft)}
+.ib-themed-select-item:disabled{opacity:.35}
+.ib-themed-select-empty{padding:20px;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:650px){
+ .ib-themed-select-overlay{padding:10px;align-items:center}
+ .ib-themed-select-panel{max-height:calc(100dvh - 35px);border-radius:16px}
+ .ib-themed-select-header{padding:13px 14px 10px}
+ .ib-themed-select-item{min-height:48px}
+}
+
 </style>
 </head>
 <body data-ui-revision="v10.13">
@@ -934,6 +1092,113 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function elt(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=String(content);return e}
 function rowButton(label,click,css='btn'){const b=elt('button',css,label);b.type='button';b.addEventListener('click',click);return b}
 /* A brief instruction is a one-tap ⓘ, not a permanent paragraph. */
+
+/* App-themed select controls. Android's native option dialog ignores the page's
+   light/dark palette; preserve each underlying <select> and its onchange API,
+   but route taps to an accessible, theme-coloured list drawn in our document. */
+const ibThemedSelects=new WeakMap();
+let ibSelectPopover=null;
+function ibSelectTitle(select){
+ const explicit=select.getAttribute('aria-label')||select.getAttribute('title');
+ if(explicit)return explicit;
+ const parent=select.closest('label');
+ const heading=parent?.querySelector('span.field, span:first-child, strong:first-child');
+ return heading?.textContent?.trim()||v9Text('Pilih opsi','Choose an option','选择选项');
+}
+function ibCloseSelectPopover(restoreFocus=true){
+ if(!ibSelectPopover)return;
+ const {overlay,trigger,keydown}=ibSelectPopover;
+ ibSelectPopover=null;
+ overlay.removeEventListener('keydown',keydown);
+ overlay.remove();
+ if(trigger.isConnected){trigger.setAttribute('aria-expanded','false');if(restoreFocus)trigger.focus({preventScroll:true})}
+}
+function ibOpenSelectPopover(select,trigger){
+ ibCloseSelectPopover(false);
+ if(select.disabled)return;
+ const overlay=elt('div','ib-themed-select-overlay');
+ const panel=elt('section','ib-themed-select-panel');
+ panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
+ panel.setAttribute('aria-label',ibSelectTitle(select));
+ const header=elt('div','ib-themed-select-header');
+ const title=elt('strong','ib-themed-select-title',ibSelectTitle(select));
+ const close=rowButton('×',()=>ibCloseSelectPopover(),'ib-themed-select-close');
+ close.setAttribute('aria-label',v9Text('Tutup pilihan','Close choices','关闭选项'));
+ header.append(title,close);panel.append(header);
+ const options=[...select.options];
+ const filter=options.length>9?elt('input','input ib-themed-select-search'):null;
+ if(filter){filter.type='search';filter.placeholder=v9Text('Cari dalam daftar…','Search choices…','搜索选项…');filter.autocomplete='off';filter.setAttribute('aria-label',filter.placeholder);panel.append(filter)}
+ const list=elt('div','ib-themed-select-list');list.setAttribute('role','listbox');
+ list.setAttribute('aria-label',ibSelectTitle(select));panel.append(list);
+ function draw(){
+  list.replaceChildren();const q=(filter?.value||'').trim().toLocaleLowerCase();let lastGroup=null,count=0;
+  for(const opt of options){
+   const group=opt.parentElement?.tagName==='OPTGROUP'?opt.parentElement.label:'';
+   if(q&&!`${opt.textContent} ${group}`.toLocaleLowerCase().includes(q))continue;
+   if(group&&group!==lastGroup){list.append(elt('div','ib-themed-select-group',group));lastGroup=group}
+   else if(!group)lastGroup=null;
+   const item=rowButton(opt.textContent,()=>{
+    if(opt.disabled)return;
+    select.value=opt.value;
+    select.dispatchEvent(new Event('input',{bubbles:true}));
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+    ibCloseSelectPopover();
+   },'ib-themed-select-item');
+   item.disabled=opt.disabled;
+   item.setAttribute('role','option');item.setAttribute('aria-selected',String(opt.value===select.value));
+   list.append(item);count++;
+  }
+  if(!count)list.append(elt('p','ib-themed-select-empty',v9Text('Tidak ada hasil','No results','无结果')));
+ }
+ filter?.addEventListener('input',draw);
+ overlay.append(panel);overlay.addEventListener('click',e=>{if(e.target===overlay)ibCloseSelectPopover()});
+ const keydown=e=>{
+  if(!ibSelectPopover)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ibCloseSelectPopover();return}
+  // Stop at the popup on bubble, after search inputs receive keystrokes.
+  // This prevents Book Navigator's number shortcuts from stealing typing.
+  e.stopPropagation();
+ };
+ ibSelectPopover={overlay,trigger,keydown};
+ document.body.append(overlay);overlay.addEventListener('keydown',keydown);
+ trigger.setAttribute('aria-expanded','true');
+ draw();
+ const current=list.querySelector('[aria-selected="true"]');
+ if(current){current.scrollIntoView({block:'nearest'});current.focus({preventScroll:true})}
+ else close.focus({preventScroll:true});
+}
+function ibEnhanceSelect(select){
+ if(ibThemedSelects.has(select)||!select.parentNode||select.closest('.ib-themed-select'))return;
+ const wrap=elt('span','ib-themed-select');
+ const trigger=rowButton('',()=>ibOpenSelectPopover(select,trigger),'ib-themed-select-trigger');
+ const valueText=elt('span','ib-select-value');
+ const arrow=elt('span','ib-select-chevron','⌄');arrow.setAttribute('aria-hidden','true');
+ trigger.append(valueText,arrow);
+ trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');
+ trigger.setAttribute('aria-label',ibSelectTitle(select));
+ function refresh(){valueText.textContent=select.selectedOptions?.[0]?.textContent||v9Text('Pilih…','Choose…','选择…');trigger.disabled=select.disabled}
+ const setter=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+ if(setter?.get&&setter?.set){Object.defineProperty(select,'value',{configurable:true,get(){return setter.get.call(this)},set(v){setter.set.call(this,v);refresh()}})}
+ select.parentNode.insertBefore(wrap,select);wrap.append(select,trigger);
+ select.classList.add('ib-native-select');
+ ibThemedSelects.set(select,refresh);
+ select.addEventListener('change',refresh);
+ refresh();
+}
+function ibInitThemedSelects(){
+ const scan=node=>{if(!(node instanceof Element))return;if(node.matches('select'))ibEnhanceSelect(node);node.querySelectorAll('select').forEach(ibEnhanceSelect)};
+ scan(document.body);
+ new MutationObserver(mutations=>{
+  const changes=new Set();
+  for(const mutation of mutations){
+   let el=mutation.target;
+   if(el instanceof Element){const select=el.closest('select');if(select&&ibThemedSelects.has(select))changes.add(select)}
+   for(const node of mutation.addedNodes)scan(node);
+  }
+  for(const select of changes)ibThemedSelects.get(select)?.();
+ }).observe(document.body,{childList:true,subtree:true});
+}
+
 function quickHelp(id,en,zh){
  const d=elt('details','help-disclosure'),s=elt('summary','', 'ⓘ'),pop=elt('div','help-pop',v9Text(id,en,zh));
  s.title=v9Text('Petunjuk','Help','使用说明');s.setAttribute('aria-label',s.title);
@@ -965,8 +1230,8 @@ function doVerseHighlight(k,n){const old=valueOf(k,'highlight');const next=old==
  recordChanged(k,'highlight',next);if(next)recordChanged(k,'highlightOpacity',S.highlightOpacity??20);patchHighlightDom(n);
 }
 function control(label,value,change,options){const wrap=elt('div');const l=elt('label','field',label);const el=options?elt('select','input'):elt('input','input');if(options){for(const [val,text] of options){const o=elt('option',null,text);o.value=val;el.append(o)}}el.value=value;el.onchange=()=>change(el.value);wrap.append(l,el);return wrap}
-function modal(title,fn){hideSelectionMenu();modalCleanup?.();modalCleanup=null;$('modalTitle').textContent=title;$('modalBody').classList.remove('search-modal-content');$('modalBody').replaceChildren();$('modal').classList.add('show');$('modal').setAttribute('aria-hidden','false');fn($('modalBody'));$('closeModal').focus()}
-function closeModal(){modalCleanup?.();modalCleanup=null;$('modal').classList.remove('show');$('modal').setAttribute('aria-hidden','true');$('modalBody').classList.remove('search-modal-content')}
+function modal(title,fn){ibCloseSelectPopover(false);hideSelectionMenu();modalCleanup?.();modalCleanup=null;$('modalTitle').textContent=title;$('modalBody').classList.remove('search-modal-content');$('modalBody').replaceChildren();$('modal').classList.add('show');$('modal').setAttribute('aria-hidden','false');fn($('modalBody'));$('closeModal').focus()}
+function closeModal(){ibCloseSelectPopover(false);modalCleanup?.();modalCleanup=null;$('modal').classList.remove('show');$('modal').setAttribute('aria-hidden','true');$('modalBody').classList.remove('search-modal-content')}
 /* Punctuation repair: preserve original fragment boundaries when given, do not insert whitespace in reference numbers or CJK.
    Raw verse content (including surrounding whitespace) is kept until all pieces have been assembled. */
 const CJK=/[\u2e80-\u9fff\uf900-\ufaff]/;
@@ -1348,7 +1613,7 @@ function versionPicker(){modal(T('versions'),body=>{
 function navigate(book,chapter,scroll=true){if(!BMAP[book])return Promise.resolve();S.book=book;S.ch=Math.max(1,Math.min(BMAP[book].ch,Number(chapter)||1));save();closeModal();const done=render();if(scroll)window.scrollTo({top:0,behavior:'instant'});return done}
 function shiftChapter(delta){const ix=BOOKS.findIndex(x=>x.id===S.book);let ch=S.ch+delta;let bix=ix;if(ch<1){bix=Math.max(0,ix-1);ch=BOOKS[bix].ch}else if(ch>BOOKS[ix].ch){bix=Math.min(BOOKS.length-1,ix+1);ch=1}navigate(BOOKS[bix].id,ch)}
 /* Book navigation follows the original repository's two-tab navigator:
-   Papan angka (native book picklist + chapter/verse keypad) and Daftar kitab
+   Papan angka (themed book picklist + chapter/verse keypad) and Daftar kitab
    (OT/NT book grid + chapter grid). No network fetch or reader rerender on
    number entry. Local reading data changes only after OK / chapter selection. */
 function bookPicker(){modal(T('navigation'),body=>{
@@ -2477,9 +2742,11 @@ function searchPicker(){modal(T('search'),body=>{
   output.replaceChildren();const needle=text.toLocaleLowerCase();let found=0,scanned=0,failures=0;
   function add(id,bid,ch,n,val,original=false){if(found>=200)return;if(original){if(!originalNeedleHit(val,needle))return}else if(!String(val).toLocaleLowerCase().includes(needle))return;
    const b=BMAP[bid];if(!b)return;
-   const button=rowButton('',()=>goVerse(bid,+ch,+n),'search-result');const h=elt('span','hit-head',`${bookName(b)} ${ch}:${n} · ${id==='ORIGINAL'?T('original'):VMAP[id]?.abbr||id}`);
+   const button=rowButton('',()=>goVerse(bid,+ch,+n),'search-result');
+   button.style.setProperty('--edition-tint',id==='ORIGINAL'?'var(--accent)':editionTint(id));
+   const h=elt('span','hit-head');h.append(elt('span','hit-reference',`${bookName(b)} ${ch}:${n}`),elt('span','hit-edition',id==='ORIGINAL'?T('original'):VMAP[id]?.abbr||id));
    const preview=original?(val||[]).filter(w=>[w.text,w.transliteration,w.gloss,w.strongs,w.parsing].some(z=>normalSearch(z).includes(normalSearch(needle)))).map(w=>`${w.text} (${w.transliteration||'—'}, ${w.strongs||'—'}): ${w.gloss||''}`).join(' · '):searchTextResult(val,needle);
-   button.append(h,document.createTextNode(preview));output.append(button);found++;
+   button.append(h,elt('span','hit-preview',preview));output.append(button);found++;
   }
   async function runOne(id,b,ch){if(cancelled||seq!==sequence)return;try{const r=id==='ORIGINAL'?await fetchInterlinear(b,ch):id==='NLT'?await fetchNlt(b,ch):id==='ESV'?await fetchEsv(b,ch):await fetchOpenChapter(id,b,ch);
    if(r?.ok)for(const [n,v] of r.m)add(id,b.id,ch,n,v,id==='ORIGINAL');else failures++;
@@ -3276,6 +3543,7 @@ function easterEggPicker(){modal('✦ Shalom!',body=>{
  })}
 
 function initHandlers(){
+  ibInitThemedSelects();
   document.addEventListener('pointerdown',textHighlightOutsidePointer,{capture:true,passive:true});
   document.addEventListener('selectionchange',syncTextHighlightSelection);
   document.addEventListener('selectionchange',recoverNativeTextHold);
