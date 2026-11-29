@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23201e19'/%3E%3Cpath d='M32 15C25 9 15 11 8 14v36c11-4 19-2 24 4 6-6 14-8 24-4V14C48 11 39 9 32 15Z' fill='none' stroke='%23e4b75a' stroke-width='3'/%3E%3Cpath d='M32 15v39m12-31v16m-8-8h16' stroke='%23e4b75a' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#aa873e"><meta name="description" content="Intermediate Bible — pembaca multi-versi, anotasi lokal, dan pencarian bahasa asli.">
-<title>Intermediate Bible — Reader v10.7 · Local + Cloud Optional</title>
+<title>Intermediate Bible — Reader v11 · Local + Cloud Optional</title>
 <style>
 :root{--bg:#fbfaf6;--panel:#fff;--raised:#f2eee6;--line:#ded8cc;--ink:#252018;--mute:#786f64;--accent:#9b762b;--soft:#f7edcf;--shadow:0 18px 55px rgba(30,25,17,.13);--fs:18px}
 html[data-theme=dark]{--bg:#13120f;--panel:#201e19;--raised:#29261f;--line:#3d382e;--ink:#ece5d7;--mute:#afa596;--accent:#e4b75a;--soft:#40341f;--shadow:0 18px 55px rgba(0,0,0,.38)}
@@ -847,6 +847,101 @@ html[data-theme="light"]{color-scheme:light}
  .ib-themed-select-item{min-height:48px}
 }
 
+
+/* v11 — universal study notes with native rich-text selection and optional references. */
+.note-format-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:8px 0 6px;padding:8px;border:1px solid var(--line);background:var(--raised);border-radius:10px}
+.note-format-toolbar .btn{min-width:36px;padding:7px 10px;font-size:13px;min-height:37px}
+.note-format-toolbar .note-format-italic{font-style:italic;font-family:Georgia,serif}
+.note-format-toolbar .note-format-bold{font-weight:850}
+.note-format-toolbar select{width:auto;flex:1 1 132px;min-width:100px;max-width:220px;padding:8px 10px;font-size:13px;min-height:37px}
+.note-format-toolbar .note-size-select{max-width:92px;flex:0 0 92px}
+.note-format-tip{margin:1px 0 9px;font-size:11px;color:var(--mute);line-height:1.4}
+.note-rich-input{font-size:var(--note-font-size,16px);font-family:var(--note-font-family,system-ui,sans-serif)}
+.note-rich-input [data-note-font],.note-content-reader [data-note-font]{font-family:var(--note-inline-font,inherit)}
+.note-rich-input [data-note-size],.note-content-reader [data-note-size]{font-size:var(--note-inline-size,inherit)}
+.note-content-reader{font-size:var(--note-font-size,15px);font-family:var(--note-font-family,system-ui,sans-serif)}
+.note-auto-ref[hidden]{display:none!important}
+.note-auto-ref{padding:11px 12px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel));border-radius:11px;margin:9px 0 13px;display:grid;gap:9px}
+.note-auto-ref strong{font-size:13px}
+.note-auto-ref .note-auto-items{display:flex;flex-wrap:wrap;gap:6px}
+.note-auto-ref .note-auto-chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;padding:6px 9px;border-radius:7px}
+.note-auto-ref .flex{gap:8px}
+.note-free-hint{font-size:12px;color:var(--mute);line-height:1.55;padding:8px 10px;border:1px dashed var(--line);border-radius:9px}
+.note-scripture-live{display:grid;gap:8px;margin:9px 0 15px}
+.note-scripture-live .note-scripture-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.note-scripture-live select{width:auto;max-width:225px;min-width:120px;font-size:12px;padding:8px}
+.note-scripture-live .note-scripture-results{display:grid;gap:6px}
+.note-scripture-live .note-scripture-item{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.note-scripture-live .note-scripture-item strong{font-size:11px;color:var(--accent)}
+.note-scripture-live .note-scripture-item p{white-space:pre-wrap;line-height:1.6;margin:5px 0;font-size:13px}
+@media(max-width:530px){.note-format-toolbar{gap:5px;padding:7px}.note-format-toolbar select{min-width:110px}.note-format-toolbar .note-size-select{min-width:80px;max-width:80px;flex-basis:80px}}
+
+/* v11.1 — bounded, scrollable note previews and in-swatch selection indicators.
+   Read view intentionally retains the complete note; only previews scroll. */
+.note-groups-modal .note-group-text{
+ max-height:132px;overflow-y:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+ padding:4px 8px 4px 2px;touch-action:pan-y;
+}
+.note-editor .manual-quote-preview>p,
+.note-editor .manual-quote-note-preview>p{
+ max-height:108px;overflow-y:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+ padding-inline-end:6px;touch-action:pan-y;
+}
+.note-editor .note-rich-input{max-height:min(34dvh,310px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+.note-editor .note-highlight-toolbar{display:grid;gap:8px;margin:12px 0 14px;align-items:start}
+.note-editor .note-highlight-title{display:block;color:var(--ink);font-size:13px;line-height:1.3;font-weight:760}
+.note-editor .note-ink-swatches{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.note-editor .note-swatch{display:grid;place-items:center;position:relative;padding:0;border-radius:9px;min-width:32px;width:32px;height:32px;min-height:32px;border:2px solid color-mix(in srgb,var(--line) 70%,transparent);font:900 20px/1 system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.note-editor .note-swatch.active{outline:none!important;border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:none}
+.note-editor .note-swatch.active .note-swatch-check{pointer-events:none;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.24))}
+.note-editor .note-other-colors{border:0;background:transparent;color:var(--accent);font:650 12px system-ui,sans-serif;padding:6px 3px;min-height:32px;cursor:pointer}
+.note-editor .note-other-colors:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note-editor .note-aux-color-input{position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;opacity:0!important;padding:0!important;border:0!important;pointer-events:none;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){.note-groups-modal .note-group-text{max-height:112px}.note-editor .note-rich-input{max-height:32dvh}}
+
+
+/* v11.2 — selected colours show only a checkmark inside their swatch. */
+#highlightTools #colorStrip .classic-mark-swatch,
+#highlightTools .highlight-swatches .text-color-choice,
+.text-selection-toolbar .text-color-choice,
+.note-editor .note-swatch,
+.modal .text-color-choice{position:relative;display:grid;place-items:center;box-shadow:none!important}
+#highlightTools #colorStrip .classic-mark-swatch.active,
+#highlightTools .highlight-swatches .text-color-choice.active,
+.text-selection-toolbar .text-color-choice.active,
+.note-editor .note-swatch.active,
+.modal .text-color-choice.active{
+ outline:none!important;outline-offset:0!important;
+ box-shadow:none!important;border-color:var(--line)!important;
+}
+.palette-swatch-check{font:900 23px/1 system-ui,sans-serif;pointer-events:none;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));}
+.note-editor .note-swatch.active{border-color:color-mix(in srgb,var(--line) 70%,transparent)!important;box-shadow:none!important}
+#highlightTools .classic-mark-wheel{display:none!important}
+#highlightTools .classic-mark-custom{border:0;background:transparent;color:var(--accent);font:700 12px system-ui,sans-serif;padding:4px 7px;white-space:nowrap}
+.text-selection-toolbar .color-wheel-visible,.text-highlight-advanced .color-wheel-visible,.modal .text-mark-color-wheel{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;clip-path:inset(50%)}
+.text-selection-toolbar .text-highlight-other-colors,.text-highlight-advanced .text-highlight-other-colors,.text-highlight-edit-other-colors{font:650 12px system-ui,sans-serif;border:0;background:transparent;color:var(--accent);padding:5px 8px;min-height:32px}
+
+/* v11.3 — contextual verse preview in Read Note (no navigation or note state changes). */
+.note-inline-ref{display:inline;vertical-align:baseline;padding:0 2px;margin:0 1px;border:0;border-bottom:1.5px dashed var(--accent);border-radius:3px;background:color-mix(in srgb,var(--accent) 11%,transparent);color:var(--accent);font:inherit;font-weight:650;text-align:inherit;line-height:inherit;cursor:pointer;text-decoration:none;white-space:normal;touch-action:manipulation}
+.note-inline-ref:hover,.note-inline-ref:focus-visible{background:color-mix(in srgb,var(--accent) 20%,transparent);outline-offset:2px}
+.note-inline-ref:active{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.note-verse-overlay{position:fixed;inset:0;z-index:170;display:flex;align-items:center;justify-content:center;padding:15px;background:rgba(0,0,0,.72);overscroll-behavior:contain}
+.note-verse-dialog{width:min(100%,590px);max-height:min(86dvh,800px);display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.note-verse-dialog-head{display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 16px}
+.note-verse-dialog-head strong{font-size:16px;color:var(--accent)}
+.note-verse-dialog-head button{flex:none;min-width:36px;min-height:36px}
+.note-verse-dialog-inner{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 18px}
+.note-verse-dialog-control{display:grid;gap:7px;margin-bottom:13px}
+.note-verse-dialog-control label{font-size:12px;color:var(--mute);font-weight:650}
+.note-verse-dialog-control select{width:100%;max-width:100%;min-height:42px}
+.note-verse-dialog-text{display:grid;gap:8px}
+.note-verse-dialog-text .note-scripture-item{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
+.note-verse-dialog-text .note-scripture-item strong{display:block;color:var(--accent);font-size:12px}
+.note-verse-dialog-text .note-scripture-item p{font:inherit;font-size:15px;line-height:1.7;margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-verse-dialog-text>.small{line-height:1.6}
+@media(max-width:600px){.note-verse-overlay{align-items:flex-end;padding:0}.note-verse-dialog{width:100%;max-height:86dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
 </style>
 </head>
 <body data-ui-revision="v10.13">
@@ -1091,6 +1186,26 @@ function toast(msg){document.querySelector('.toast')?.remove();const n=document.
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function elt(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=String(content);return e}
 function rowButton(label,click,css='btn'){const b=elt('button',css,label);b.type='button';b.addEventListener('click',click);return b}
+// A selected highlight colour is represented by a tick INSIDE its own swatch.
+// Never add a dedicated selected-colour box or selection outline.
+function ibMarkSwatch(button,selected,hex){
+ const active=!!selected;
+ button.classList.toggle('active',active);
+ button.setAttribute('aria-pressed',String(active));
+ button.querySelectorAll('.palette-swatch-check').forEach(el=>el.remove());
+ if(!active)return;
+ const rgb=/^#[0-9a-f]{6}$/i.test(hex||'')?[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255):[1,1,1];
+ const linear=rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+ const brightness=.2126*linear[0]+.7152*linear[1]+.0722*linear[2];
+ const tick=elt('span','palette-swatch-check','✓');
+ tick.style.color=brightness>.22?'#171717':'#fff';
+ tick.setAttribute('aria-hidden','true');button.append(tick);
+}
+function ibPaletteColors(colors,current){
+ const list=[...colors];
+ if(current&&!list.some(c=>c.toLowerCase()===current.toLowerCase()))list[list.length-1]=current;
+ return list;
+}
 /* A brief instruction is a one-tap ⓘ, not a permanent paragraph. */
 
 /* App-themed select controls. Android's native option dialog ignores the page's
@@ -1230,8 +1345,8 @@ function doVerseHighlight(k,n){const old=valueOf(k,'highlight');const next=old==
  recordChanged(k,'highlight',next);if(next)recordChanged(k,'highlightOpacity',S.highlightOpacity??20);patchHighlightDom(n);
 }
 function control(label,value,change,options){const wrap=elt('div');const l=elt('label','field',label);const el=options?elt('select','input'):elt('input','input');if(options){for(const [val,text] of options){const o=elt('option',null,text);o.value=val;el.append(o)}}el.value=value;el.onchange=()=>change(el.value);wrap.append(l,el);return wrap}
-function modal(title,fn){ibCloseSelectPopover(false);hideSelectionMenu();modalCleanup?.();modalCleanup=null;$('modalTitle').textContent=title;$('modalBody').classList.remove('search-modal-content');$('modalBody').replaceChildren();$('modal').classList.add('show');$('modal').setAttribute('aria-hidden','false');fn($('modalBody'));$('closeModal').focus()}
-function closeModal(){ibCloseSelectPopover(false);modalCleanup?.();modalCleanup=null;$('modal').classList.remove('show');$('modal').setAttribute('aria-hidden','true');$('modalBody').classList.remove('search-modal-content')}
+function modal(title,fn){closeNoteVersePopup();ibCloseSelectPopover(false);hideSelectionMenu();modalCleanup?.();modalCleanup=null;$('modalTitle').textContent=title;$('modalBody').classList.remove('search-modal-content');$('modalBody').replaceChildren();$('modal').classList.add('show');$('modal').setAttribute('aria-hidden','false');fn($('modalBody'));$('closeModal').focus()}
+function closeModal(){closeNoteVersePopup();ibCloseSelectPopover(false);modalCleanup?.();modalCleanup=null;$('modal').classList.remove('show');$('modal').setAttribute('aria-hidden','true');$('modalBody').classList.remove('search-modal-content')}
 /* Punctuation repair: preserve original fragment boundaries when given, do not insert whitespace in reference numbers or CJK.
    Raw verse content (including surrounding whitespace) is kept until all pieces have been assembled. */
 const CJK=/[\u2e80-\u9fff\uf900-\ufaff]/;
@@ -1484,16 +1599,32 @@ function updateChrome(){
  const strip=$('colorStrip');
  // The classic v10.1 palette: one horizontal row, no cards, no tab layout.
  strip.append(elt('span','classic-mark-label tiny muted',v9Text('Sorot:','Mark:','标记：')));
- const wheel=customColorInput(S.highlightColor,v=>{S.highlightColor=v;save();strip.querySelectorAll('.classic-mark-swatch').forEach(b=>b.classList.toggle('active',b.dataset.color?.toLowerCase()===v.toLowerCase()))});
+ const wheel=customColorInput(S.highlightColor,v=>{S.highlightColor=v;save();updateChrome()},true);
  wheel.classList.add('classic-mark-wheel');
- for(const c of COLORS){const n=rowButton(' ',()=>{S.highlightColor=c;save();updateChrome()},'sw classic-mark-swatch'+(S.highlightColor===c?' active':''));n.dataset.color=c;n.style.background=c;attachColorHold(n,wheel);strip.append(n)}
- strip.append(wheel);
+ for(const c of ibPaletteColors(COLORS,S.highlightColor)){
+  const n=rowButton('',()=>{S.highlightColor=n.dataset.color;save();updateChrome()},'sw classic-mark-swatch');
+  n.dataset.color=c;n.style.background=c;ibMarkSwatch(n,S.highlightColor.toLowerCase()===c.toLowerCase(),c);
+  attachColorHold(n,wheel);strip.append(n);
+ }
+ strip.append(rowButton('🎨',()=>wheel.click(),'classic-mark-custom'),wheel);
  strip.append(rowButton('ⓘ',()=>modal(v9Text('Cara menandai ayat','How to mark Scripture','标记经文的方法'),body=>{
    body.append(elt('p','small',v9Text('Ketuk warna palet lalu ketuk ayat sekali untuk menyorot seluruh ayat. Double-tap ayat untuk bookmark. Tahan teks ayat 0,5 detik, lalu geser pegangan seleksi bawaan untuk memilih frasa. Pilih warna untuk menandai, atau Hapus warna untuk unhighlight. Mode otomatis nonaktif setelah tindakan. Tahan warna untuk roda warna.','Choose a palette colour, then tap a verse once to highlight it. Double-tap a verse to bookmark it. Hold a word for 0.5 seconds, then drag the native selection handles to expand the phrase. Choose a colour to highlight or Unhighlight to remove it. The mode then turns off. Hold a colour to open the colour wheel.','选择调色盘中的颜色，然后单击经文标记整节；双击经文可添加书签。长按文字使用独立的文字标记工具栏。')));
    const advanced=elt('details','text-highlight-advanced');advanced.append(elt('summary',null,v9Text('Pengaturan Text Highlights (terpisah)','Text Highlights settings (separate)','文字标记设置（独立）')));
    const words=elt('section','highlight-subgroup palette-section');words.append(elt('strong','palette-heading',v9Text('Text Highlights · Stabilo teks','Text Highlights','文字标记')));
-   const textColors=elt('div','highlight-swatches'),textWheel=customColorInput(S.textMarkColor||TX_COLORS[0],v=>{S.textMarkColor=v;save();updateChrome()});
-   for(const c of TX_COLORS){const n=rowButton(' ',()=>{S.textMarkColor=c;save();updateChrome()},'text-color-choice'+(S.textMarkColor===c?' active':''));n.style.background=c;textColors.append(n);attachColorHold(n,textWheel)}textColors.append(textWheel);words.append(textColors);
+   const textColors=elt('div','highlight-swatches'),textWheel=customColorInput(S.textMarkColor||TX_COLORS[0],v=>{S.textMarkColor=v;save();paintChoices()},true);
+   const paintChoices=()=>{
+    const entries=[...textColors.querySelectorAll('.text-color-choice')];
+    if(!entries.some(b=>b.dataset.color.toLowerCase()===S.textMarkColor.toLowerCase())){
+     const slot=entries.at(-1);if(slot){slot.dataset.color=S.textMarkColor;slot.style.background=S.textMarkColor;}
+    }
+    entries.forEach(b=>ibMarkSwatch(b,b.dataset.color.toLowerCase()===S.textMarkColor.toLowerCase(),b.dataset.color));
+   };
+   for(const c of ibPaletteColors(TX_COLORS,S.textMarkColor)){
+    const n=rowButton('',()=>{S.textMarkColor=n.dataset.color;save();paintChoices()},'text-color-choice');n.dataset.color=c;n.style.background=c;
+    ibMarkSwatch(n,S.textMarkColor.toLowerCase()===c.toLowerCase(),c);textColors.append(n);attachColorHold(n,textWheel);
+   }
+   const otherText=rowButton('🎨',()=>textWheel.click(),'text-highlight-other-colors');
+   textColors.append(otherText,textWheel);words.append(textColors);
    const wordsTransparency=elt('details','palette-transparency');wordsTransparency.append(elt('summary',null,v9Text('Transparansi teks','Text transparency','文本透明度')),opacityControl(S.textMarkOpacity,v=>{S.textMarkOpacity=v;save()}));words.append(wordsTransparency);
    words.append(elt('p','tiny muted',v9Text('Tahan teks 0,5 detik, atur frasa dengan pegangan seleksi bawaan, lalu pilih warna atau Hapus warna. Mode otomatis berhenti.','Hold for 0.5 seconds, adjust the native selection handles, then highlight or remove colour. Text highlighting automatically turns off.','长按文本选择词语，再从工具栏选择颜色。')));
    advanced.append(words);body.append(advanced);
@@ -1997,7 +2128,12 @@ function showSelectionMenu(payload){
  menu.addEventListener('pointercancel',finishToolbarInteraction);
  const markText=v=>{const current=selectionPayload()||pickedText||payload;S.textMarkColor=v;save();preventVerseTapUntil=Date.now()+1000;hideSelectionMenu();textHoldGesture=null;saveTextMark({...current,id:randomId(),color:v,opacity:S.textMarkOpacity??72,createdAt:Date.now()});toast(v9Text('Stabilo teks disimpan; mode otomatis nonaktif','Text highlight saved; hold mode is now off','文字标记已保存，模式自动关闭'))};
  const wheel=customColorInput(S.textMarkColor||TX_COLORS[0],markText,true);
- for(const c of TX_COLORS){const btn=rowButton(' ',()=>markText(c),'text-color-choice');btn.style.background=c;attachColorHold(btn,wheel);menu.append(btn)}menu.append(wheel);
+ for(const c of ibPaletteColors(TX_COLORS,S.textMarkColor)){
+  const btn=rowButton('',()=>markText(btn.dataset.color),'text-color-choice');btn.dataset.color=c;btn.style.background=c;
+  ibMarkSwatch(btn,c.toLowerCase()===S.textMarkColor.toLowerCase(),c);
+  attachColorHold(btn,wheel);menu.append(btn);
+ }
+ const more=rowButton('🎨',()=>wheel.click(),'text-highlight-other-colors');menu.append(more,wheel);
  const erase=rowButton('⌫ '+v9Text('Hapus warna','Unhighlight','取消标记'),()=>{
   const current=selectionPayload()||pickedText||payload;
   // Clear the DOM selection before repainting marked text nodes.
@@ -2155,7 +2291,14 @@ function editTextMark(mark){
  modal(v9Text('Stabilo teks','Text highlight','文字标记'),body=>{
   body.append(elt('p','small muted',textQuoteDisplay(mark)));
   const row=elt('div','flex');let markOpacity=clampAlpha(mark.opacity,72);const choose=v=>{saveTextMark({...mark,color:v,opacity:markOpacity});closeModal()};const wheel=customColorInput(mark.color,choose,true);
-  for(const c of TX_COLORS){const btn=rowButton(' ',()=>choose(c),'note-swatch');btn.style.background=c;attachColorHold(btn,wheel);row.append(btn)}row.append(wheel);body.append(row);body.append(opacityControl(markOpacity,v=>{markOpacity=v;saveTextMark({...mark,opacity:v});}));
+  wheel.classList.add('text-mark-color-wheel');
+  for(const c of ibPaletteColors(TX_COLORS,mark.color)){
+   const btn=rowButton('',()=>choose(btn.dataset.color),'text-color-choice');btn.dataset.color=c;btn.style.background=c;
+   ibMarkSwatch(btn,c.toLowerCase()===(mark.color||'').toLowerCase(),c);
+   attachColorHold(btn,wheel);row.append(btn);
+  }
+  row.append(rowButton('🎨',()=>wheel.click(),'text-highlight-edit-other-colors'),wheel);
+  body.append(row);body.append(opacityControl(markOpacity,v=>{markOpacity=v;saveTextMark({...mark,opacity:v});}));
   body.append(rowButton(v9Text('Hapus stabilo teks','Remove highlight','删除文字标记'),()=>{deleteTextMark(mark);closeModal()},'btn warn'));
  });
 }
@@ -2273,26 +2416,60 @@ function swapVersion(id){modal('Ganti versi '+VMAP[id].abbr,body=>{const pos=S.c
 const v9Text=(id,en,zh)=>appLang()==='en'?en:appLang()==='zh'?zh:id;
 const noteGroupsFor=k=>(S.noteGroups||[]).filter(g=>g.refs?.includes(k));
 
+const NOTE_FONTS={
+ system:'system-ui, -apple-system, "Segoe UI", sans-serif',
+ georgia:'Georgia, "Times New Roman", serif',
+ times:'"Times New Roman", Times, serif',
+ arial:'Arial, Helvetica, sans-serif',
+ verdana:'Verdana, Geneva, sans-serif',
+ trebuchet:'"Trebuchet MS", Arial, sans-serif',
+ mono:'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+};
+const NOTE_FONT_OPTIONS=[['system','Default'],['georgia','Georgia'],['times','Times New Roman'],['arial','Arial'],['verdana','Verdana'],['trebuchet','Trebuchet'],['mono','Monospace']];
+function noteFontId(v){return Object.hasOwn(NOTE_FONTS,String(v||''))?String(v):'system'}
+function noteFontSize(v){const n=Number(v);return Number.isFinite(n)?Math.max(12,Math.min(36,Math.round(n))):16}
+function noteSetTypography(node,group){
+ node.style.setProperty('--note-font-family',NOTE_FONTS[noteFontId(group?.fontFamily)]);
+ node.style.setProperty('--note-font-size',noteFontSize(group?.fontSize)+'px');
+}
 function noteSafeRichHtml(input){
+ // Never trust stored/backed-up HTML; retain only known semantic tags and typed styling attributes.
  const t=document.createElement('template');t.innerHTML=String(input||'');
  const safe=(node)=>{
   if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.nodeValue);
   if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
-  if(['SCRIPT','STYLE','NOSCRIPT','IFRAME','OBJECT','SVG','IMG'].includes(node.tagName))return document.createDocumentFragment();
+  if(['SCRIPT','STYLE','NOSCRIPT','IFRAME','OBJECT','SVG','IMG','FORM','INPUT','BUTTON'].includes(node.tagName))return document.createDocumentFragment();
   if(node.tagName==='BR')return document.createElement('br');
   const frag=document.createDocumentFragment();for(const child of [...node.childNodes])frag.append(safe(child));
-  const ink=node.getAttribute('data-note-ink');
-  if(node.tagName==='SPAN'&&/^#[0-9a-fA-F]{6}$/.test(ink||'')){
-    const marked=document.createElement('span');marked.className='note-rich-mark';marked.dataset.noteInk=ink.toLowerCase();marked.style.setProperty('--note-ink',ink);marked.append(frag);return marked;
+  if(['STRONG','B','EM','I'].includes(node.tagName)){
+   const wrapper=document.createElement(['STRONG','B'].includes(node.tagName)?'strong':'em');wrapper.append(frag);return wrapper;
   }
-  if(['DIV','P','LI'].includes(node.tagName)){const wrap=document.createDocumentFragment();wrap.append(frag);wrap.append(document.createElement('br'));return wrap}
+  if(node.tagName==='SPAN'||node.tagName==='FONT'){
+   const ink=node.getAttribute('data-note-ink');
+   const font=node.getAttribute('data-note-font')||node.getAttribute('face');
+   const size=node.getAttribute('data-note-size');
+   const wrapper=document.createElement('span');let decorated=false;
+   if(/^#[0-9a-fA-F]{6}$/.test(ink||'')){
+    wrapper.className='note-rich-mark';wrapper.dataset.noteInk=ink.toLowerCase();wrapper.style.setProperty('--note-ink',ink);decorated=true;
+   }
+   if(font&&Object.hasOwn(NOTE_FONTS,font)){
+    wrapper.dataset.noteFont=font;wrapper.style.setProperty('--note-inline-font',NOTE_FONTS[font]);decorated=true;
+   }
+   if(size!==null&&/^\d{1,2}$/.test(size)){
+    const n=noteFontSize(size);wrapper.dataset.noteSize=String(n);wrapper.style.setProperty('--note-inline-size',n+'px');decorated=true;
+   }
+   if(decorated){wrapper.append(frag);return wrapper}
+  }
+  if(['DIV','P','LI','H1','H2','H3'].includes(node.tagName)){
+   const wrap=document.createDocumentFragment();wrap.append(frag);wrap.append(document.createElement('br'));return wrap;
+  }
   return frag;
  };
  const output=document.createElement('div');for(const n of [...t.content.childNodes])output.append(safe(n));
  return output.innerHTML;
 }
 function noteTextFromRich(node){return (node.innerText||node.textContent||'').replace(/\u00a0/g,' ').trim()}
-function noteRichDisplay(root,g){root.innerHTML=noteSafeRichHtml(g.noteHtml||'');if(!root.textContent.trim())root.textContent=g.text||''}
+function noteRichDisplay(root,g){root.innerHTML=noteSafeRichHtml(g.noteHtml||'');if(!root.textContent.trim())root.textContent=g.text||'';noteSetTypography(root,g)}
 function makeNoteIndicators(ref){
  const groups=noteGroupsFor(ref);
  if(!groups.length)return null;
@@ -2332,13 +2509,13 @@ function showNoteGroup(groupId,focusRef=null){
    const notePart=hasQuotes?elt('details','note-main-separate'):elt('section','note-main-separate');
    if(hasQuotes)notePart.append(elt('summary',null,v9Text('Catatan utama (terpisah dari catatan quote)','Main note (separate from quotation notes)','主笔记（与引文备注分开）')));
    else notePart.append(elt('div','note-reading-title',v9Text('Isi catatan','Note content','笔记内容')));
-   const noteReadable=elt('div','note-content-reader');noteRichDisplay(noteReadable,g);notePart.append(noteReadable);card.append(notePart);
+   const noteReadable=elt('div','note-content-reader');noteRichDisplay(noteReadable,g);noteLinkifyVerseReferences(noteReadable);notePart.append(noteReadable);card.append(notePart);
   }
   const linkedRefs=[...new Set(g.refs||[])].filter(k=>/^\w+\.\d+\.\d+$/.test(k)).sort(noteRefSort);
   const editionIds=[...new Set([...(g.versions||[]),...(g.snippets||[]).map(s=>s.version)])].filter(v=>VMAP[v]);
   const stored=(g.snippets||[]).filter(sn=>snippetRefs(sn).some(ref=>linkedRefs.includes(ref))&&editionIds.includes(sn.version)&&typeof sn.quote==='string'&&sn.quote.trim());
   let activeEdition=editionIds.find(v=>stored.some(sn=>sn.version===v))||editionIds[0]||S.cols[0];
-  if(editionIds.length){
+  if(stored.length&&editionIds.length){
    card.append(elt('div','note-reading-title',v9Text('Tampilkan terjemahan','Show translation','显示译本')));
    const tabs=elt('div','note-edition-summary note-read-filters');tabs.setAttribute('role','group');tabs.setAttribute('aria-label',v9Text('Filter kutipan menurut versi','Filter quotations by edition','按译本筛选引文'));
    const setEdition=id=>{activeEdition=id;for(const b of tabs.querySelectorAll('button')){const yes=b.dataset.edition===id;b.setAttribute('aria-pressed',String(yes))}renderReadingQuotes()};
@@ -2389,7 +2566,7 @@ function showNoteGroup(groupId,focusRef=null){
      q.append(rowButton(`${VMAP[sn.version]?.abbr||sn.version} · ${snippetLabel(sn)}`,()=>goVerse(bid,+ch,+n),'note-verse-link'));
      const scripture=elt('div','quote-actual-scripture');scripture.append(elt('p','small muted',v9Text('Memuat teks ayat…','Loading Scripture verses…','正在加载经文…')));q.append(scripture);
      if((sn.quote||'').trim()){const manual=elt('div','quote-manual-text');manual.append(elt('div','quote-scripture-heading',v9Text('Manual Quote','Manual quotation','手动引文')),elt('p','quote-scripture-text',sn.quote));q.append(manual)}
-     if((sn.note||'').trim()){const detail=elt('div','quote-specific-note');detail.append(elt('div','note-quote-comment-title',v9Text('Catatan kutipan','Quotation note','引文备注')),elt('p',null,sn.note));q.append(detail)}
+     if((sn.note||'').trim()){const detail=elt('div','quote-specific-note');detail.append(elt('div','note-quote-comment-title',v9Text('Catatan kutipan','Quotation note','引文备注')),elt('p',null,sn.note));noteLinkifyVerseReferences(detail.querySelector('p'));q.append(detail)}
      verseSection.append(q);
      void renderQuoteScripture(sn,scripture,token)
     }
@@ -2400,14 +2577,47 @@ function showNoteGroup(groupId,focusRef=null){
    if(!linkedRefs.length){verseSection.append(elt('p','small muted',v9Text('Belum ada ayat terkait.','No linked verses.','没有关联的经文。')));return}
    verseSection.append(elt('p','small muted',v9Text('Belum ada kutipan manual untuk versi ini. Tambahkan melalui Edit Catatan.','No manual quotation for this translation. Add one in Edit Note.','此译本尚无手动引文，请进入编辑笔记添加。')));
   }
-  if(editionIds.length){for(const b of card.querySelectorAll('.note-read-filters button'))b.setAttribute('aria-pressed',String(b.dataset.edition===activeEdition))}
-  renderReadingQuotes();
+  if(stored.length&&editionIds.length){for(const b of card.querySelectorAll('.note-read-filters button'))b.setAttribute('aria-pressed',String(b.dataset.edition===activeEdition))}
+  if(stored.length)renderReadingQuotes();
   card.append(elt('div','note-reading-title',v9Text('Referensi ayat','Verse references','经文位置')));
   const references=elt('div','note-ref-pills');
-  for(const range of compactRefRanges(linkedRefs)){const [book,ch,n]=range.first.split('.');references.append(rowButton(range.label,()=>goVerse(book,+ch,+n),'pill note-ref-link'))}
-  card.append(references);body.append(card);
+  for(const range of compactRefRanges(linkedRefs)){const refs=linkedRefs.filter(ref=>{const [book,ch,n]=ref.split('.');return book===range.book&&Number(ch)===Number(range.ch)&&Number(n)>=range.start&&Number(n)<=range.end});references.append(rowButton(range.label,e=>openNoteVersePopup(refs,range.label,e.currentTarget),'pill note-ref-link'))}
+  card.append(references);
+  if(!linkedRefs.length){card.append(elt('div','note-free-hint',v9Text('Belum ditautkan ke ayat.','Belum ada ayat terkait.','尚未关联经文。')))}
+  else{
+   const live=elt('section','note-scripture-live');
+   const head=elt('div','note-scripture-head');
+   head.append(elt('strong',null,v9Text('Ayat Alkitab (pilih versi saat membaca)','Bible text (choose a reading edition)','经文（阅读时选择译本）')));
+   const edition=elt('select','input');edition.setAttribute('aria-label',v9Text('Versi pembacaan ayat terkait','Bible edition for linked references','所引经文的译本'));
+   for(const ver of VERSIONS){const option=elt('option',null,ver.abbr+' · '+ver.name);option.value=ver.id;edition.append(option)}
+   edition.value=S.cols.find(id=>VMAP[id])||'BSB';head.append(edition);live.append(head);
+   const verses=elt('div','note-scripture-results');live.append(verses);
+   let shown=12,requestId=0;
+   const more=rowButton(v9Text('Tampilkan ayat berikutnya','Show more verses','显示更多经文'),()=>{shown+=12;loadLinkedVerses()},'btn');more.hidden=linkedRefs.length<=shown;
+   async function loadLinkedVerses(){
+    const request=++requestId,refs=linkedRefs.slice(0,shown),v=edition.value;
+    verses.replaceChildren(elt('p','small muted',v9Text('Memuat ayat…','Loading Scripture…','加载经文…')));
+    const chapterMap=new Map();
+    await Promise.all([...new Set(refs.map(r=>r.split('.').slice(0,2).join('.')))].map(async chapterKey=>{
+     const [bid,c]=chapterKey.split('.'),book=BMAP[bid];if(!book)return;
+     try{chapterMap.set(chapterKey,v==='ESV'?await fetchEsv(book,+c):v==='NLT'?await fetchNlt(book,+c):await fetchOpenChapter(v,book,+c))}
+     catch(e){chapterMap.set(chapterKey,{ok:false,error:String(e?.message||e)})}
+    }));
+    if(request!==requestId||!verses.isConnected)return;
+    verses.replaceChildren();
+    for(const ref of refs){const [bid,c,n]=ref.split('.'),item=elt('div','note-scripture-item');
+     item.append(elt('strong',null,noteRefLabel(ref)));
+     const data=chapterMap.get(bid+'.'+c),txt=data?.ok?data.m?.get(+n):null;
+     item.append(elt('p',txt?'': 'small muted',txt||v9Text('Teks ayat belum tersedia untuk versi ini.','Verse text unavailable for this edition.','此译本经文暂不可用。')));verses.append(item);
+    }
+    more.hidden=shown>=linkedRefs.length;
+   }
+   edition.addEventListener('change',()=>{shown=12;loadLinkedVerses()});
+   live.append(more);card.append(live);void loadLinkedVerses();
+  }
+  body.append(card);
   const buttons=elt('div','flex');
-  buttons.append(rowButton(v9Text('↗ Ayat pertama','↗ First linked verse','↗ 首个关联经节'),()=>goFirstRef(linkedRefs),'btn primary'));
+  if(linkedRefs.length)buttons.append(rowButton(v9Text('↗ Ayat pertama','↗ First linked verse','↗ 首个关联经节'),()=>goFirstRef(linkedRefs),'btn primary'));
   buttons.append(rowButton(v9Text('✎ Edit catatan','✎ Edit note','✎ 编辑笔记'),()=>{const [b,c,n]=(linkedRefs[0]||focusRef||keyOf(S.book,S.ch,1)).split('.');editNote(b,+c,+n,g.id)},'btn primary'));
   buttons.append(rowButton(v9Text('Semua catatan','All notes','所有笔记'),()=>notePicker(focusRef),'btn'));
   buttons.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus catatan ini dari semua ayat terkait?','Delete this note from every linked verse?','从所有相关经节中删除此笔记？')))return;deleteNoteGroup(g.id);closeModal();toast(v9Text('Catatan dihapus','Note deleted','笔记已删除'))},'btn warn'));
@@ -2455,6 +2665,139 @@ function parseNoteReferences(input,bid,ch){
  }
  return {refs:[...out].sort((a,b)=>{const x=a.split('.'),y=b.split('.');return BOOKS.findIndex(p=>p.id===x[0])-BOOKS.findIndex(p=>p.id===y[0])||Number(x[1])-Number(y[1])||Number(x[2])-Number(y[2])})};
 }
+
+/* Book names, common short names and USFM-style codes; never guess a book from bare numbers. */
+const NOTE_BOOK_ABBREVIATIONS={
+ 'kej':'kej','gen':'kej','kel':'kel','ex':'kel','im':'ima','lev':'ima',
+ 'maz':'mzm','mzm':'mzm','ps':'mzm','psa':'mzm','ams':'ams','prov':'ams',
+ 'yes':'yes','isa':'yes','yer':'yer','jer':'yer','mat':'mat','mt':'mat',
+ 'mrk':'mrk','mark':'mrk','mk':'mrk','luk':'luk','lk':'luk',
+ 'yoh':'yoh','yo':'yoh','joh':'yoh','jn':'yoh','john':'yoh','jhn':'yoh',
+ 'kis':'kis','act':'kis','acts':'kis','rm':'rom','rom':'rom',
+ '1kor':'1ko','1ko':'1ko','1cor':'1ko','1co':'1ko',
+ '2kor':'2ko','2ko':'2ko','2cor':'2ko','2co':'2ko',
+ 'gal':'gal','ef':'efe','eph':'efe','fil':'flp','php':'flp',
+ '1tes':'1te','2tes':'2te','1tim':'1ti','2tim':'2ti',
+ 'ibr':'ibr','heb':'ibr','yak':'yak','jas':'yak','james':'yak',
+ '1pet':'1pt','2pet':'2pt','1ptr':'1pt','2ptr':'2pt','1pe':'1pt','2pe':'2pt',
+ '1yoh':'1yo','2yoh':'2yo','3yoh':'3yo','1jn':'1yo','2jn':'2yo','3jn':'3yo',
+ 'wah':'wah','rev':'wah','why':'wah'
+};
+function noteNormalizedBook(name){return String(name||'').toLocaleLowerCase().replace(/[\s.·-]+/g,'')}
+const NOTE_BOOK_BY_ALIAS=(()=>{
+ const alias=new Map();for(const b of BOOKS){for(const name of [b.name,b.en,b.zh,b.id,b.usfm])alias.set(noteNormalizedBook(name),b)}
+ for(const [name,id] of Object.entries(NOTE_BOOK_ABBREVIATIONS)){if(BMAP[id])alias.set(noteNormalizedBook(name),BMAP[id])}
+ return alias;
+})();
+const NOTE_BOOK_PATTERN=(()=>{
+ const all=new Set([...BOOKS.flatMap(b=>[b.name,b.en,b.zh,b.id,b.usfm]),...Object.keys(NOTE_BOOK_ABBREVIATIONS),
+  '1 Kor','2 Kor','1 Cor','2 Cor','1 Yoh','2 Yoh','3 Yoh','1 Jn','2 Jn','3 Jn','1 Pet','2 Pet','1 Tes','2 Tes']);
+ const escapeRegExp=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const terms=[...all].filter(Boolean).sort((a,b)=>b.length-a.length).map(a=>a.trim().split(/\s+/).map(escapeRegExp).join('[\\s.·-]*'));
+ return new RegExp('(^|[^\\p{L}\\p{N}])('+terms.join('|')+')\\s*\\.?\\s*(\\d{1,3})\\s*[:.]\\s*(\\d{1,3})(?:\\s*[-–]\\s*(\\d{1,3}))?(?=$|[^\\p{L}\\p{N}])','giu');
+})();
+function noteReferenceMatches(input){
+ // Return both canonical references and offsets so Read Note can link the
+ // visible text without replacing Bold, Italic or font spans.
+ const found=[];const source=String(input||'').replace(/\u00a0/g,' ');
+ NOTE_BOOK_PATTERN.lastIndex=0;let match;
+ while((match=NOTE_BOOK_PATTERN.exec(source))!==null){
+  const book=NOTE_BOOK_BY_ALIAS.get(noteNormalizedBook(match[2]));if(!book)continue;
+  const chapter=+match[3],start=+match[4],end=+(match[5]||match[4]);
+  if(chapter<1||chapter>book.ch||start<1||end<start||end-start>35)continue;
+  const idx=BOOKS.indexOf(book),max=KJV_VERSES_BY_BOOK[idx]?.[chapter-1]||176;
+  if(end>max)continue;
+  const refs=Array.from({length:end-start+1},(_,i)=>keyOf(book.id,chapter,start+i));
+  const id=book.id+'.'+chapter+'.'+start+'-'+end;
+  found.push({id,refs,label:`${bookName(book)} ${chapter}:${start}${end>start?'–'+end:''}`,start:match.index+(match[1]||'').length,end:match.index+match[0].length});
+ }
+ return found;
+}
+function noteDetectReferences(input){
+ const found=new Map();
+ for(const {id,refs,label} of noteReferenceMatches(input))found.set(id,{id,refs,label});
+ return [...found.values()];
+}
+function noteLinkifyVerseReferences(root){
+ if(!root)return 0;
+ // Build runs of text nodes, allowing a reference to span formatted fragments,
+ // e.g. <strong>Yohanes</strong> <em>3:16</em>. BR is a hard boundary.
+ const runs=[];let run=[];
+ const flush=()=>{if(run.length){runs.push(run);run=[]}};
+ const walk=node=>{
+  if(node.nodeType===Node.TEXT_NODE){if(node.nodeValue)run.push(node);return}
+  if(node.nodeType!==Node.ELEMENT_NODE)return;
+  if(node.tagName==='BR'||node.tagName==='BUTTON'||node.tagName==='A'){flush();return}
+  for(const child of [...node.childNodes])walk(child);
+ };
+ for(const child of [...root.childNodes])walk(child);flush();
+ let count=0;
+ for(const nodes of runs){
+  const offsets=[];let plain='';
+  for(const node of nodes){offsets.push({node,start:plain.length,end:plain.length+node.nodeValue.length});plain+=node.nodeValue}
+  const matches=noteReferenceMatches(plain);
+  const position=offset=>{const entry=offsets.find(o=>offset>=o.start&&offset<o.end)||offsets.at(-1);return {node:entry.node,offset:offset-entry.start}};
+  // Reverse order keeps earlier text-node offsets stable after splitting.
+  for(const ref of matches.reverse()){
+   const begin=position(ref.start),finish=position(ref.end-1);
+   if(!begin||!finish)continue;
+   const range=document.createRange();range.setStart(begin.node,begin.offset);range.setEnd(finish.node,finish.offset+1);
+   const button=elt('button','note-inline-ref');button.type='button';button.title=v9Text('Tampilkan teks ayat','Show Bible verse','查看经文');button.setAttribute('aria-label',v9Text('Tampilkan ','Show ','查看')+ref.label);
+   button.append(range.extractContents());range.insertNode(button);
+   button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();openNoteVersePopup(ref.refs,ref.label,button)});
+   count++;
+  }
+ }
+ return count;
+}
+let noteVersePopupClose=null;
+function closeNoteVersePopup(){if(noteVersePopupClose)noteVersePopupClose()}
+function openNoteVersePopup(refs,label,trigger=null){
+ const valid=[...new Set((refs||[]).filter(ref=>{const [bid,ch,n]=String(ref).split('.');return !!BMAP[bid]&&Number(ch)>0&&Number(ch)<=BMAP[bid].ch&&Number(n)>0&&Number(n)<=200}))];
+ if(!valid.length)return;
+ closeNoteVersePopup();
+ const overlay=elt('div','note-verse-overlay');
+ const dialog=elt('section','note-verse-dialog');dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label',label);
+ const header=elt('div','note-verse-dialog-head');header.append(elt('strong',null,label));
+ const dismiss=()=>{document.removeEventListener('keydown',onPopupKey,true);overlay.remove();if(noteVersePopupClose===dismiss)noteVersePopupClose=null;if(trigger?.isConnected)trigger.focus({preventScroll:true})};
+ noteVersePopupClose=dismiss;
+ const close=rowButton('✕',dismiss,'ic');close.setAttribute('aria-label',v9Text('Tutup popup ayat','Close verse popup','关闭经文窗口'));header.append(close);dialog.append(header);
+ const inner=elt('div','note-verse-dialog-inner');
+ const control=elt('div','note-verse-dialog-control');const versionLabel=elt('label',null,v9Text('Terjemahan Alkitab','Bible translation','圣经译本'));const id='note-verse-popup-edition';versionLabel.htmlFor=id;
+ const edition=elt('select','input');edition.id=id;edition.setAttribute('aria-label',versionLabel.textContent);
+ for(const v of VERSIONS){const opt=elt('option',null,v.abbr+' · '+v.name);opt.value=v.id;edition.append(opt)}
+ edition.value=S.cols.find(v=>VMAP[v])||'BSB';control.append(versionLabel,edition);
+ const content=elt('div','note-verse-dialog-text');content.setAttribute('aria-live','polite');
+ inner.append(control,content);dialog.append(inner);overlay.append(dialog);document.body.append(overlay);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
+ function onPopupKey(e){
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dismiss();return}
+  if(e.key!=='Tab')return;
+  const items=[...dialog.querySelectorAll('button:not(:disabled),select:not(:disabled)')];const first=items[0],last=items.at(-1);
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}
+ }
+ document.addEventListener('keydown',onPopupKey,true);
+ let request=0;
+ const load=async()=>{
+  const token=++request,v=edition.value;
+  content.replaceChildren(elt('p','small muted',v9Text('Memuat teks ayat…','Loading Bible verses…','正在加载经文…')));
+  const chapters=[...new Set(valid.map(r=>r.split('.').slice(0,2).join('.')))];const results=new Map();
+  await Promise.all(chapters.map(async k=>{
+   const [bid,ch]=k.split('.'),book=BMAP[bid];
+   try{results.set(k,v==='ESV'?await fetchEsv(book,+ch):v==='NLT'?await fetchNlt(book,+ch):await fetchOpenChapter(v,book,+ch))}
+   catch(e){results.set(k,{ok:false,error:String(e?.message||e),m:new Map()})}
+  }));
+  if(token!==request||!overlay.isConnected)return;
+  content.replaceChildren();
+  for(const ref of valid){const [bid,ch,n]=ref.split('.'),result=results.get(bid+'.'+ch),verse=result?.ok?result.m?.get(+n):null;
+   const item=elt('div','note-scripture-item');item.append(elt('strong',null,noteRefLabel(ref)));
+   item.append(elt('p',verse?'':'small muted',typeof verse==='string'&&verse.trim()?verse:(result?.ok?v9Text('Ayat tidak tersedia dalam terjemahan ini.','Verse unavailable in this translation.','此译本暂无该节文本。'):v9Text('Ayat gagal dimuat. Periksa jaringan atau pilih terjemahan lain.','Could not load verse. Check connection or select another translation.','无法加载经文，请检查网络或更换译本。'))));
+   content.append(item);
+  }
+ };
+ edition.addEventListener('change',load);close.focus({preventScroll:true});void load();
+}
 function snippetRefs(sn){
  const values=Array.isArray(sn?.refs)&&sn.refs.length?sn.refs:[sn?.ref];
  return [...new Set(values.filter(r=>typeof r==='string'&&/^\w+\.\d+\.\d+$/.test(r)))];
@@ -2462,9 +2805,10 @@ function snippetRefs(sn){
 function snippetLabel(sn){
  return compactRefRanges(snippetRefs(sn).sort(noteRefSort)).map(r=>r.label).join('; ')||noteRefLabel(sn.ref);
 }
-function saveNoteGroup(groupId,text,color,refs,snippets=null,opacity=null,editionIds=null,noteHtml=null){
- if(!refs.length||(!text.trim()&&!(Array.isArray(snippets)&&snippets.some(q=>q?.quote?.trim()&&snippetRefs(q).some(ref=>refs.includes(ref))))))throw new Error('Pilih minimal satu ayat dan tulis catatan atau ambil kutipannya');
- const old=(S.noteGroups||[]).find(g=>g.id===groupId),priorRefs=[...(old?.refs||[])],next={id:old?.id||randomId(),text:text.trim(),noteHtml:noteSafeRichHtml(noteHtml??old?.noteHtml??''),color,opacity:clampAlpha(opacity,old?.opacity??22),refs:[...new Set(refs)],snippets:(Array.isArray(snippets)?snippets:[...(old?.snippets||[])]).filter(sn=>sn&&snippetRefs(sn).some(ref=>refs.includes(ref))&&sn.version&&sn.quote&&(!Array.isArray(editionIds)||editionIds.includes(sn.version))).map(sn=>{const linked=snippetRefs(sn).filter(ref=>refs.includes(ref)).sort(noteRefSort);return {...sn,ref:linked[0],refs:linked}}),versions:[...new Set((Array.isArray(editionIds)?editionIds:(old?.versions||old?.snippets?.map(s=>s.version)||[])).filter(id=>typeof id==='string'&&VMAP[id]))],createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
+function saveNoteGroup(groupId,text,color,refs,snippets=null,opacity=null,editionIds=null,noteHtml=null,typography=null){
+ // A note can be completely standalone. References are canonical and independent of translations.
+ if(!text.trim()&&!(Array.isArray(snippets)&&snippets.some(q=>q?.quote?.trim()&&snippetRefs(q).some(ref=>refs.includes(ref)))))throw new Error('Tulis catatan atau kutipan sebelum menyimpan');
+ const old=(S.noteGroups||[]).find(g=>g.id===groupId),priorRefs=[...(old?.refs||[])],next={id:old?.id||randomId(),text:text.trim(),noteHtml:noteSafeRichHtml(noteHtml??old?.noteHtml??''),fontFamily:noteFontId(typography?.fontFamily??old?.fontFamily),fontSize:noteFontSize(typography?.fontSize??old?.fontSize),color,opacity:clampAlpha(opacity,old?.opacity??22),refs:[...new Set(refs)],snippets:(Array.isArray(snippets)?snippets:[...(old?.snippets||[])]).filter(sn=>sn&&snippetRefs(sn).some(ref=>refs.includes(ref))&&sn.version&&sn.quote&&(!Array.isArray(editionIds)||editionIds.includes(sn.version))).map(sn=>{const linked=snippetRefs(sn).filter(ref=>refs.includes(ref)).sort(noteRefSort);return {...sn,ref:linked[0],refs:linked}}),versions:[...new Set((Array.isArray(editionIds)?editionIds:(old?.versions||old?.snippets?.map(s=>s.version)||[])).filter(id=>typeof id==='string'&&VMAP[id]))],createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
  if(old)Object.assign(old,next);else S.noteGroups.push(next);
  save();patchNoteReferences([...priorRefs,...next.refs]);return next;
 }
@@ -2474,29 +2818,83 @@ function notePicker(focusRef=null){
  if(typeof focusRef!=='string'||!/^\w+\.\d+\.\d+$/.test(focusRef))focusRef=null;
  modal(appLang()==='en'?'Study notes':appLang()==='zh'?'研经笔记':'Catatan dan anotasi',body=>{
  body.classList.add('note-groups-modal');
- const tools=elt('div','flex');tools.append(rowButton(v9Text('＋ Catatan baru','＋ New note','＋ 新笔记'),()=>{const [book,ch,n]=(focusRef||keyOf(S.book,S.ch,1)).split('.');editNote(book,+ch,+n)},'btn primary'),rowButton(v9Text('Ekspor data','Export data','导出数据'),exportBackup));body.append(tools);
+ const tools=elt('div','flex');tools.append(
+  rowButton(v9Text('＋ Catatan baru','＋ New note','＋ 新建笔记'),()=>{
+   const [book,ch,n]=(focusRef||keyOf(S.book,S.ch,1)).split('.');
+   // From Notes: start with no verse. From a specific verse: link that verse.
+   editNote(book,+ch,+n,null,null,!focusRef);
+  },'btn primary'),
+  rowButton(v9Text('Ekspor data','Export data','导出数据'),exportBackup));body.append(tools);
  const groups=[...(S.noteGroups||[])].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
  const mediaOnly=Object.entries(S.records||{}).filter(([key,r])=>r.media?.value?.length&&!groups.some(g=>g.refs?.includes(key)));
- if(!groups.length&&!mediaOnly.length){body.append(elt('p','small muted',v9Text('Belum ada catatan. Tulis sekali untuk beberapa ayat dari pasal atau kitab berbeda.','No notes yet. One note can link verses from different chapters or books.','暂无笔记。一条笔记可以关联不同章节或书卷的多节经文。')));return}
+ if(!groups.length&&!mediaOnly.length){body.append(elt('p','small muted',v9Text('Belum ada catatan. Buat catatan baru, lalu tambahkan ayat jika diperlukan.','No notes yet. Create a note, then link verses when needed.','暂无笔记。可以创建独立笔记或关联任何经文。')));return}
  body.append(elt('p','caps',`${groups.length} catatan · ${groups.reduce((n,g)=>n+g.refs.length,0)} tautan ayat`));
  for(const g of groups){const card=elt('article','notecard note-group-card');card.style.setProperty('--note-accent',g.color||COLORS[0]);card.style.setProperty('--note-wash',`color-mix(in srgb, ${g.color||COLORS[0]} ${clampAlpha(g.opacity,22)}%,var(--panel))`);
   if(focusRef&&g.refs.includes(focusRef))card.classList.add('note-group-focused');
-  const header=elt('div','note-group-top');header.append(elt('strong',null,`${g.refs.length} ${v9Text('ayat terhubung','linked verses','节已关联')}`));const color=elt('span','note-color-sample');color.style.background=g.color||COLORS[0];header.append(color);card.append(header);
+  const header=elt('div','note-group-top');header.append(elt('strong',null,g.refs.length?`${g.refs.length} ${v9Text('ayat terhubung','linked verses','节已关联')}`:v9Text('Tanpa ayat terkait','No verse linked','未关联经文')));const color=elt('span','note-color-sample');color.style.background=g.color||COLORS[0];header.append(color);card.append(header);
   const description=elt('p','note-group-text',g.text||v9Text('Catatan berisi kutipan ayat','Quotation-only note','仅包含引文的笔记'));card.append(description);if((g.versions||[]).length){const ed=elt('div','note-edition-summary');for(const id of g.versions)if(VMAP[id])ed.append(elt('span',null,VMAP[id].abbr));card.append(ed)}for(const sn of (g.snippets||[]).slice(0,2)){card.append(elt('p','small muted',`${VMAP[sn.version]?.abbr||sn.version} · ${snippetLabel(sn)} · “${sn.quote.slice(0,110)}”`))}
   const refs=elt('div','note-ref-pills');for(const range of compactRefRanges(g.refs)){const [bid,ch,n]=range.first.split('.');refs.append(rowButton(range.label,async()=>{await goVerse(bid,+ch,+n)},'pill note-ref-link'))}card.append(refs);
-  const actions=elt('div','flex');actions.append(rowButton(v9Text('Baca','Read','阅读'),()=>showNoteGroup(g.id,focusRef),'btn'));actions.append(rowButton(v9Text('↗ Ayat pertama','↗ First verse','↗ 首节'),()=>goFirstRef(g.refs),'btn')); actions.append(rowButton(v9Text('✎ Edit','✎ Edit','✎ 编辑'),()=>{const first=g.refs[0]?.split('.')||[S.book,S.ch,1];editNote(first[0],+first[1],+first[2],g.id)}));actions.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus satu catatan ini dari semua ayat terkait?','Delete this note from all its verses?','从所有关联经节中删除此笔记？')))return;deleteNoteGroup(g.id);notePicker(focusRef)},'btn warn'));card.append(actions);body.append(card);
+  const actions=elt('div','flex');actions.append(rowButton(v9Text('Baca','Read','阅读'),()=>showNoteGroup(g.id,focusRef),'btn'));if(g.refs.length)actions.append(rowButton(v9Text('↗ Ayat pertama','↗ First verse','↗ 首节'),()=>goFirstRef(g.refs),'btn')); actions.append(rowButton(v9Text('✎ Edit','✎ Edit','✎ 编辑'),()=>{const first=g.refs[0]?.split('.')||[S.book,S.ch,1];editNote(first[0],+first[1],+first[2],g.id)}));actions.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus satu catatan ini dari semua ayat terkait?','Delete this note from all its verses?','从所有关联经节中删除此笔记？')))return;deleteNoteGroup(g.id);notePicker(focusRef)},'btn warn'));card.append(actions);body.append(card);
  }
  for(const [key,r] of mediaOnly){const [bid,ch,n]=key.split('.');const card=elt('article','notecard note-group-card');card.append(elt('strong',null,`📎 Lampiran tanpa catatan · ${noteRefLabel(key)}`));card.append(elt('p','small muted',`${r.media.value.length} file tersimpan pada ayat ini`));card.append(rowButton('Buka / edit lampiran',()=>editNote(bid,+ch,+n),'btn'));body.append(card)}
  })}
-function editNote(bid,ch,n,groupId=null,pendingSnippet=null){
+function editNote(bid,ch,n,groupId=null,pendingSnippet=null,startWithoutVerse=false){
  const group=(S.noteGroups||[]).find(g=>g.id===groupId);
  modal(group?v9Text('Edit satu catatan','Edit one note','编辑一条笔记'):v9Text('Buat catatan','New note','新建笔记'),body=>{
   body.classList.add('note-editor');
-  body.append(quickHelp('Tulis catatan, pilih kata untuk stabilo di dalam catatan, lalu tentukan terjemahan, kitab, pasal, dan beberapa ayat pada pemilih di bawah.','Write a note, highlight words inside it, then pick translations, books, chapters and verses in one selector below.','先写笔记，可标记笔记中的文字；然后在下方选择译本、书卷、章节与经文。'));
+  body.append(quickHelp('Tulis catatan dengan atau tanpa ayat. Pilih teks untuk Bold, Italic, font dan ukuran. Saat mengetik Yohanes 3:16, aplikasi menawarkan tautan ayat.','Write notes with or without verse links. Select text to format it. Typing John 3:16 offers to link that verse.','可创建独立笔记或关联经文，选中文本进行格式设置；输入约翰福音 3:16 可提示关联。'));
   const note=elt('div','note-rich-input');note.setAttribute('contenteditable','true');note.setAttribute('role','textbox');note.setAttribute('aria-multiline','true');note.setAttribute('data-placeholder',v9Text('Tulis satu catatan untuk seluruh ayat yang dipilih…','Write one note for all selected verses…','为选中的经文写一条笔记…'));
   note.setAttribute('aria-label',v9Text('Isi catatan','Note text','笔记内容'));noteRichDisplay(note,group||{text:''});
   body.append(elt('label','field',v9Text('Isi catatan','Note text','笔记内容')),note);
+  let baseFont=noteFontId(group?.fontFamily),baseSize=noteFontSize(group?.fontSize);
+  let formatRange=null;
+  const captureFormatRange=()=>{const sel=window.getSelection();if(sel?.rangeCount&&!sel.isCollapsed){const r=sel.getRangeAt(0);if(note.contains(r.commonAncestorContainer))formatRange=r.cloneRange()}};
+  const restoreFormatRange=()=>{
+   const sel=window.getSelection();if(sel?.rangeCount&&!sel.isCollapsed&&note.contains(sel.getRangeAt(0).commonAncestorContainer))return sel.getRangeAt(0).cloneRange();
+   if(formatRange&&!formatRange.collapsed&&note.contains(formatRange.commonAncestorContainer)){
+    const r=formatRange.cloneRange();note.focus();sel.removeAllRanges();sel.addRange(r);return r;
+   }
+   note.focus();return null;
+  };
+  note.addEventListener('mouseup',captureFormatRange);note.addEventListener('keyup',captureFormatRange);
+  note.addEventListener('touchend',()=>setTimeout(captureFormatRange,100));
+  note.addEventListener('input',()=>{formatRange=null});
+  const onNoteSelectionChange=()=>{
+   const sel=window.getSelection();
+   if(!sel?.rangeCount){if(document.activeElement===note)formatRange=null;return}
+   if(sel.isCollapsed&&note.contains(sel.anchorNode)){formatRange=null;return}
+   captureFormatRange();
+  };
+  document.addEventListener('selectionchange',onNoteSelectionChange);
+  modalCleanup=((prior)=>()=>{document.removeEventListener('selectionchange',onNoteSelectionChange);prior?.()})(modalCleanup);
+  const formatBar=elt('div','note-format-toolbar');formatBar.setAttribute('role','toolbar');formatBar.setAttribute('aria-label',v9Text('Pemformatan teks catatan','Note text formatting','笔记文字格式'));
+  const textCommand=(command)=>{restoreFormatRange();document.execCommand(command,false,null);captureFormatRange();note.focus()};
+  const bold=rowButton('B',()=>textCommand('bold'),'btn note-format-bold'),italic=rowButton('I',()=>textCommand('italic'),'btn note-format-italic');
+  bold.title=v9Text('Tebal (Ctrl+B)','Bold (Ctrl+B)','加粗');italic.title=v9Text('Miring (Ctrl+I)','Italic (Ctrl+I)','斜体');
+  for(const button of [bold,italic])button.addEventListener('mousedown',e=>e.preventDefault());
+  formatBar.append(bold,italic);
+  const applyInline=(type,value)=>{
+   const r=restoreFormatRange();if(!r||r.collapsed)return false;
+   const wrapper=elt('span');
+   if(type==='font'){wrapper.dataset.noteFont=value;wrapper.style.setProperty('--note-inline-font',NOTE_FONTS[value])}
+   else{wrapper.dataset.noteSize=String(value);wrapper.style.setProperty('--note-inline-size',value+'px')}
+   wrapper.append(r.extractContents());r.insertNode(wrapper);
+   const sel=window.getSelection(),selection=document.createRange();selection.selectNodeContents(wrapper);sel.removeAllRanges();sel.addRange(selection);formatRange=selection.cloneRange();
+   return true;
+  };
+  const font=elt('select','input');font.setAttribute('aria-label',v9Text('Jenis font','Font family','字体'));
+  for(const [id,name] of NOTE_FONT_OPTIONS){const op=elt('option',null,name);op.value=id;font.append(op)}font.value=baseFont;
+  font.addEventListener('change',()=>{const value=noteFontId(font.value);if(!applyInline('font',value)){baseFont=value;note.style.setProperty('--note-font-family',NOTE_FONTS[value])}});
+  formatBar.append(font);
+  const size=elt('select','input note-size-select');size.setAttribute('aria-label',v9Text('Ukuran huruf','Font size','字号'));
+  for(const px of [12,14,16,18,20,22,24,28,32,36]){const op=elt('option',null,px+'px');op.value=String(px);size.append(op)}
+  size.value=String(baseSize);if(size.selectedIndex<0){const op=elt('option',null,baseSize+'px');op.value=String(baseSize);size.append(op);size.value=String(baseSize)}
+  size.addEventListener('change',()=>{const value=noteFontSize(size.value);if(!applyInline('size',value)){baseSize=value;note.style.setProperty('--note-font-size',value+'px')}});
+  formatBar.append(size);body.append(formatBar,elt('p','note-format-tip',v9Text('Pilih teks untuk memformat bagian tertentu. Tanpa seleksi, pilihan font/ukuran berlaku untuk seluruh catatan.','Select text to format a passage; without a selection, font and size affect the whole note.','选中文本可局部设置字体；未选择时应用于整篇笔记。')));
   const noteInkBar=elt('div','note-highlight-toolbar');
+  noteInkBar.append(elt('strong','note-highlight-title',v9Text('Text Highlight · Stabilo teks','Text Highlight · Mark note text','文字高亮 · 笔记标记')));
+  const inkSwatches=elt('div','note-ink-swatches');inkSwatches.setAttribute('role','group');
+  inkSwatches.setAttribute('aria-label',v9Text('Pilih warna stabilo catatan','Note highlight colours','笔记高亮颜色'));
   let inkRange=null;
   const captureInkSelection=()=>{const sel=window.getSelection();if(sel&&!sel.isCollapsed&&sel.rangeCount){const range=sel.getRangeAt(0);if(note.contains(range.commonAncestorContainer))inkRange=range.cloneRange()}};
   note.addEventListener('mouseup',captureInkSelection);note.addEventListener('keyup',captureInkSelection);note.addEventListener('touchend',()=>setTimeout(captureInkSelection,90));
@@ -2505,36 +2903,78 @@ function editNote(bid,ch,n,groupId=null,pendingSnippet=null){
    try{const r=inkRange.cloneRange();const mark=document.createElement('span');mark.className='note-rich-mark';mark.dataset.noteInk=hex;mark.style.setProperty('--note-ink',hex);mark.append(r.extractContents());r.insertNode(mark);inkRange=null;note.normalize();note.focus();window.getSelection()?.removeAllRanges()}
    catch(e){toast(v9Text('Pilih teks dalam satu paragraf','Select text within one paragraph','请在同一段落中选择文字'))}
   };
-  const noteInks=['#f3ce61','#b3e1b0','#acd7f5','#eaa9b5','#cbb7ef'];const inkWheel=customColorInput(noteInks[0],setNoteInk,true);
-  for(const c of noteInks){const sw=rowButton(' ',()=>setNoteInk(c),'note-swatch');sw.style.background=c;sw.title=v9Text('Stabilo teks yang dipilih','Highlight selected note text','标记所选文字');attachColorHold(sw,inkWheel);noteInkBar.append(sw)}noteInkBar.append(inkWheel);
-  body.append(noteInkBar);
+  // A checkmark lives inside the chosen colour. The native colour picker is
+  // still available via long-press or the text action, but is not an extra swatch.
+  const setCheckedSwatch=(sw,chosen,hex)=>{
+   sw.classList.toggle('active',chosen);sw.setAttribute('aria-pressed',String(chosen));
+   sw.replaceChildren();
+   if(chosen){
+    const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+    const lum=rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+    const brightness=.2126*lum[0]+.7152*lum[1]+.0722*lum[2];
+    const tick=elt('span','note-swatch-check','✓');tick.style.color=brightness>.22?'#171717':'#fff';
+    sw.append(tick);
+   }
+  };
+  const noteInks=['#f3ce61','#b3e1b0','#acd7f5','#eaa9b5','#cbb7ef'];
+  let chosenInk=noteInks[0],customInkSlot=null;
+  const refreshInkSwatches=()=>inkSwatches.querySelectorAll('.note-swatch').forEach(sw=>setCheckedSwatch(sw,sw.dataset.color.toLowerCase()===chosenInk.toLowerCase(),sw.dataset.color));
+  const chooseInk=v=>{chosenInk=v;refreshInkSwatches();setNoteInk(v)};
+  const inkWheel=customColorInput(chosenInk,v=>{
+   // Custom shades use the swatch that was long-pressed, not a new box at right.
+   const sw=customInkSlot||inkSwatches.querySelector('.note-swatch.active')||inkSwatches.querySelector('.note-swatch');
+   if(sw){sw.dataset.color=v;sw.style.background=v}
+   chooseInk(v);
+  },true);inkWheel.classList.add('note-aux-color-input');
+  for(const c of noteInks){
+   const sw=rowButton('',()=>chooseInk(sw.dataset.color),'note-swatch');sw.dataset.color=c;sw.style.background=c;
+   sw.title=v9Text('Stabilo teks yang dipilih · tahan untuk warna lain','Highlight selected words · hold for another colour','标记文字 · 长按选其他颜色');
+   sw.setAttribute('aria-label',v9Text('Warna stabilo ','Highlight colour ','高亮颜色 ')+c);
+   sw.addEventListener('pointerdown',()=>{customInkSlot=sw});sw.addEventListener('contextmenu',()=>{customInkSlot=sw});
+   attachColorHold(sw,inkWheel);inkSwatches.append(sw);
+  }
+  refreshInkSwatches();
+  const moreInk=rowButton(v9Text('🎨 Lainnya','🎨 More colours','🎨 更多颜色'),()=>{customInkSlot=inkSwatches.querySelector('.note-swatch.active');inkWheel.click()},'note-other-colors');
+  inkSwatches.append(moreInk,inkWheel);noteInkBar.append(inkSwatches);body.append(noteInkBar);
   const colorSelect=elt('div','note-color-swatches');let color=group?.color||COLORS[2],noteOpacity=clampAlpha(group?.opacity,22);
   const colors=[...COLORS,'#f9b875','#a3dccf','#d5c4f5','#c6cbd2'];
-  const refreshSwatches=()=>colorSelect.querySelectorAll('button').forEach(btn=>btn.classList.toggle('active',btn.dataset.color.toLowerCase()===color.toLowerCase()));
-  const chooseColor=v=>{color=v;custom.value=v;noteColorDot.style.background=v;refreshSwatches()};const custom=customColorInput(color,chooseColor);
-  for(const c of colors){const btn=rowButton(' ',()=>chooseColor(c),'note-swatch');btn.dataset.color=c;btn.style.background=c;attachColorHold(btn,custom);colorSelect.append(btn)}
-  colorSelect.append(custom,quickHelp('Ketuk warna preset, atau tahan selama setengah detik untuk memilih warna lain.','Tap a preset colour, or hold it for the colour wheel.','点击预设颜色，长按打开调色盘。'));
+  const refreshSwatches=()=>colorSelect.querySelectorAll('.note-swatch').forEach(btn=>setCheckedSwatch(btn,btn.dataset.color.toLowerCase()===color.toLowerCase(),btn.dataset.color));
+  let customNoteSlot=null;
+  const chooseColor=v=>{color=v;custom.value=v;noteColorDot.style.background=v;refreshSwatches()};
+  const custom=customColorInput(color,v=>{
+   const sw=customNoteSlot||colorSelect.querySelector('.note-swatch.active')||colorSelect.querySelector('.note-swatch');
+   if(sw){sw.dataset.color=v;sw.style.background=v}
+   chooseColor(v);
+  });custom.classList.add('note-aux-color-input');
+  for(const c of colors){
+   const btn=rowButton('',()=>chooseColor(btn.dataset.color),'note-swatch');btn.dataset.color=c;btn.style.background=c;
+   btn.setAttribute('aria-label',v9Text('Warna catatan ','Note colour ','笔记颜色 ')+c);
+   btn.addEventListener('pointerdown',()=>{customNoteSlot=btn});btn.addEventListener('contextmenu',()=>{customNoteSlot=btn});
+   attachColorHold(btn,custom);colorSelect.append(btn);
+  }
+  const moreColor=rowButton(v9Text('🎨 Lainnya','🎨 More colours','🎨 更多颜色'),()=>{customNoteSlot=colorSelect.querySelector('.note-swatch.active');custom.click()},'note-other-colors');
+  colorSelect.append(moreColor,custom,quickHelp('Centang menandai warna aktif. Tahan warna untuk roda warna; warna kustom menggantikan kotak yang ditahan.','The checkmark indicates the active colour. Hold a swatch for custom colours.','勾选表示当前颜色，长按色块可自定义。'));
   const noteAppearance=elt('details','note-appearance');const appearanceTitle=elt('summary');const noteColorDot=elt('span','note-color-sample');noteColorDot.style.background=color;
   appearanceTitle.append(noteColorDot,elt('span',null,v9Text('Warna & transparansi catatan','Note color & transparency','笔记颜色与透明度')));noteAppearance.append(appearanceTitle);
   noteAppearance.append(colorSelect,opacityControl(noteOpacity,v=>{noteOpacity=v}));body.append(noteAppearance);refreshSwatches();
   // v9.2: visual multi-book, multi-chapter verse selector. One note keeps one shared set.
   let syncQuotePairUI=()=>{};
-  const selected=new Set((group?.refs?.length?group.refs:[keyOf(bid,ch,n)]).filter(k=>/^\w+\.\d+\.\d+$/.test(k)));
+  const selected=new Set((group?group.refs:(startWithoutVerse?[]:[keyOf(bid,ch,n)])).filter(k=>/^\w+\.\d+\.\d+$/.test(k)));
   const snippets=[...(group?.snippets||[])];if(pendingSnippet)snippets.push({...pendingSnippet});
   let pickBook=BMAP[bid]?bid:S.book,pickChapter=Number(ch)||1;
   const box=elt('section','note-ref-selector');
   const top=elt('div','note-ref-selector-top');
-  const title=elt('strong',null,v9Text('Ayat & versi kutipan','Quotation verses & editions','引文经文与译本'));
+  const title=elt('strong',null,v9Text('Ayat universal & versi kutipan opsional','Universal verse links & optional quotation editions','通用经文关联与可选引文译本'));
   const count=elt('span','note-ref-count');top.append(title,count);box.append(top);
-  box.append(quickHelp('Pindah kitab/pasal tidak menghilangkan referensi yang sudah dipilih. Ketuk nomor ayat untuk memilih atau melepas.','Switching books or chapters preserves all selected references. Tap verse numbers to add or remove them.','切换书卷或章节不会清除已选经文。点击节号可选择或取消。'));
-  const versionHeader=elt('div','note-version-row');versionHeader.append(elt('strong',null,v9Text('1. Versi / terjemahan','1. Bible translations','1. 圣经译本')));
+  box.append(quickHelp('Boleh tanpa ayat dan tanpa versi. Referensi ayat berlaku untuk semua terjemahan; hanya kutipan manual yang memerlukan versi spesifik.','Verses are optional and independent of translations; only manual quotations need a specific edition.','经文关联可留空且不绑定译本；只有手动引文需要选择译本。'));
+  const versionHeader=elt('div','note-version-row');versionHeader.append(elt('strong',null,v9Text('Versi hanya untuk kutipan manual (opsional)','Edition for manual quotations only (optional)','仅手动引文选择译本（可选）')));
   const versionToggle=rowButton(v9Text('Pilih versi ▾','Pick editions ▾','选择译本 ▾'),()=>{versionChooser.hidden=!versionChooser.hidden},'btn note-version-toggle');versionHeader.append(versionToggle);box.append(versionHeader);
   const activeVersions=elt('div','note-active-versions');box.append(activeVersions);
   const versionChooser=elt('div','note-version-chooser');versionChooser.hidden=true;
   const versionSearch=elt('input','input');versionSearch.type='search';versionSearch.placeholder=v9Text('Cari versi…','Search translations…','搜索译本…');versionChooser.append(versionSearch);
   const quoteVersion=elt('div','note-edition-checks');versionChooser.append(quoteVersion);
   const savedVers=group?.versions?.length?group.versions:group?.snippets?.map(sn=>sn.version)||[];
-  for(const v of VERSIONS){const label=elt('label','note-edition-check');const tick=elt('input');tick.type='checkbox';tick.value=v.id;tick.checked=savedVers.length?savedVers.includes(v.id):v.id===S.cols[0];label.append(tick,elt('span',null,`${v.abbr} · ${v.name}`));quoteVersion.append(label)}
+  for(const v of VERSIONS){const label=elt('label','note-edition-check');const tick=elt('input');tick.type='checkbox';tick.value=v.id;tick.checked=savedVers.includes(v.id);label.append(tick,elt('span',null,`${v.abbr} · ${v.name}`));quoteVersion.append(label)}
   const selectedEditionIds=()=>[...quoteVersion.querySelectorAll('input:checked')].map(input=>input.value);
   const updateVersionUI=()=>{const ids=selectedEditionIds();activeVersions.replaceChildren();for(const id of ids)activeVersions.append(elt('span',null,VMAP[id]?.abbr||id));if(!ids.length)activeVersions.append(elt('span',null,v9Text('Belum pilih versi','No translation selected','未选择译本')));versionToggle.textContent=v9Text(`Versi (${ids.length}) ▾`,`Edit editions (${ids.length}) ▾`,`译本 (${ids.length}) ▾`)};
   quoteVersion.addEventListener('change',()=>{updateVersionUI();syncQuotePairUI()});versionSearch.addEventListener('input',()=>{const term=versionSearch.value.toLowerCase().trim();for(const label of quoteVersion.children)label.hidden=!label.textContent.toLowerCase().includes(term)});updateVersionUI();box.append(versionChooser);
@@ -2560,7 +3000,7 @@ function editNote(bid,ch,n,groupId=null,pendingSnippet=null){
   const refreshPicked=()=>{
    picked.replaceChildren();const arr=[...selected].sort(refSort);
    count.textContent=`${arr.length} ${v9Text('ayat','verses','节')}`;
-   if(!arr.length){picked.append(elt('span','small muted',v9Text('Belum ada ayat. Pilih dari daftar di bawah.','No verses selected. Select from the grid below.','尚未选择经文，请从下方选择。')));syncQuotePairUI();return}
+   if(!arr.length){picked.append(elt('span','small muted',v9Text('Tidak ada ayat terpilih (opsional).','No verse selected (optional).','未选择经文（可选）。')));syncQuotePairUI();return}
    for(const range of compactRefRanges(arr)){const chip=rowButton(range.label+' ×',()=>{for(let verse=range.start;verse<=range.end;verse++)selected.delete(keyOf(range.book,range.ch,verse));refreshPicked();refreshChoices()},'note-ref-chip');chip.title=v9Text('Hapus rentang dari catatan','Remove range from note','从笔记中移除范围')+' · '+range.label;chip.setAttribute('aria-label',chip.title);picked.append(chip)};
    syncQuotePairUI();
   };
@@ -2591,6 +3031,27 @@ function editNote(bid,ch,n,groupId=null,pendingSnippet=null){
   bookSel.onchange=()=>{pickBook=bookSel.value;pickChapter=1;refreshChapters()};
   chapterSel.onchange=()=>{pickChapter=Number(chapterSel.value)||1;refreshChoices()};
   refreshPicked();refreshChapters();
+  // Non-blocking proposal: typing a complete verse reference asks before linking it.
+  const auto=elt('section','note-auto-ref');auto.hidden=true;
+  auto.setAttribute('aria-live','polite');const autoHeading=elt('strong');
+  const autoChips=elt('div','note-auto-items'),autoActions=elt('div','flex');
+  auto.append(autoHeading,autoChips,autoActions);note.after(auto);
+  let autoTimer=null;const ignored=new Set();
+  const updateAuto=()=>{
+   const matches=noteDetectReferences(noteTextFromRich(note)).filter(x=>!ignored.has(x.id)&&x.refs.some(ref=>!selected.has(ref)));
+   auto.replaceChildren(autoHeading,autoChips,autoActions);autoChips.replaceChildren();autoActions.replaceChildren();auto.hidden=!matches.length;
+   if(!matches.length)return;
+   const items=matches.slice(0,8);
+   autoHeading.textContent=v9Text('Referensi terdeteksi — tambahkan ayat ini ke catatan?','Verse detected — link it to this note?','检测到经文引用 — 要关联到笔记吗？');
+   for(const hit of items)autoChips.append(elt('span','note-auto-chip',hit.label));
+   autoActions.append(rowButton(v9Text('＋ Tambahkan ayat','＋ Link verses','＋ 关联经文'),()=>{
+    for(const hit of items){for(const ref of hit.refs)selected.add(ref)}
+    refreshPicked();refreshChoices();updateAuto();
+   },'btn primary'));
+   autoActions.append(rowButton(v9Text('Abaikan','Dismiss','忽略'),()=>{for(const hit of items)ignored.add(hit.id);updateAuto()},'btn'));
+  };
+  note.addEventListener('input',()=>{clearTimeout(autoTimer);autoTimer=setTimeout(updateAuto,360)});
+  modalCleanup=((prev)=>()=>{clearTimeout(autoTimer);prev?.()})(modalCleanup);
   const extra=elt('details','note-ref-manual');extra.append(elt('summary',null,v9Text('Tambahkan referensi dengan mengetik (opsional)','Type reference(s) instead (optional)','手动输入经文引用（可选）')));
   const manual=elt('textarea','input note-ref-input');manual.rows=2;
   manual.placeholder='Kejadian 1:1; Yohanes 3:16; Roma 8:28; 3,5-7';extra.append(manual);
@@ -2662,7 +3123,7 @@ function editNote(bid,ch,n,groupId=null,pendingSnippet=null){
   syncManual();box.append(quoteBox);
 
   const actions=elt('div','flex');actions.append(rowButton(v9Text('Simpan satu catatan','Save one note','保存为一条笔记'),()=>{
-   try{saveNoteGroup(groupId,noteTextFromRich(note),color,[...selected].sort(refSort),snippets.filter(sn=>snippetRefs(sn).some(ref=>selected.has(ref))&&selectedEditionIds().includes(sn.version)),noteOpacity,selectedEditionIds(),note.innerHTML);closeModal();toast(v9Text('Catatan tersimpan untuk ','Note saved for ','笔记已关联 ')+selected.size+v9Text(' ayat',' verses',' 节经文'))}catch(e){toast(e.message)}
+   try{saveNoteGroup(groupId,noteTextFromRich(note),color,[...selected].sort(refSort),snippets.filter(sn=>snippetRefs(sn).some(ref=>selected.has(ref))&&selectedEditionIds().includes(sn.version)),noteOpacity,selectedEditionIds(),note.innerHTML,{fontFamily:baseFont,fontSize:baseSize});closeModal();toast(selected.size?v9Text(`Catatan tersimpan · ${selected.size} ayat terkait`,`Note saved · ${selected.size} linked verses`,`笔记已保存 · ${selected.size} 节经文`):v9Text('Catatan tersimpan tanpa ayat','Note saved without a verse','笔记已保存（无经文）'))}catch(e){toast(e.message)}
   },'btn primary'));
   actions.append(rowButton(v9Text('Batal','Cancel','取消'),()=>notePicker()));if(group)actions.append(rowButton(v9Text('Hapus catatan','Delete note','删除笔记'),()=>{if(!confirm('Hapus catatan ini dari semua ayat?'))return;deleteNoteGroup(group.id);notePicker()},'btn warn'));body.append(actions);
   // Existing media remains attached to its original verse; new notes do not duplicate files across references.
@@ -3581,7 +4042,7 @@ function runSelfTests(){const cases=[
  if(demo.get(16)!=='For God loved.')errors.push({case:'NLT parser',actual:demo.get(16)});
  return {passed:cases.length+3-errors.length,failed:errors.length,errors};
 }
-window.IntermediateBibleTest={validCloudPayload,canonicalSnapshot,testSupabaseCloud,testGoogleDriveCloud,googleDriveConfig,googleDriveLatest,googleDriveUpload,googleDriveRestore,cloudHubPicker,googleDrivePicker,highlightsPicker,goVerse,goFirstRef,paintTextMarks,saveTextMark,deleteTextMark,removeTextMarksInRange,textRangeHasMarks,textMarkKey,textMarks,selectionPayload,textHoldStart,textHoldMove,textHoldEnd,textHoldCancel,cloudPayload,replaceFromCloud,cloudSettingsPicker,showTextMarksPicker,highlightIndexPicker,editNote,runSelfTests,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S,parseNoteReferences,saveNoteGroup,noteGroupsFor,showNoteGroup,patchNoteIndicatorsDom,planVerseAt,planDayRange,readingPlanPicker,dailyVersePicker,readingTotal:READING_TOTAL,compactRefRanges,doVerseHighlight,nltSettingsPicker};
+window.IntermediateBibleTest={validCloudPayload,canonicalSnapshot,testSupabaseCloud,testGoogleDriveCloud,googleDriveConfig,googleDriveLatest,googleDriveUpload,googleDriveRestore,cloudHubPicker,googleDrivePicker,highlightsPicker,goVerse,goFirstRef,paintTextMarks,saveTextMark,deleteTextMark,removeTextMarksInRange,textRangeHasMarks,textMarkKey,textMarks,selectionPayload,textHoldStart,textHoldMove,textHoldEnd,textHoldCancel,cloudPayload,replaceFromCloud,cloudSettingsPicker,showTextMarksPicker,highlightIndexPicker,editNote,runSelfTests,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S,parseNoteReferences,noteDetectReferences,noteReferenceMatches,noteLinkifyVerseReferences,openNoteVersePopup,closeNoteVersePopup,noteSafeRichHtml,saveNoteGroup,noteGroupsFor,showNoteGroup,patchNoteIndicatorsDom,planVerseAt,planDayRange,readingPlanPicker,dailyVersePicker,readingTotal:READING_TOTAL,compactRefRanges,doVerseHighlight,nltSettingsPicker};
 restore();initHandlers();render();$('syncState').textContent='● Tersimpan lokal';
 </script>
 </body>
