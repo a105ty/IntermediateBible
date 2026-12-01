@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23201e19'/%3E%3Cpath d='M32 15C25 9 15 11 8 14v36c11-4 19-2 24 4 6-6 14-8 24-4V14C48 11 39 9 32 15Z' fill='none' stroke='%23e4b75a' stroke-width='3'/%3E%3Cpath d='M32 15v39m12-31v16m-8-8h16' stroke='%23e4b75a' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#aa873e"><meta name="description" content="Intermediate Bible — pembaca multi-versi, anotasi lokal, dan pencarian bahasa asli.">
-<title>Intermediate Bible — Reader v11 · Local + Cloud Optional</title>
+<title>Intermediate Bible — Reader v11.7 · Two-level Toolbar</title>
 <style>
 :root{--bg:#fbfaf6;--panel:#fff;--raised:#f2eee6;--line:#ded8cc;--ink:#252018;--mute:#786f64;--accent:#9b762b;--soft:#f7edcf;--shadow:0 18px 55px rgba(30,25,17,.13);--fs:18px}
 html[data-theme=dark]{--bg:#13120f;--panel:#201e19;--raised:#29261f;--line:#3d382e;--ink:#ece5d7;--mute:#afa596;--accent:#e4b75a;--soft:#40341f;--shadow:0 18px 55px rgba(0,0,0,.38)}
@@ -942,40 +942,155 @@ html[data-theme="light"]{color-scheme:light}
 .note-verse-dialog-text .note-scripture-item p{font:inherit;font-size:15px;line-height:1.7;margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .note-verse-dialog-text>.small{line-height:1.6}
 @media(max-width:600px){.note-verse-overlay{align-items:flex-end;padding:0}.note-verse-dialog{width:100%;max-height:86dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+/* v11.4 — Hands-free reading, chapter cross references, nested verse previews. */
+.reader-auto-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.reader-auto-controls label{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font:600 11px system-ui,sans-serif}
+.reader-auto-controls input[type=range]{width:90px;accent-color:var(--accent)}
+.reader-auto-controls output{min-width:36px;color:var(--ink);font-variant-numeric:tabular-nums}
+#autoScrollBtn.is-playing{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.auto-scroll-floating{position:fixed;z-index:65;bottom:calc(67px + env(safe-area-inset-bottom));right:14px;display:flex;gap:7px;align-items:center;box-shadow:var(--shadow);border:1px solid var(--accent);background:var(--panel);color:var(--accent);border-radius:999px;padding:10px 15px;font-weight:800;font-size:12px}
+.auto-scroll-floating[hidden]{display:none!important}
+.reader-inline-ref{display:inline;padding:0 2px;margin:0 1px;border:0;border-bottom:1px dashed var(--accent);border-radius:3px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font:inherit;font-weight:700;line-height:inherit;text-align:inherit;white-space:normal;touch-action:manipulation}
+.reader-inline-ref:focus-visible{outline:2px solid var(--accent)}
+.footverse-index{margin:22px 0 13px;border:1px solid var(--line);background:var(--raised);padding:12px 14px;border-radius:11px}
+.footverse-index summary{cursor:pointer;font-size:13px;font-weight:750;color:var(--accent)}
+.footverse-index p{margin:8px 0;color:var(--mute);font-size:11px;line-height:1.5}
+.footverse-index .footverse-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.footverse-index .pill{max-width:100%;overflow-wrap:anywhere;text-align:left}
+.note-groups-modal .note-group-card{display:flex;flex-direction:column;min-width:0;max-height:min(390px,60dvh);overflow:hidden}
+.note-groups-modal .note-group-card>.note-group-top,.note-groups-modal .note-group-card>.note-card-actions{flex:none}
+.note-groups-modal .note-card-scroll{min-height:0;max-height:250px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:1px 5px 4px 1px}
+.note-groups-modal .note-card-scroll .note-group-text{max-height:112px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.note-groups-modal .note-card-actions{border-top:1px solid var(--line);padding-top:9px;margin-top:7px}
+.note-verse-dialog-head{min-width:0}
+.note-verse-dialog-head strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.note-verse-back{font-size:12px!important;white-space:nowrap}
+.note-verse-dialog-control .note-verse-direct{display:flex;gap:6px;align-items:center}
+.note-verse-direct .input{flex:1;min-width:0}
+.note-verse-dialog-text .note-scripture-item .note-verse-next{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.note-verse-dialog-text .note-scripture-item .note-verse-next .btn{font-size:11px;padding:5px 8px}
+@media(max-width:600px){.reader-auto-controls{width:100%;justify-content:flex-start}.reader-auto-controls input[type=range]{width:76px}.note-groups-modal .note-group-card{max-height:min(330px,55dvh)}.note-groups-modal .note-card-scroll{max-height:190px}}
+
+/* v11.7.1 — Shared horizontal scroll for both toolbar rows; logo responsive. */
+.top .toolbar{
+ display:flex!important;flex-direction:row;align-items:center;flex-wrap:nowrap!important;gap:10px!important;
+ padding:0 clamp(9px,2vw,18px)!important;background:var(--panel);min-width:0;
+}
+.top .toolbar .brand{
+ flex:0 0 auto!important;display:flex!important;align-items:center;
+ width:auto!important;min-width:0;margin:0!important;
+ font-size:14px;white-space:nowrap;
+}
+.top .toolbar .brand .logo{width:30px;height:30px}
+.top .toolbar .brand svg{width:23px;height:23px}
+/* The only horizontal scrolling surface. Both levels share one scrollLeft. */
+.top .toolbar-shared-scroll{
+ flex:1 1 auto;min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;
+ overscroll-behavior-x:contain;touch-action:pan-x;
+ -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+ scrollbar-color:var(--line) transparent;
+}
+.top .toolbar-level-stack{width:max-content;min-width:100%;}
+.top .toolbar-level{
+ display:flex;align-items:center;gap:9px;width:100%;min-width:0;
+ height:46px;overflow:visible;padding:4px 6px;background:var(--panel);
+}
+.top .toolbar-level-secondary{border-top:1px solid var(--line);height:44px}
+.top .toolbar-action-rail{
+ display:flex;align-items:center;gap:7px;flex:0 0 auto;
+ min-width:0;height:38px;padding:2px 1px;
+ overflow:visible!important;flex-wrap:nowrap;white-space:nowrap;
+ touch-action:inherit;
+}
+.top .toolbar-level-secondary .toolbar-action-rail{height:36px}
+.top .toolbar-action-rail>.ic{
+ flex:0 0 auto;min-width:36px;height:34px;min-height:34px;
+ padding:5px 10px;white-space:nowrap;line-height:1.1;font-size:16px;
+}
+.top .toolbar-action-rail #bookBtn{max-width:174px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.top .toolbar .status{flex:0 0 auto;white-space:nowrap;font-size:10px}
+.top .toolbar [hidden]{display:none!important}
+@media(max-width:920px){
+ .top .toolbar{flex-direction:column;align-items:stretch;gap:0!important;padding:0!important}
+ .top .toolbar .brand{align-self:flex-start;width:100%!important;min-height:48px;
+   padding:8px 12px;margin:0!important;border-bottom:1px solid var(--line)}
+ .top .toolbar-shared-scroll{flex:none;width:100%;min-width:0}
+ .top .toolbar-level{padding-inline:9px;gap:7px}
+ .top .toolbar-action-rail{gap:6px}
+ .top .toolbar .brand{font-size:13px}
+ .top .toolbar .brand .logo{width:29px;height:29px}
+ .top .toolbar-level-secondary .status{display:none}
+ .top .toolbar-action-rail #bookBtn{max-width:143px}
+}
+/* Auto-scroll speed panel. The slider exists only in this popup, never in the toolbar. */
+.auto-scroll-popover{position:fixed;top:90px;left:10px;z-index:96;
+ width:min(300px,calc(100vw - 20px));background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;box-shadow:var(--shadow);padding:13px;display:grid;gap:10px;
+ font-size:12px;color:var(--ink)}
+.auto-scroll-popover[hidden],.ib-tool-tip[hidden]{display:none!important}
+.auto-scroll-popover-title{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:800;color:var(--accent);font-size:13px}
+.auto-scroll-popover-title .ic{height:29px;min-width:30px;padding:3px 6px}
+.auto-scroll-popover label{display:flex;align-items:center;gap:5px;color:var(--ink)}
+.auto-scroll-popover output{margin-left:auto;color:var(--accent);font-weight:800}
+.auto-scroll-popover input[type=range]{width:100%;accent-color:var(--accent);touch-action:pan-x}
+.auto-scroll-range-label{display:flex;justify-content:space-between;gap:6px;color:var(--mute);font-size:10px}
+.ib-tool-tip{position:fixed;z-index:101;max-width:min(260px,80vw);background:var(--ink);color:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:6px 10px;font-size:11px;line-height:1.35;pointer-events:none;white-space:normal}
+#autoScrollBtn.is-playing{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.strong-audio-btn{margin:11px auto 0;display:inline-flex;gap:7px;align-items:center;justify-content:center;font-size:13px;min-height:37px}
+.reader-focus .top{display:block!important;position:sticky;top:0;z-index:30}
+.reader-focus .top .brand,.reader-focus .top #versionStrip,.reader-focus .top #highlightTools{display:none!important}
+.reader-focus .top .toolbar-level{padding-inline:9px!important}
+.reader-focus .content{padding-top:0!important}
 </style>
 </head>
-<body data-ui-revision="v10.13">
+<body data-ui-revision="v11.7.1">
 <header class="top">
- <div class="toolbar">
- <a class="brand" href="#" id="brandHome" title="Intermediate Bible"><span class="logo"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 9c-6-5-13-5-20-2v29c8-3 15-2 20 3 5-5 12-6 20-3V7C37 4 30 4 24 9Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 9v30M34 12v14M28 18h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>Intermediate Bible</span></a>
- <button class="ic" id="bookBtn" title="Pilih kitab dan pasal">📖 <span id="chapterLabel">Kejadian 1</span></button>
- <button class="ic" id="originalBtn" title="Teks bahasa asli">א</button>
- <button class="ic" id="markBtn" title="Sorot ayat · Mark">🎨</button>
- <button class="ic" id="notesBtn" title="Catatan">📑</button>
- <button class="ic" id="bookmarkBtn" title="Bookmark">📌</button>
- <button class="ic" id="searchBtn" title="Cari ayat">⌕</button>
- <button class="ic" id="offlineBtn" title="Unduhan offline">⬇</button>
- <button class="ic" id="cloudBtn" title="Cloud backup · Supabase">☁</button>
- <span class="grow"></span><span class="status" id="syncState">● Tersimpan lokal</span>
- <button class="ic" id="accountBtn" title="Akun (nonaktif: penyimpanan lokal)" hidden aria-hidden="true" tabindex="-1">👤</button>
- <button class="ic" id="languageBtn" title="Bahasa antarmuka / UI language">🌐</button>
- <button class="ic" id="settingsBtn" title="Pengaturan">⚙</button>
+ <div class="toolbar" id="topToolbar">
+   <a class="brand" href="#" id="brandHome" title="Intermediate Bible"><span class="logo"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 9c-6-5-13-5-20-2v29c8-3 15-2 20 3 5-5 12-6 20-3V7C37 4 30 4 24 9Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 9v30M34 12v14M28 18h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>Intermediate Bible</span></a>
+  <div class="toolbar-shared-scroll" id="toolbarSharedScroll" tabindex="0" aria-label="Dua baris alat aplikasi — geser horizontal untuk melihat tombol lain">
+   <div class="toolbar-level-stack">
+  <div class="toolbar-level toolbar-level-primary" aria-label="Baris utama: navigasi dan catatan">
+   <div class="toolbar-action-rail" id="toolbarActionRail" role="toolbar" aria-label="Kitab, Sorot, Catatan, Bookmark, Pencarian">
+    <button class="ic" id="bookBtn" title="Pilih kitab dan pasal">📖 <span id="chapterLabel">Kejadian 1</span></button>
+    <button class="ic" id="originalBtn" title="Teks bahasa asli">א</button>
+    <button class="ic" id="markBtn" title="Sorot ayat · Mark">🎨</button>
+    <button class="ic" id="notesBtn" title="Catatan">📑</button>
+    <button class="ic" id="bookmarkBtn" title="Bookmark">📌</button>
+    <button class="ic" id="searchBtn" title="Cari ayat">⌕</button>
+   </div>
+  </div>
+  <div class="toolbar-level toolbar-level-secondary" aria-label="Baris kedua: alat membaca dan pengaturan">
+   <div class="toolbar-action-rail" id="toolbarReaderRail" role="toolbar" aria-label="Auto-scroll, Tampilan, Rencana, Offline dan Pengaturan">
+    <button class="ic" id="autoScrollBtn" type="button" title="Auto-scroll · atur kecepatan" aria-expanded="false" aria-controls="autoScrollPopover" aria-pressed="false">▶</button>
+    <button class="ic" id="readerWidthBtn" type="button" title="Ubah lebar area baca">↔</button>
+    <button class="ic" id="readerSettingsBtn" type="button" title="Pengaturan tampilan baca">☷</button>
+    <button class="ic" id="readingPlanBtn" type="button" title="Rencana baca">📅</button>
+    <button class="ic" id="dailyVerseBtn" type="button" title="Ayat harian">☀</button>
+    <button class="ic" id="readerFocusBtn" type="button" title="Layar penuh">⛶</button>
+    <button class="ic" id="offlineBtn" title="Unduhan offline">⬇</button>
+    <button class="ic" id="cloudBtn" title="Cloud backup · Supabase">☁</button>
+    <button class="ic" id="languageBtn" title="Bahasa antarmuka">🌐</button>
+    <button class="ic" id="settingsBtn" title="Pengaturan">⚙</button>
+   </div>
+   <span class="status" id="syncState">● Tersimpan lokal</span>
+   <button class="ic" id="accountBtn" title="Akun (nonaktif: penyimpanan lokal)" hidden aria-hidden="true" tabindex="-1">👤</button>
+  </div>
+   </div>
+  </div>
  </div>
  <details id="highlightTools" class="highlight-tools"><summary>🖍 <span id="highlightToolTitle">Sorot & stabilo teks</span></summary><div id="colorStrip" class="highlight-tools-body"></div></details>
  <div id="versionStrip" class="vers"></div>
+ <div class="auto-scroll-popover" id="autoScrollPopover" hidden role="group" aria-label="Kontrol auto-scroll">
+  <div class="auto-scroll-popover-title">Auto-scroll <button type="button" class="ic" id="autoScrollPopoverClose" title="Tutup pengaturan auto-scroll">✕</button></div>
+  <label for="autoScrollSpeed"><span id="autoScrollSpeedLabel">Kecepatan</span> <output id="autoScrollSpeedValue">30</output> px/detik</label>
+  <input type="range" id="autoScrollSpeed" min="1" max="300" step="1" value="30" aria-label="Kecepatan auto-scroll dari 1 sampai 300 piksel per detik">
+  <div class="auto-scroll-range-label" aria-hidden="true"><span>1 · Sangat pelan</span><span>60 · Normal</span><span>300 · Cepat</span></div>
+  <button class="btn primary" id="autoScrollToggleBtn" type="button">▶ Mulai</button>
+ </div>
+ <div class="ib-tool-tip" id="ibToolTip" role="tooltip" hidden></div>
 </header>
 <main class="content" id="readerRegion">
  <section class="reader-shell" id="readerShell" aria-label="Area pembacaan ayat">
-  <div class="reader-tools">
-   <span class="reader-tools-label"><b>Ruang Baca</b><span id="readerLayoutInfo">Mode paralel</span></span>
-   <div class="flex">
-    <button class="btn" id="readerWidthBtn" type="button" title="Ubah lebar area baca">↔ Lebar penuh</button>
-    <button class="btn" id="readerSettingsBtn" type="button" title="Atur ukuran teks, kolom dan jarak">☷ Tampilan</button>
-    <button class="btn" id="readingPlanBtn" type="button">📅 Rencana</button>
-    <button class="btn" id="dailyVerseBtn" type="button">☀ Ayat harian</button>
-    <button class="btn" id="readerFocusBtn" type="button" title="Baca tanpa distraksi / fullscreen">⛶ Layar penuh</button>
-   </div>
-  </div>
   <div class="subtitle" id="testament">Perjanjian Lama</div>
   <h1 class="heading" id="pageTitle">Kejadian <small>1</small></h1>
   <p class="captionline" id="pageMeta">Bandingkan terjemahan, simpan catatan, dan tandai ayat.</p>
@@ -983,6 +1098,7 @@ html[data-theme="light"]{color-scheme:light}
  </section>
 </main>
 <nav class="chapter-footer"><button class="btn" id="prevBtn">‹ Sebelumnya</button><button class="btn" id="nextBtn">Berikutnya ›</button></nav>
+<button id="autoScrollStop" class="auto-scroll-floating" type="button" hidden>⏸ Berhenti auto-scroll</button>
 <div class="modal" id="modal" aria-hidden="true"><section class="modal-box"><div class="modal-head"><h2 id="modalTitle">Dialog</h2><button class="ic" id="closeModal" aria-label="Tutup">✕</button></div><div id="modalBody"></div></section></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden><input type="file" id="mediaFile" accept="image/*,audio/*" hidden>
 <script type="module">
@@ -1122,7 +1238,7 @@ function isUnsafeSupaKey(value){
 const MAX_FILE=4*1024*1024;
 const randomId=()=>globalThis.crypto?.randomUUID?.()||String(Date.now())+'_'+Math.random().toString(36).slice(2);
 let DEVICE_ID=localStorage.getItem('ib:deviceId')||randomId();localStorage.setItem('ib:deviceId',DEVICE_ID);
-const blank=()=>({book:'kej',ch:1,cols:['ind_ayt','BSB'],dark:true,fs:18,widthMode:'wide',layout:'parallel',lineHeight:1.8,columnGap:20,verseSpacing:7,fontFamily:'serif',uiLang:'auto',versionTint:'subtle',showVerseNumbers:true,readerFocus:false,highlightMode:false,highlightColor:COLORS[0],highlightOpacity:20,textMarkColor:'#acd7f5',textMarkOpacity:72,records:{},dirty:{},noteGroups:[],noteGroupsMigrated:false,textHighlights:{},readingPlan:null,showOriginal:false,version:2});
+const blank=()=>({book:'kej',ch:1,cols:['ind_ayt','BSB'],dark:true,fs:18,widthMode:'wide',layout:'parallel',lineHeight:1.8,columnGap:20,verseSpacing:7,fontFamily:'serif',uiLang:'auto',versionTint:'subtle',showVerseNumbers:true,readerFocus:false,autoScrollSpeed:30,highlightMode:false,highlightColor:COLORS[0],highlightOpacity:20,textMarkColor:'#acd7f5',textMarkOpacity:72,records:{},dirty:{},noteGroups:[],noteGroupsMigrated:false,textHighlights:{},readingPlan:null,showOriginal:false,version:2});
 // ADMIN BUILD CONFIG (non-secret Firebase Web configuration): supplied only when the
 // project owner connects and authorizes a Google/Firebase project. The application
 // intentionally has no public Firebase administration form. Never paste a service
@@ -1345,7 +1461,7 @@ function doVerseHighlight(k,n){const old=valueOf(k,'highlight');const next=old==
  recordChanged(k,'highlight',next);if(next)recordChanged(k,'highlightOpacity',S.highlightOpacity??20);patchHighlightDom(n);
 }
 function control(label,value,change,options){const wrap=elt('div');const l=elt('label','field',label);const el=options?elt('select','input'):elt('input','input');if(options){for(const [val,text] of options){const o=elt('option',null,text);o.value=val;el.append(o)}}el.value=value;el.onchange=()=>change(el.value);wrap.append(l,el);return wrap}
-function modal(title,fn){closeNoteVersePopup();ibCloseSelectPopover(false);hideSelectionMenu();modalCleanup?.();modalCleanup=null;$('modalTitle').textContent=title;$('modalBody').classList.remove('search-modal-content');$('modalBody').replaceChildren();$('modal').classList.add('show');$('modal').setAttribute('aria-hidden','false');fn($('modalBody'));$('closeModal').focus()}
+function modal(title,fn){ibStopAutoScroll();closeNoteVersePopup();ibCloseSelectPopover(false);hideSelectionMenu();modalCleanup?.();modalCleanup=null;$('modalTitle').textContent=title;$('modalBody').classList.remove('search-modal-content');$('modalBody').replaceChildren();$('modal').classList.add('show');$('modal').setAttribute('aria-hidden','false');fn($('modalBody'));$('closeModal').focus()}
 function closeModal(){closeNoteVersePopup();ibCloseSelectPopover(false);modalCleanup?.();modalCleanup=null;$('modal').classList.remove('show');$('modal').setAttribute('aria-hidden','true');$('modalBody').classList.remove('search-modal-content')}
 /* Punctuation repair: preserve original fragment boundaries when given, do not insert whitespace in reference numbers or CJK.
    Raw verse content (including surrounding whitespace) is kept until all pieces have been assembled. */
@@ -1558,14 +1674,15 @@ const MEANINGS={G2316:['Allah','神'],G2962:['Tuhan','主'],G2424:['Yesus','耶�
 function normalizedStrong(s){const x=String(s||'').match(/^([GH])0*(\d+)/i);return x?x[1].toUpperCase()+Number(x[2]):''}
 function localGloss(w){const hit=MEANINGS[normalizedStrong(w.strongs)];return hit&&appLang()!=='en'?hit[appLang()==='zh'?1:0]:w.gloss||w.transliteration||'—'}
 async function strongDetails(w){const num=String(w.strongs||'').toUpperCase();modal(`${num||T('wordOriginal')} · ${w.text}`,body=>{
- const hero=elt('div','strong-hero');hero.append(elt('div','caps',num||'ORIGINAL'),elt('div','lemma',w.text),elt('div','translit',w.transliteration||''));body.append(hero);
+ const hero=elt('div','strong-hero');hero.append(elt('div','caps',num||'ORIGINAL'),elt('div','lemma',w.text),elt('div','translit',w.transliteration||''));
+ const pronounce=rowButton('🔊 '+v9Text('Pelafalan rekaman','Recorded pronunciation','录音发音'),()=>ibAudioPlayStrong(w),'btn strong-audio-btn');pronounce.disabled=!w.audioUrl&&!w.pronunciationAudio;pronounce.title=v9Text('Hanya aktif jika data Strong menyediakan rekaman, bukan TTS.','Requires recorded lexicon audio; no TTS.','需要词典录音');pronounce.dataset.audioKey=`strong|${num}|${String(w.text||'').trim()}`;pronounce.setAttribute('aria-label',v9Text('Suarakan kata bahasa asli','Pronounce original-language word','朗读原文字词'));hero.append(pronounce);body.append(hero);
  const grid=elt('div','strong-grid');for(const [a,b] of [[T('meaning'),localGloss(w)],[T('grammar'),w.parsing||'—'],[T('transliteration'),w.transliteration||'—'],['BSB · English',w.gloss||'—']]){
   const box=elt('div');box.append(elt('b',null,a),elt('p',null,b));grid.append(box)}body.append(grid);
  const heading=elt('div','caps',T('lexicon')+' · CC BY 4.0');body.append(heading);
  if(!num){body.append(elt('p','small muted','No Strong number assigned to this word.'));return}
  const loading=elt('div','small muted','Loading lexicon…');body.append(loading);
  fetch(`${CHAPTER_URL}/d/stepbible-lexicon/lexicon/${encodeURIComponent(num)}.json`).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>{
-  if(!loading.isConnected)return;loading.remove();const senses=j?.entry?.senses||[];if(!senses.length){body.append(elt('p','small muted','No lexicon entry available'));return}
+  if(!loading.isConnected)return;loading.remove();const recorded=j?.entry?.audioUrl||j?.entry?.pronunciationAudio||j?.entry?.pronunciation?.audioUrl;if(ibAudioSafeUrl(recorded)){w.audioUrl=recorded;pronounce.disabled=false;}const senses=j?.entry?.senses||[];if(!senses.length){body.append(elt('p','small muted','No lexicon entry available'));return}
   for(const sense of senses){const card=elt('div','sense-card');card.append(elt('strong',null,`${sense.lemma||''} · ${sense.transliteration||''} · ${sense.partOfSpeech||''}`),elt('p','small',sense.gloss||''),elt('div','definition',sense.definition||''));body.append(card)}
   body.append(elt('p','more','Source: STEPBible/Tyndale House lexicon · CC BY 4.0. English definitions are reproduced, not machine-translated.'));
  }).catch(e=>{if(loading.isConnected)loading.textContent='Lexicon unavailable: '+e.message});
@@ -1576,6 +1693,23 @@ function originalWordPanel(words){const pane=elt('div','original-words');pane.st
   if(w.strongs)node.append(elt('small','tiny muted',w.strongs));pane.append(node)}return pane;
 }
 
+/* Strong's lexicon pronunciation is independent of Bible chapter narration.
+   Only play an existing recorded audio URL; never synthesize Scripture. */
+let ibStrongRecording=null;
+function ibAudioSafeUrl(url){
+ try{const u=new URL(String(url||''),location.href);return u.protocol==='https:'?u.href:''}catch{return ''}
+}
+function ibAudioPlayStrong(w){
+ const url=ibAudioSafeUrl(w.audioUrl||w.pronunciationAudio||'');
+ if(!url){toast(v9Text('Rekaman pelafalan Strong tidak tersedia.','Recorded pronunciation unavailable.','原文发音录音不可用'));return}
+ try{
+  if(ibStrongRecording){ibStrongRecording.pause();ibStrongRecording.removeAttribute('src');ibStrongRecording.load()}
+  ibStrongRecording=new Audio(url);
+  ibStrongRecording.play().catch(()=>toast(v9Text('Tidak dapat memutar rekaman pelafalan.','Unable to play pronunciation recording.','录音播放失败')));
+ }catch{toast(v9Text('Tidak dapat memutar rekaman pelafalan.','Unable to play pronunciation recording.','录音播放失败'))}
+}
+function ibPlaceReaderToolbar(){ /* Tools always stay in the top action rail, even in focus mode. */ }
+
 function updateChrome(){
  const b=getBook();document.documentElement.dataset.theme=S.dark?'dark':'light';document.documentElement.style.setProperty('--fs',`${S.fs||18}px`);
  const shell=$('readerShell'),region=$('readerRegion');
@@ -1583,14 +1717,15 @@ function updateChrome(){
  shell.classList.toggle('layout-stacked',S.layout==='stacked');
  shell.classList.toggle('hide-numbers',!S.showVerseNumbers);
  document.body.classList.toggle('reader-focus',!!S.readerFocus);
+ ibPlaceReaderToolbar();
  shell.style.setProperty('--reader-gap',`${S.columnGap||20}px`);
  shell.style.setProperty('--reader-row-gap',`${S.verseSpacing??7}px`);
  shell.style.setProperty('--reader-leading',String(S.lineHeight||1.8));
  shell.style.setProperty('--version-tint-strength',S.versionTint==='medium'?'9%':S.versionTint==='none'?'0%':'4%');
  shell.style.setProperty('--reader-typeface',S.fontFamily==='sans'?'system-ui,-apple-system,"Segoe UI",sans-serif':'Georgia,"Times New Roman",serif');
- $('readerLayoutInfo').textContent=T(S.layout==='parallel'?'layoutParallel':'layoutStacked')+' · '+T(S.widthMode==='wide'?'wide':'comfort');
- $('readerWidthBtn').textContent='↔ '+T(S.widthMode==='wide'?'comfort':'wide');
- $('readerFocusBtn').textContent=T(S.readerFocus?'focusExit':'focus');
+ 
+ $('readerWidthBtn').textContent='↔';$('readerWidthBtn').title=v9Text('Lebar area baca: '+T(S.widthMode==='wide'?'comfort':'wide'),'Reading width: '+T(S.widthMode==='wide'?'comfort':'wide'),'切换阅读宽度');
+ $('readerFocusBtn').textContent=S.readerFocus?'⤢':'⛶';$('readerFocusBtn').title=T(S.readerFocus?'focusExit':'focus');
  document.documentElement.lang=appLang()==='zh'?'zh-CN':appLang();
  $('chapterLabel').textContent=`${bookName(b)} ${S.ch}`;$('pageTitle').innerHTML=`${escapeHtml(bookName(b))} <small>${S.ch}</small>`;
  $('testament').textContent=b.nt?T('new'):T('old');$('markBtn').classList.toggle('active',!!S.highlightMode||$('highlightTools').open);$('originalBtn').classList.toggle('active',!!S.showOriginal);
@@ -1631,8 +1766,9 @@ function updateChrome(){
  }),'btn classic-mark-info'));
  strip.append(rowButton('☷ '+v9Text('Daftar sorot','All highlights','标记列表'),highlightIndexPicker,'btn classic-mark-index'));
  $('languageBtn').textContent=appLang()==='id'?'🌐 ID':appLang()==='zh'?'🌐 中文':'🌐 EN';
- document.querySelector('.reader-tools-label b').textContent=T('reader');$('readerSettingsBtn').textContent=T('view');$('prevBtn').textContent=T('prev');$('nextBtn').textContent=T('next');
+ $('readerSettingsBtn').textContent='☷';$('readerSettingsBtn').title=T('view');$('prevBtn').textContent=T('prev');$('nextBtn').textContent=T('next');
  $('searchBtn').title=T('search');$('bookBtn').title=T('navigation');
+ $('autoScrollSpeedLabel').textContent=v9Text('Kecepatan','Speed','速度');$('autoScrollSpeedValue').textContent=String(Math.max(1,Math.min(300,Number(S.autoScrollSpeed)||30)));ibUpdateAutoScrollUI();
  $('prevBtn').disabled=b.id===BOOKS[0].id&&S.ch===1;$('nextBtn').disabled=b.id===BOOKS[BOOKS.length-1].id&&S.ch===b.ch;
  renderVersions();
 }
@@ -1640,6 +1776,63 @@ function updateChrome(){
 function highlightsPicker(){
  const palette=$('highlightTools');palette.open=true;S.highlightMode=true;save();updateChrome();
  palette.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+// v11.4 — animation-frame scroll uses elapsed time; manual gestures always pause it.
+let ibAutoScrollFrame=0,ibAutoScrollActive=false,ibAutoScrollLast=0,ibAutoScrollRemainder=0;
+function ibUpdateAutoScrollUI(){
+ const btn=$('autoScrollBtn'),stop=$('autoScrollStop');if(!btn||!stop)return;
+ btn.classList.toggle('is-playing',ibAutoScrollActive);btn.setAttribute('aria-pressed',String(ibAutoScrollActive));
+ btn.textContent=ibAutoScrollActive?'⏸':'▶';btn.title=v9Text('Auto-scroll · atur kecepatan','Auto-scroll · adjust speed','自动滚动 · 设置速度');const toggle=$('autoScrollToggleBtn');if(toggle)toggle.textContent=ibAutoScrollActive?v9Text('⏸ Jeda','⏸ Pause','⏸ 暂停'):v9Text('▶ Mulai','▶ Start','▶ 开始');
+ stop.hidden=!ibAutoScrollActive;stop.textContent=v9Text('⏸ Berhenti auto-scroll','⏸ Stop scrolling','⏸ 停止自动滚动');
+}
+function ibStopAutoScroll(){
+ ibAutoScrollActive=false;if(ibAutoScrollFrame)cancelAnimationFrame(ibAutoScrollFrame);ibAutoScrollFrame=0;ibAutoScrollLast=0;ibAutoScrollRemainder=0;ibUpdateAutoScrollUI();
+}
+function ibAutoScrollTick(now){
+ if(!ibAutoScrollActive)return;
+ if(document.hidden||$('modal').classList.contains('show')||document.querySelector('.note-verse-overlay')){ibStopAutoScroll();return}
+ const bottom=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+ if(scrollY>=bottom-2){ibStopAutoScroll();return}
+ const dt=ibAutoScrollLast?Math.min(0.065,Math.max(0,(now-ibAutoScrollLast)/1000)):0;
+ ibAutoScrollLast=now;
+ const rate=Math.max(1,Math.min(300,Number(S.autoScrollSpeed)||30));
+ if(dt){
+  ibAutoScrollRemainder+=rate*dt;
+  const pixels=Math.floor(ibAutoScrollRemainder);
+  if(pixels>0){window.scrollBy(0,pixels);ibAutoScrollRemainder-=pixels}
+ }
+ ibAutoScrollFrame=requestAnimationFrame(ibAutoScrollTick);
+}
+function ibToggleAutoScroll(){
+ if(ibAutoScrollActive){ibStopAutoScroll();return}
+ if(!$('verses').querySelector('.vrow')){toast(v9Text('Muat pasal dahulu','Load a chapter first','请先加载经文章节'));return}
+ if($('modal').classList.contains('show'))return;
+ ibAutoScrollActive=true;ibAutoScrollLast=0;ibAutoScrollRemainder=0;ibUpdateAutoScrollUI();ibAutoScrollFrame=requestAnimationFrame(ibAutoScrollTick);
+}
+function ibAutoScrollManualInterrupt(e){
+ if(!ibAutoScrollActive)return;
+ if(e.type==='pointerdown'&&e.target?.closest?.('#autoScrollBtn,#autoScrollStop,#autoScrollSpeed,#autoScrollPopover'))return;
+ if(e.type==='keydown'&&['Tab','Shift','Control','Alt','Meta'].includes(e.key))return;
+ ibStopAutoScroll();
+}
+function ibHideAutoScrollPopover(){const pop=$('autoScrollPopover');if(pop)pop.hidden=true;$('autoScrollBtn')?.setAttribute('aria-expanded','false')}
+function ibShowAutoScrollPopover(){const pop=$('autoScrollPopover'),btn=$('autoScrollBtn');if(!pop||!btn)return;
+ const was=pop.hidden;pop.hidden=!was;btn.setAttribute('aria-expanded',String(was));if(was){const r=btn.getBoundingClientRect();pop.style.top=`${Math.max(8,Math.min(innerHeight-250,r.bottom+7))}px`;pop.style.left=`${Math.max(8,Math.min(innerWidth-280,r.left))}px`};ibUpdateAutoScrollUI();}
+function ibInitTooltips(){
+ const tip=$('ibToolTip'),rail=$('topToolbar');if(!tip||!rail)return;
+ let timer=0;
+ const hide=()=>{clearTimeout(timer);tip.hidden=true};
+ const show=target=>{const t=target?.closest?.('button');if(!t||!rail.contains(t))return;const name=t.title||t.getAttribute('aria-label')||t.textContent.trim();if(!name)return;
+  const r=t.getBoundingClientRect();tip.textContent=name;tip.hidden=false;const w=tip.offsetWidth;
+  tip.style.left=`${Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))}px`;tip.style.top=`${Math.min(innerHeight-48,r.bottom+7)}px`;
+ };
+ rail.addEventListener('mouseover',e=>{if(e.pointerType==='touch')return;show(e.target)});
+ rail.addEventListener('mouseout',hide);rail.addEventListener('contextmenu',e=>{if(e.target.closest?.('button'))e.preventDefault()});
+ rail.addEventListener('focusin',e=>show(e.target));rail.addEventListener('focusout',hide);
+ rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;hide();timer=setTimeout(()=>show(e.target),650)});
+ for(const ev of ['pointerup','pointercancel','pointermove','scroll'])rail.addEventListener(ev,()=>clearTimeout(timer),{passive:true});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('#topToolbar'))hide();if(!e.target.closest?.('#autoScrollPopover,#autoScrollBtn'))ibHideAutoScrollPopover()},{capture:true,passive:true});
+ document.addEventListener('scroll',hide,{capture:true,passive:true});
 }
 function renderVersions(){const strip=$('versionStrip');strip.replaceChildren();for(const vid of S.cols){const ver=VMAP[vid];const btn=rowButton(`${ver.abbr}  ×`,()=>{if(S.cols.length<2){toast('Minimal satu versi');return}S.cols=S.cols.filter(v=>v!==vid);save();render()},'pill active');btn.title=`Hapus ${ver.name}`;btn.style.setProperty('--edition-tint',editionTint(vid));btn.classList.add('edition-chip');strip.append(btn)}
  strip.append(rowButton(T('addVersion'),versionPicker,'pill'));
@@ -1966,7 +2159,7 @@ function paintTextMarks(span){
   if(typeof m.quote==='string'&&m.quote&&source.slice(m.start,m.end)!==m.quote){const at=source.indexOf(m.quote);return at<0?null:{...m,start:at,end:at+m.quote.length}}
   return m;
  }).filter(m=>validTextMark(m,source.length));
- if(!marks.length){span.textContent=source;return}
+ if(!marks.length){span.textContent=source;noteLinkifyVerseReferences(span,'reader');return}
  const breaks=[0,source.length];for(const m of marks)breaks.push(m.start,m.end);
  const ranges=[...new Set(breaks)].sort((a,b)=>a-b);
  for(let i=0;i<ranges.length-1;i++){
@@ -1977,6 +2170,7 @@ function paintTextMarks(span){
   tag.dataset.markId=on.id;tag.title=v9Text('Ketuk untuk melihat / mengubah stabilo teks','Tap to edit this text highlight','点击编辑文字标记');
   span.append(tag);
  }
+ noteLinkifyVerseReferences(span,'reader');
 }
 function appendTextVersionCell(cell,version,ref,source){
  const e=elt('span','verse-text');e.dataset.version=version;e.dataset.ref=ref;e.dataset.rawText=source;
@@ -2342,7 +2536,7 @@ function createChapterLoading(target,ids){
 }
 function updateChapterLoading(seq,loader,completed,total,last){if(seq!==renderSeq)return;loader.subtitle.textContent=`${loadingLabel('progress')}: ${completed}/${total}${last?' · '+last:''}`;loader.pb.setAttribute('aria-valuenow',String(completed));loader.pb.setAttribute('aria-valuemax',String(total));loader.bar.style.width=`${Math.max(4,100*completed/Math.max(1,total))}%`}
 
-async function render(){hideSelectionMenu();const seq=++renderSeq;updateChrome();const target=$('verses');
+async function render(){ibStopAutoScroll();hideSelectionMenu();const seq=++renderSeq;updateChrome();const target=$('verses');
  const b=getBook(),ch=S.ch,ids=[...S.cols];const rById={};const total=ids.length+(S.showOriginal?1:0);let completed=0;const loader=createChapterLoading(target,ids);
  const done=id=>updateChapterLoading(seq,loader,++completed,total,id);
  const openIds=ids.filter(x=>!VMAP[x].licensed);await Promise.all(openIds.map(async id=>{try{rById[id]=await fetchOpenChapter(id,b,ch)}finally{done(VMAP[id]?.abbr||id)}}));
@@ -2375,6 +2569,7 @@ async function render(){hideSelectionMenu();const seq=++renderSeq;updateChrome()
   const head=elt('div','headrow');head.style.setProperty('--cols',visibleIds.length||1);
   for(const id of visibleIds){const h=elt('div','vh edition-header',VMAP[id].name);h.style.setProperty('--edition-tint',editionTint(id));h.append(rowButton('⇄',()=>swapVersion(id),'vh button'));head.append(h)}
   if(visibleIds.length)target.append(head);
+ const ibChapterReferences=new Map();
  let prevMarkColor=null,prevMarkRow=null,activeGroup=null;
  for(let n=1;n<=max;n++){
   const k=keyOf(b.id,ch,n),h=valueOf(k,'highlight'),pinned=!!valueOf(k,'bookmark');const note=noteGroupsFor(k).length>0;
@@ -2394,7 +2589,7 @@ async function render(){hideSelectionMenu();const seq=++renderSeq;updateChrome()
     const vid=visibleIds[i];
     const cell=elt('div','vcell edition-cell');cell.style.setProperty('--edition-tint',editionTint(vid));const ver=elt('span','inline-version',VMAP[vid].abbr+' · '+VMAP[vid].name);cell.append(ver);const num=elt('span','vnum',n);cell.append(num,document.createTextNode(' ')); // Real word boundary after the nonselectable verse number.
     const r=results[i];const text=r.m.get(n);
-    if(text)appendTextVersionCell(cell,vid,k,text);
+    if(text){appendTextVersionCell(cell,vid,k,text);for(const hit of noteReferenceMatches(text)){const key=n+'|'+hit.id;if(!ibChapterReferences.has(key))ibChapterReferences.set(key,{source:n,...hit});}}
     else cell.append(elt('span','small muted','—'));
     if(i===0&&note){const marker=makeNoteIndicators(k);if(marker)cell.append(marker)}
 
@@ -2408,8 +2603,22 @@ async function render(){hideSelectionMenu();const seq=++renderSeq;updateChrome()
    row.append(lane);
   }
  }
+  ibAppendChapterFootverse(target,ibChapterReferences,b,ch);
   $('pageMeta').textContent=`${visibleIds.map(x=>VMAP[x].abbr).join(' · ')||'—'} | ${max} ${T('verse')}${unavailable.length?(appLang()==='en'?' · some editions unavailable':appLang()==='zh'?' · 部分译本未加载':' · beberapa versi gagal dimuat'):''}`;
  if(ids.includes('ESV')&&rById.ESV?.ok){const attr=elt('div','more');attr.append('Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), copyright © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. ');const a=elt('a',null,'ESV.org');a.href=esvOfficialUrl(b,ch);a.target='_blank';a.rel='noopener noreferrer';attr.append(a);target.append(attr)}
+}
+function ibAppendChapterFootverse(target,detected,book,chapter){
+ if(!detected?.size)return;
+ const panel=elt('details','footverse-index');
+ const sum=elt('summary',null,'↗ Footverse · '+detected.size+' '+v9Text('referensi silang','cross-references','处交叉引用'));
+ panel.append(sum,elt('p',null,v9Text('Referensi yang benar-benar tertulis di teks pasal (bukan catatan kaki resmi penerbit). Ketuk untuk melihat ayat tanpa meninggalkan pasal.','References detected in this chapter text, not publisher-supplied footnotes. Tap to preview.','自动识别本章经文中的引用，非出版商脚注。')));
+ const wrap=elt('div','footverse-links');
+ for(const hit of [...detected.values()].slice(0,80)){
+  const label=String(hit.source)+': '+hit.label;
+  wrap.append(rowButton(label,e=>openNoteVersePopup(hit.refs,hit.label,e.currentTarget),'pill'));
+ }
+ if(detected.size>80)wrap.append(elt('span','small muted','+'+(detected.size-80)));
+ panel.append(wrap);target.append(panel);
 }
 function swapVersion(id){modal('Ganti versi '+VMAP[id].abbr,body=>{const pos=S.cols.indexOf(id);for(const v of VERSIONS){const b=rowButton(`${v.abbr} — ${v.name}`,()=>{if(S.cols.includes(v.id)&&v.id!==id){const other=S.cols.indexOf(v.id);S.cols[other]=id}S.cols[pos]=v.id;save();closeModal();render()},'btn');b.style.display='block';b.style.width='100%';b.style.textAlign='left';b.style.marginTop='5px';body.append(b)}})}
 /* v9 — grouped notes: one text and color can reference many unrelated verses. */
@@ -2718,7 +2927,7 @@ function noteDetectReferences(input){
  for(const {id,refs,label} of noteReferenceMatches(input))found.set(id,{id,refs,label});
  return [...found.values()];
 }
-function noteLinkifyVerseReferences(root){
+function noteLinkifyVerseReferences(root,context='note'){
  if(!root)return 0;
  // Build runs of text nodes, allowing a reference to span formatted fragments,
  // e.g. <strong>Yohanes</strong> <em>3:16</em>. BR is a hard boundary.
@@ -2742,7 +2951,7 @@ function noteLinkifyVerseReferences(root){
    const begin=position(ref.start),finish=position(ref.end-1);
    if(!begin||!finish)continue;
    const range=document.createRange();range.setStart(begin.node,begin.offset);range.setEnd(finish.node,finish.offset+1);
-   const button=elt('button','note-inline-ref');button.type='button';button.title=v9Text('Tampilkan teks ayat','Show Bible verse','查看经文');button.setAttribute('aria-label',v9Text('Tampilkan ','Show ','查看')+ref.label);
+   const button=elt('button',context==='reader'?'reader-inline-ref':'note-inline-ref');button.type='button';button.title=v9Text('Tampilkan teks ayat','Show Bible verse','查看经文');button.setAttribute('aria-label',v9Text('Tampilkan ','Show ','查看')+ref.label);
    button.append(range.extractContents());range.insertNode(button);
    button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();openNoteVersePopup(ref.refs,ref.label,button)});
    count++;
@@ -2750,34 +2959,64 @@ function noteLinkifyVerseReferences(root){
  }
  return count;
 }
-let noteVersePopupClose=null;
-function closeNoteVersePopup(){if(noteVersePopupClose)noteVersePopupClose()}
+// v11.4 — verse popup navigation stack. Back restores the preceding dialog/scroll.
+let ibVersePopup=null;
+function closeNoteVersePopup(){
+ const state=ibVersePopup;if(!state)return;
+ ibVersePopup=null;document.removeEventListener('keydown',state.onKey,true);state.overlay.remove();
+ if(state.origin?.isConnected)state.origin.focus({preventScroll:true});
+}
+function goBackNoteVersePopup(){
+ const state=ibVersePopup;if(!state)return;
+ if(state.stack.length<=1){closeNoteVersePopup();return}
+ const last=state.stack.pop();last.view.remove();
+ const previous=state.stack.at(-1);previous.view.hidden=false;previous.view.style.display='flex';
+ if(previous.scrollEl)previous.scrollEl.scrollTop=previous.scrollTop||0;
+ if(previous.focus?.isConnected)previous.focus.focus({preventScroll:true});
+}
 function openNoteVersePopup(refs,label,trigger=null){
  const valid=[...new Set((refs||[]).filter(ref=>{const [bid,ch,n]=String(ref).split('.');return !!BMAP[bid]&&Number(ch)>0&&Number(ch)<=BMAP[bid].ch&&Number(n)>0&&Number(n)<=200}))];
  if(!valid.length)return;
- closeNoteVersePopup();
- const overlay=elt('div','note-verse-overlay');
- const dialog=elt('section','note-verse-dialog');dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label',label);
- const header=elt('div','note-verse-dialog-head');header.append(elt('strong',null,label));
- const dismiss=()=>{document.removeEventListener('keydown',onPopupKey,true);overlay.remove();if(noteVersePopupClose===dismiss)noteVersePopupClose=null;if(trigger?.isConnected)trigger.focus({preventScroll:true})};
- noteVersePopupClose=dismiss;
- const close=rowButton('✕',dismiss,'ic');close.setAttribute('aria-label',v9Text('Tutup popup ayat','Close verse popup','关闭经文窗口'));header.append(close);dialog.append(header);
- const inner=elt('div','note-verse-dialog-inner');
- const control=elt('div','note-verse-dialog-control');const versionLabel=elt('label',null,v9Text('Terjemahan Alkitab','Bible translation','圣经译本'));const id='note-verse-popup-edition';versionLabel.htmlFor=id;
- const edition=elt('select','input');edition.id=id;edition.setAttribute('aria-label',versionLabel.textContent);
- for(const v of VERSIONS){const opt=elt('option',null,v.abbr+' · '+v.name);opt.value=v.id;edition.append(opt)}
- edition.value=S.cols.find(v=>VMAP[v])||'BSB';control.append(versionLabel,edition);
- const content=elt('div','note-verse-dialog-text');content.setAttribute('aria-live','polite');
- inner.append(control,content);dialog.append(inner);overlay.append(dialog);document.body.append(overlay);
- overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
- function onPopupKey(e){
-  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dismiss();return}
-  if(e.key!=='Tab')return;
-  const items=[...dialog.querySelectorAll('button:not(:disabled),select:not(:disabled)')];const first=items[0],last=items.at(-1);
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}
+ if(!ibVersePopup){
+  const overlay=elt('div','note-verse-overlay');
+  const state={overlay,stack:[],origin:trigger,onKey:null};
+  state.onKey=e=>{
+   if(e.key==='Escape'||(e.key==='Backspace'&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)&&!document.activeElement?.isContentEditable)){
+    e.preventDefault();e.stopImmediatePropagation();goBackNoteVersePopup();return;
+   }
+   if(e.key!=='Tab')return;
+   const active=state.stack.at(-1)?.view,items=[...(active?.querySelectorAll('button:not(:disabled),select:not(:disabled),input:not(:disabled)')||[])].filter(x=>x.getClientRects().length);
+   const first=items[0],last=items.at(-1);
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}
+  };
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeNoteVersePopup()});
+  document.body.append(overlay);document.addEventListener('keydown',state.onKey,true);ibVersePopup=state;
  }
- document.addEventListener('keydown',onPopupKey,true);
+ const state=ibVersePopup;
+ if(state.stack.length>=12){toast(v9Text('Batas 12 popup; tekan Back.','Maximum 12 levels; use Back.','最多12层，请返回。'));return}
+ const previous=state.stack.at(-1);
+ if(previous){previous.scrollTop=previous.scrollEl?.scrollTop||0;previous.focus=trigger;previous.view.hidden=true;previous.view.style.display='none'}
+ const view=elt('section','note-verse-dialog');view.setAttribute('role','dialog');view.setAttribute('aria-modal','true');view.setAttribute('aria-label',label);
+ const header=elt('div','note-verse-dialog-head');
+ const back=rowButton('← '+v9Text('Back','Back','返回'),goBackNoteVersePopup,'btn note-verse-back');back.setAttribute('aria-label',v9Text('Kembali ke popup sebelumnya','Back to previous verse popup','返回上一层经文'));header.append(back,elt('strong',null,label));
+ const close=rowButton('✕',closeNoteVersePopup,'ic');close.setAttribute('aria-label',v9Text('Tutup semua popup ayat','Close all verse previews','关闭全部经文预览'));header.append(close);view.append(header);
+ const inner=elt('div','note-verse-dialog-inner');
+ const control=elt('div','note-verse-dialog-control');const versionLabel=elt('label',null,v9Text('Terjemahan Alkitab','Bible translation','圣经译本'));
+ const edition=elt('select','input');edition.setAttribute('aria-label',versionLabel.textContent);
+ const id='note-verse-edition-'+state.stack.length;edition.id=id;versionLabel.htmlFor=id;
+ for(const v of VERSIONS){const opt=elt('option',null,v.abbr+' · '+v.name);opt.value=v.id;edition.append(opt)}
+ edition.value=previous?.edition?.value||S.cols.find(v=>VMAP[v])||'BSB';control.append(versionLabel,edition);
+ const direct=elt('div','note-verse-direct');const entry=elt('input','input');entry.type='text';entry.placeholder=v9Text('Misalnya Roma 8:1','e.g. John 3:16','如 罗马书 8:1');entry.setAttribute('aria-label',v9Text('Buka referensi baru','Open another verse reference','打开另一段经文'));
+ const openDirect=()=>{
+  const refs=noteDetectReferences(entry.value);
+  if(!refs.length){toast(v9Text('Referensi tidak dikenali. Contoh: Roma 8:1','Verse not recognized, e.g. Romans 8:1','无法识别经文引用'));return}
+  const selected=refs[0];openNoteVersePopup(selected.refs,selected.label,entry);
+ };
+ const next=rowButton('↗ '+v9Text('Buka','Open','打开'),openDirect,'btn');entry.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openDirect()}});direct.append(entry,next);control.append(direct);
+ const content=elt('div','note-verse-dialog-text');content.setAttribute('aria-live','polite');
+ inner.append(control,content);view.append(inner);state.overlay.append(view);
+ const frame={view,scrollEl:inner,edition,refs:valid,label,focus:null,scrollTop:0};state.stack.push(frame);
  let request=0;
  const load=async()=>{
   const token=++request,v=edition.value;
@@ -2788,15 +3027,22 @@ function openNoteVersePopup(refs,label,trigger=null){
    try{results.set(k,v==='ESV'?await fetchEsv(book,+ch):v==='NLT'?await fetchNlt(book,+ch):await fetchOpenChapter(v,book,+ch))}
    catch(e){results.set(k,{ok:false,error:String(e?.message||e),m:new Map()})}
   }));
-  if(token!==request||!overlay.isConnected)return;
+  if(token!==request||!view.isConnected)return;
   content.replaceChildren();
   for(const ref of valid){const [bid,ch,n]=ref.split('.'),result=results.get(bid+'.'+ch),verse=result?.ok?result.m?.get(+n):null;
    const item=elt('div','note-scripture-item');item.append(elt('strong',null,noteRefLabel(ref)));
-   item.append(elt('p',verse?'':'small muted',typeof verse==='string'&&verse.trim()?verse:(result?.ok?v9Text('Ayat tidak tersedia dalam terjemahan ini.','Verse unavailable in this translation.','此译本暂无该节文本。'):v9Text('Ayat gagal dimuat. Periksa jaringan atau pilih terjemahan lain.','Could not load verse. Check connection or select another translation.','无法加载经文，请检查网络或更换译本。'))));
-   content.append(item);
+   const value=typeof verse==='string'&&verse.trim()?verse:(result?.ok?v9Text('Ayat tidak tersedia dalam terjemahan ini.','Verse unavailable in this translation.','此译本暂无该节文本。'):v9Text('Ayat gagal dimuat. Periksa jaringan atau pilih terjemahan lain.','Could not load verse. Check connection or select another translation.','无法加载经文，请检查网络或更换译本。'));
+   const line=elt('p',verse?'':'small muted',value);item.append(line);
+   if(verse)noteLinkifyVerseReferences(line,'popup');
+   const jump=elt('div','note-verse-next');
+   const before=Number(n)>1?keyOf(bid,+ch,+n-1):null;
+   const after=Number(n)<(KJV_VERSES_BY_BOOK[BOOKS.indexOf(BMAP[bid])]?.[+ch-1]||176)?keyOf(bid,+ch,+n+1):null;
+   if(before)jump.append(rowButton('‹ '+v9Text('Ayat sebelumnya','Previous verse','上一节'),e=>openNoteVersePopup([before],noteRefLabel(before),e.currentTarget),'btn'));
+   if(after)jump.append(rowButton(v9Text('Ayat berikutnya','Next verse','下一节')+' ›',e=>openNoteVersePopup([after],noteRefLabel(after),e.currentTarget),'btn'));
+   item.append(jump);content.append(item);
   }
  };
- edition.addEventListener('change',load);close.focus({preventScroll:true});void load();
+ edition.addEventListener('change',load);back.focus({preventScroll:true});void load();
 }
 function snippetRefs(sn){
  const values=Array.isArray(sn?.refs)&&sn.refs.length?sn.refs:[sn?.ref];
@@ -2832,9 +3078,9 @@ function notePicker(focusRef=null){
  for(const g of groups){const card=elt('article','notecard note-group-card');card.style.setProperty('--note-accent',g.color||COLORS[0]);card.style.setProperty('--note-wash',`color-mix(in srgb, ${g.color||COLORS[0]} ${clampAlpha(g.opacity,22)}%,var(--panel))`);
   if(focusRef&&g.refs.includes(focusRef))card.classList.add('note-group-focused');
   const header=elt('div','note-group-top');header.append(elt('strong',null,g.refs.length?`${g.refs.length} ${v9Text('ayat terhubung','linked verses','节已关联')}`:v9Text('Tanpa ayat terkait','No verse linked','未关联经文')));const color=elt('span','note-color-sample');color.style.background=g.color||COLORS[0];header.append(color);card.append(header);
-  const description=elt('p','note-group-text',g.text||v9Text('Catatan berisi kutipan ayat','Quotation-only note','仅包含引文的笔记'));card.append(description);if((g.versions||[]).length){const ed=elt('div','note-edition-summary');for(const id of g.versions)if(VMAP[id])ed.append(elt('span',null,VMAP[id].abbr));card.append(ed)}for(const sn of (g.snippets||[]).slice(0,2)){card.append(elt('p','small muted',`${VMAP[sn.version]?.abbr||sn.version} · ${snippetLabel(sn)} · “${sn.quote.slice(0,110)}”`))}
-  const refs=elt('div','note-ref-pills');for(const range of compactRefRanges(g.refs)){const [bid,ch,n]=range.first.split('.');refs.append(rowButton(range.label,async()=>{await goVerse(bid,+ch,+n)},'pill note-ref-link'))}card.append(refs);
-  const actions=elt('div','flex');actions.append(rowButton(v9Text('Baca','Read','阅读'),()=>showNoteGroup(g.id,focusRef),'btn'));if(g.refs.length)actions.append(rowButton(v9Text('↗ Ayat pertama','↗ First verse','↗ 首节'),()=>goFirstRef(g.refs),'btn')); actions.append(rowButton(v9Text('✎ Edit','✎ Edit','✎ 编辑'),()=>{const first=g.refs[0]?.split('.')||[S.book,S.ch,1];editNote(first[0],+first[1],+first[2],g.id)}));actions.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus satu catatan ini dari semua ayat terkait?','Delete this note from all its verses?','从所有关联经节中删除此笔记？')))return;deleteNoteGroup(g.id);notePicker(focusRef)},'btn warn'));card.append(actions);body.append(card);
+  const preview=elt('div','note-card-scroll');const description=elt('p','note-group-text',g.text||v9Text('Catatan berisi kutipan ayat','Quotation-only note','仅包含引文的笔记'));preview.append(description);if((g.versions||[]).length){const ed=elt('div','note-edition-summary');for(const id of g.versions)if(VMAP[id])ed.append(elt('span',null,VMAP[id].abbr));preview.append(ed)}for(const sn of (g.snippets||[]).slice(0,2)){preview.append(elt('p','small muted',`${VMAP[sn.version]?.abbr||sn.version} · ${snippetLabel(sn)} · “${sn.quote.slice(0,110)}”`))}
+  const refs=elt('div','note-ref-pills');for(const range of compactRefRanges(g.refs)){const [bid,ch,n]=range.first.split('.');refs.append(rowButton(range.label,async()=>{await goVerse(bid,+ch,+n)},'pill note-ref-link'))}preview.append(refs);card.append(preview);
+  const actions=elt('div','flex note-card-actions');actions.append(rowButton(v9Text('Baca','Read','阅读'),()=>showNoteGroup(g.id,focusRef),'btn'));if(g.refs.length)actions.append(rowButton(v9Text('↗ Ayat pertama','↗ First verse','↗ 首节'),()=>goFirstRef(g.refs),'btn')); actions.append(rowButton(v9Text('✎ Edit','✎ Edit','✎ 编辑'),()=>{const first=g.refs[0]?.split('.')||[S.book,S.ch,1];editNote(first[0],+first[1],+first[2],g.id)}));actions.append(rowButton(v9Text('Hapus','Delete','删除'),()=>{if(!confirm(v9Text('Hapus satu catatan ini dari semua ayat terkait?','Delete this note from all its verses?','从所有关联经节中删除此笔记？')))return;deleteNoteGroup(g.id);notePicker(focusRef)},'btn warn'));card.append(actions);body.append(card);
  }
  for(const [key,r] of mediaOnly){const [bid,ch,n]=key.split('.');const card=elt('article','notecard note-group-card');card.append(elt('strong',null,`📎 Lampiran tanpa catatan · ${noteRefLabel(key)}`));card.append(elt('p','small muted',`${r.media.value.length} file tersimpan pada ayat ini`));card.append(rowButton('Buka / edit lampiran',()=>editNote(bid,+ch,+n),'btn'));body.append(card)}
  })}
@@ -3203,11 +3449,11 @@ function searchPicker(){modal(T('search'),body=>{
   output.replaceChildren();const needle=text.toLocaleLowerCase();let found=0,scanned=0,failures=0;
   function add(id,bid,ch,n,val,original=false){if(found>=200)return;if(original){if(!originalNeedleHit(val,needle))return}else if(!String(val).toLocaleLowerCase().includes(needle))return;
    const b=BMAP[bid];if(!b)return;
-   const button=rowButton('',()=>goVerse(bid,+ch,+n),'search-result');
-   button.style.setProperty('--edition-tint',id==='ORIGINAL'?'var(--accent)':editionTint(id));
+   const card=rowButton('',()=>goVerse(bid,+ch,+n),'search-result');
+   card.style.setProperty('--edition-tint',id==='ORIGINAL'?'var(--accent)':editionTint(id));
    const h=elt('span','hit-head');h.append(elt('span','hit-reference',`${bookName(b)} ${ch}:${n}`),elt('span','hit-edition',id==='ORIGINAL'?T('original'):VMAP[id]?.abbr||id));
    const preview=original?(val||[]).filter(w=>[w.text,w.transliteration,w.gloss,w.strongs,w.parsing].some(z=>normalSearch(z).includes(normalSearch(needle)))).map(w=>`${w.text} (${w.transliteration||'—'}, ${w.strongs||'—'}): ${w.gloss||''}`).join(' · '):searchTextResult(val,needle);
-   button.append(h,elt('span','hit-preview',preview));output.append(button);found++;
+   card.append(h,elt('span','hit-preview',preview));output.append(card);found++;
   }
   async function runOne(id,b,ch){if(cancelled||seq!==sequence)return;try{const r=id==='ORIGINAL'?await fetchInterlinear(b,ch):id==='NLT'?await fetchNlt(b,ch):id==='ESV'?await fetchEsv(b,ch):await fetchOpenChapter(id,b,ch);
    if(r?.ok)for(const [n,v] of r.m)add(id,b.id,ch,n,v,id==='ORIGINAL');else failures++;
@@ -4004,7 +4250,7 @@ function easterEggPicker(){modal('✦ Shalom!',body=>{
  })}
 
 function initHandlers(){
-  ibInitThemedSelects();
+  ibInitThemedSelects();ibInitTooltips();
   document.addEventListener('pointerdown',textHighlightOutsidePointer,{capture:true,passive:true});
   document.addEventListener('selectionchange',syncTextHighlightSelection);
   document.addEventListener('selectionchange',recoverNativeTextHold);
@@ -4021,6 +4267,8 @@ function initHandlers(){
  $('bookBtn').onclick=bookPicker;$('originalBtn').onclick=()=>{S.showOriginal=!S.showOriginal;save();render()};$('markBtn').onclick=()=>{const palette=$('highlightTools');palette.open=!palette.open;S.highlightMode=palette.open;save();updateChrome();if(palette.open)palette.scrollIntoView({block:'nearest',behavior:'smooth'})};$('notesBtn').onclick=()=>notePicker();$('bookmarkBtn').onclick=bookmarksPicker;
  $('searchBtn').onclick=searchPicker;$('offlineBtn').onclick=offlinePicker;$('cloudBtn').onclick=cloudHubPicker;$('accountBtn').onclick=()=>toast('Mode lokal aktif');$('settingsBtn').onclick=settingsPicker;
  $('prevBtn').onclick=()=>shiftChapter(-1);$('nextBtn').onclick=()=>shiftChapter(1);$('closeModal').onclick=closeModal;
+ $('autoScrollBtn').onclick=()=>ibShowAutoScrollPopover();$('autoScrollToggleBtn').onclick=()=>ibToggleAutoScroll();$('autoScrollPopoverClose').onclick=()=>ibHideAutoScrollPopover();$('autoScrollStop').onclick=ibStopAutoScroll;const speed=$('autoScrollSpeed');speed.value=String(Math.max(1,Math.min(300,Number(S.autoScrollSpeed)||30)));speed.oninput=()=>{S.autoScrollSpeed=Number(speed.value);$('autoScrollSpeedValue').textContent=speed.value};speed.onchange=()=>save();
+ for(const type of ['wheel','touchstart','pointerdown','keydown'])document.addEventListener(type,ibAutoScrollManualInterrupt,{capture:true,passive:type!=='keydown'});document.addEventListener('visibilitychange',()=>{if(document.hidden){ibStopAutoScroll();ibHideAutoScrollPopover()}});
  $('readerWidthBtn').onclick=()=>{S.widthMode=S.widthMode==='wide'?'comfort':'wide';save();updateChrome()};
  $('readerSettingsBtn').onclick=readingSettingsPicker;$('readerFocusBtn').onclick=toggleReaderFocus;$('readingPlanBtn').onclick=readingPlanPicker;$('dailyVerseBtn').onclick=dailyVersePicker;
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&S.readerFocus){S.readerFocus=false;save();updateChrome()}});
@@ -4042,7 +4290,7 @@ function runSelfTests(){const cases=[
  if(demo.get(16)!=='For God loved.')errors.push({case:'NLT parser',actual:demo.get(16)});
  return {passed:cases.length+3-errors.length,failed:errors.length,errors};
 }
-window.IntermediateBibleTest={validCloudPayload,canonicalSnapshot,testSupabaseCloud,testGoogleDriveCloud,googleDriveConfig,googleDriveLatest,googleDriveUpload,googleDriveRestore,cloudHubPicker,googleDrivePicker,highlightsPicker,goVerse,goFirstRef,paintTextMarks,saveTextMark,deleteTextMark,removeTextMarksInRange,textRangeHasMarks,textMarkKey,textMarks,selectionPayload,textHoldStart,textHoldMove,textHoldEnd,textHoldCancel,cloudPayload,replaceFromCloud,cloudSettingsPicker,showTextMarksPicker,highlightIndexPicker,editNote,runSelfTests,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S,parseNoteReferences,noteDetectReferences,noteReferenceMatches,noteLinkifyVerseReferences,openNoteVersePopup,closeNoteVersePopup,noteSafeRichHtml,saveNoteGroup,noteGroupsFor,showNoteGroup,patchNoteIndicatorsDom,planVerseAt,planDayRange,readingPlanPicker,dailyVersePicker,readingTotal:READING_TOTAL,compactRefRanges,doVerseHighlight,nltSettingsPicker};
+window.IntermediateBibleTest={validCloudPayload,canonicalSnapshot,testSupabaseCloud,testGoogleDriveCloud,googleDriveConfig,googleDriveLatest,googleDriveUpload,googleDriveRestore,cloudHubPicker,googleDrivePicker,highlightsPicker,goVerse,goFirstRef,paintTextMarks,saveTextMark,deleteTextMark,removeTextMarksInRange,textRangeHasMarks,textMarkKey,textMarks,selectionPayload,textHoldStart,textHoldMove,textHoldEnd,textHoldCancel,cloudPayload,replaceFromCloud,cloudSettingsPicker,showTextMarksPicker,highlightIndexPicker,editNote,runSelfTests,ibAudioPlayStrong,appLang,T,parseReference,originalNeedleHit,versionPicker,bookPicker,searchPicker,languagePicker,fetchLexicon:strongDetails,cleanPunctuation,joinVerseFragments,providerVerseText,parseNltHtml,fetchNlt,fetchOpenChapter,fetchInterlinear,nltRef,parseEsvResponse,esvRequestUrl,esvOfficialUrl,editionTint,DEFAULT_VERSION_TINTS,readingSettingsPicker,patchHighlightDom,patchBookmarkDom,getState:()=>S,parseNoteReferences,noteDetectReferences,noteReferenceMatches,noteLinkifyVerseReferences,openNoteVersePopup,closeNoteVersePopup,goBackNoteVersePopup,ibAppendChapterFootverse,ibToggleAutoScroll,ibStopAutoScroll,noteSafeRichHtml,saveNoteGroup,noteGroupsFor,showNoteGroup,patchNoteIndicatorsDom,planVerseAt,planDayRange,readingPlanPicker,dailyVersePicker,readingTotal:READING_TOTAL,compactRefRanges,doVerseHighlight,nltSettingsPicker};
 restore();initHandlers();render();$('syncState').textContent='● Tersimpan lokal';
 </script>
 </body>
